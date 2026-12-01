@@ -1,9 +1,9 @@
 ---
-# 이 파일의 책임: /vais 보고서 · /vais 슬라이드 진입점 — 인디고 고정 양식 기반 임원/대외 보고용 HTML 보고서·슬라이드 생성.
+# 이 파일의 책임: /vais 보고서 · /vais 슬라이드 진입점 — 고정 양식(문서형 인디고·블루 테마, 덱 인디고) 기반 보고용 HTML 보고서·슬라이드 생성.
 name: brief
 description: >
-  Generates executive-facing reports in the fixed 인디고 house style: a technical-report
-  HTML document (default) or a 16:9 slide deck (--deck). Content structure is composed
+  Generates reports in a fixed house style: a technical-report HTML document (default,
+  인디고 or blue theme) or a 16:9 인디고 slide deck (--deck). Content structure is composed
   freely from conversation context and user-provided material; layout, colors, and
   typography are locked by the template. Independent of the development workflow.
   Use when: /vais 보고서 or /vais 슬라이드 (aliases /vais brief, --deck) is invoked, or the user asks for an executive report,
@@ -16,22 +16,23 @@ description: >
 
 📝 기술 문서·보고 전문가가 쓰는 도구다. 개발 작업과 상관없이 언제든 부를 수 있다.
 
-**원칙: 내용 구성은 자유, 양식은 고정.** 스토리라인·섹션 선택·figure 구성은 소재에 맞게 Claude 가 판단한다. 대신 레이아웃·색·타입은 인디고 양식 규칙을 그대로 지킨다 — 양식을 새로 그리지 않는다.
+**원칙: 내용 구성은 자유, 양식은 고정.** 스토리라인·섹션 선택·figure 구성은 소재에 맞게 Claude 가 판단한다. 대신 레이아웃·색·타입은 양식 규칙을 그대로 지킨다 — 양식을 새로 그리지 않는다. 글은 `writing-rules.md`(가독성·군더더기 금지)를 따른다.
 
 ## 양식 (먼저 해당 규칙 파일을 Read)
 
 | 형태 | 템플릿 | 규칙 |
 |---|---|---|
-| 문서형 (기본) | `template/report.html` | `skills/brief/report.md` |
-| 덱 (`--deck`) | `template/deck.html` | `skills/brief/deck.md` |
+| 공통 글쓰기 | — | `skills/brief/writing-rules.md` (항상 먼저) |
+| 문서형 (기본) | `template/report.html` — 테마 인디고(기본) · 블루 | `skills/brief/report.md` |
+| 덱 (`--deck`) | `template/deck.html` — 인디고 | `skills/brief/deck.md` |
 
 ## 파이프라인
 
 1. **소재 수집** — 1차 소재는 대화 맥락 + 사용자 제공 자료(파일·데이터·URL). 필요 시 프로젝트 문서·`docs/vais/decisions.md`·git log 도 소스로 쓸 수 있다. 소재가 부족하면 이 시점에 질문 — 생성 중간 질문 금지.
-2. **아웃라인 승인 (유일한 중간 확인)** — 스토리라인 + 섹션(슬라이드) 목록 + 산출 경로를 표로 제시 → AskUserQuestion 1회 (`이대로 진행` / `수정`). 대상 독자·분량이 불명확하면 이 확인에 함께 묻는다.
+2. **아웃라인 승인 (유일한 중간 확인)** — 스토리라인 + 섹션(슬라이드) 목록 + 산출 경로를 표로 제시 → AskUserQuestion 1회 (`이대로 진행` / `수정`). 문서형이면 **테마(인디고 / 블루)** 를 추천과 함께 같은 확인에서 묻는다 (기준: `report.md` 테마 표). 대상 독자·분량이 불명확하면 이 확인에 함께 묻는다.
 3. **양식 준비** — `cp -r skills/brief/template <산출 폴더>` 후 해당 규칙 파일의 지시대로 편집. 산출 기본 경로: `reports/{YYYY-MM-DD}-{slug}/` (2단계에서 확정한 경로 우선).
 4. **내용 작성** — 구성은 자유, 양식 규칙 절대 준수. 안 쓰는 섹션(슬라이드)·자리표시자는 전부 제거.
-5. **마무리 점검 (필수)** — 규칙 파일의 점검 리스트를 수행 → 위반 수정 → 결과를 대화에 1줄 보고 (`점검: 6/6 통과, 수정 2건`).
+5. **마무리 점검 (필수)** — `writing-rules.md` 와 규칙 파일의 점검 리스트를 수행. 완성본을 캡처(`vais.js screenshot`)해 세로로 쌓인 글이 없는지 눈으로 확인 → 위반 수정 → 결과를 대화에 1줄 보고 (`점검: 14/14 통과, 수정 2건`).
 
 ## 규칙
 

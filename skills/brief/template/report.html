@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>○○ · Technical Report</title>
 <style>
-  /* ── 인디고 문서형 토큰 — report.md 의 표와 1:1. 값 변경 금지 ── */
+  /* ── 테마 토큰 — report.md "테마" 표와 1:1. 값 변경 금지 ──
+     기본 = 인디고. <html lang="ko" data-theme="blue"> 이면 블루(원본) 테마. */
   :root{
     --bg:#ffffff; --paper:#f6f7f9; --ink:#181a1c; --body:#33414f; --muted:#6b7280; --faint:#9ca3af;
     --line:#e3e6ec; --line2:#d6deea;
@@ -16,6 +17,19 @@
     --amber:#8a5a00; --amber-bg:#fff6e6; --amber-line:#f0dca8;
     --purple:#7b4bd6; --code:#eef1f6;
     --grad:linear-gradient(90deg,#4339c7 0%,#9747ff 52%,#f34f7a 99%);
+    --bar-base:#e3e6ec; --edge:#8a98a8;
+  }
+  :root[data-theme="blue"]{
+    --paper:#fbfcfe; --ink:#1a2230; --muted:#6b7785; --faint:#9aa7b4;
+    --line:#e6ebf1;
+    --primary:#2f6fed; --primary-bg:#eef4ff; --primary-line:#cfe0ff;
+    --kicker:#2f6fed;
+    --mint:#18b39e; --mint-ink:#0f9b8e; --mint-bg:#e6f7f4; --mint-line:#bfe9e2;
+    --pink:#d6336c; --pink-ink:#b02a5b; --pink-bg:#fdeef3; --pink-line:#f4c6d8;
+    --amber:#8a6608; --amber-bg:#fdf6e7; --amber-line:#f0dca8;
+    --purple:#7c4dff;
+    --grad:linear-gradient(90deg,#2f6fed 0%,#7c4dff 100%);
+    --bar-base:#cbd3de;
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -23,12 +37,15 @@
     margin:0; background:var(--bg); color:var(--body);
     font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Segoe UI",Roboto,sans-serif;
     font-size:16px; line-height:1.7; -webkit-font-smoothing:antialiased;
+    word-break:keep-all; overflow-wrap:break-word; /* 한글 단어 중간에서 줄을 바꾸지 않는다 */
   }
+  h1,h2,h3{text-wrap:balance;} p,li{text-wrap:pretty;}
   .wrap{display:grid; grid-template-columns:268px minmax(0,1fr); max-width:1280px; margin:0 auto;}
 
   /* ── 사이드바 (인쇄 시 숨김) ── */
   aside{position:sticky; top:0; align-self:start; height:100vh; overflow-y:auto; padding:34px 22px; border-right:1px solid var(--line); background:var(--paper);}
   aside .logo img{height:22px; display:block;}
+  aside .logo-text{font-size:18px; font-weight:800; letter-spacing:.22em; color:var(--primary);} /* 블루 테마: 이미지 대신 글자 로고 */
   aside .tag{font-size:11px; color:var(--faint); letter-spacing:.08em; text-transform:uppercase; margin-top:8px;}
   nav{margin-top:24px; font-size:13.5px;}
   nav a{display:block; color:var(--muted); text-decoration:none; padding:5px 10px; border-radius:7px; border-left:2px solid transparent; transition:.15s;}
@@ -78,10 +95,14 @@
   .dec{background:var(--mint-bg); border-color:var(--mint-line);} .dec .lbl{color:var(--mint-ink);}
   .key{background:var(--pink-bg); border-color:var(--pink-line);} .key .lbl{color:var(--pink);} .key p strong{color:var(--pink-ink);}
   .todo{background:var(--amber-bg); border-color:var(--amber-line); border-style:dashed;} .todo .lbl{color:var(--amber);} .todo p{color:var(--amber);}
+  .callout ul.chk{list-style:none; padding:0; margin:9px 0 2px;}
+  .callout ul.chk li{position:relative; padding-left:24px; margin:6px 0; font-size:14.5px; color:var(--amber); line-height:1.5;}
+  .callout ul.chk li::before{content:"☐"; position:absolute; left:2px; top:0; font-weight:700;}
+  .callout ul.chk li small{display:block; opacity:.8; font-size:13px;}
 
   /* ── 표 · 코드 · 칩 ── */
   table{width:100%; border-collapse:collapse; margin:18px 0; font-size:15px;}
-  th,td{text-align:left; padding:11px 14px; border-bottom:1px solid var(--line); vertical-align:top;}
+  th,td{text-align:left; padding:11px 14px; border-bottom:1px solid var(--line); vertical-align:top; min-width:4.5em;} /* 칸이 좁아 글이 세로로 쌓이지 않게 */
   th{color:var(--ink); font-weight:700; border-bottom:2px solid var(--line2); font-size:13.5px;}
   td.c{white-space:nowrap; width:1%;}
   td.g{font-weight:700; color:var(--purple); white-space:nowrap;}
@@ -92,6 +113,17 @@
   .pill.a{background:var(--amber-bg); color:var(--amber);}
   .pill.p{background:var(--pink-bg); color:var(--pink-ink);}
   .pill.n{background:#eef0f6; color:var(--muted);}
+
+  /* ── SVG 색 — 그림 안에서는 hex 대신 이 클래스를 쓴다. 테마를 바꾸면 그림도 따라 바뀐다 ── */
+  svg .t-ink{fill:var(--ink);} svg .t-muted{fill:var(--muted);} svg .t-faint{fill:var(--faint);}
+  svg .t-primary{fill:var(--primary);} svg .t-good{fill:var(--mint-ink);} svg .t-bad{fill:var(--amber);} svg .t-key{fill:var(--pink);} svg .t-white{fill:#fff;}
+  svg .band{fill:var(--primary-bg); stroke:var(--primary-line);}
+  svg .box{fill:#fff; stroke:var(--primary); stroke-width:1.4;}
+  svg .edge{stroke:var(--edge); stroke-width:1.8; fill:none;} svg .arrow-head{fill:var(--edge);}
+  svg .axis{stroke:var(--line2); fill:none;} svg .guide{stroke:var(--mint-ink); stroke-width:1.4; stroke-dasharray:4 3;}
+  svg .bar-base{fill:var(--bar-base);} svg .bar-hi{fill:var(--primary);} svg .bar-ours{fill:var(--mint);}
+  svg .line-a{stroke:var(--mint-ink); stroke-width:2.4; fill:none;} svg .line-b{stroke:var(--pink); stroke-width:2.4; fill:none;}
+  svg .g-start{stop-color:var(--primary);} svg .g-end{stop-color:var(--purple);}
 
   .footer{margin-top:60px; padding-top:20px; border-top:1px solid var(--line); color:var(--faint); font-size:13px;}
   @media print{aside{display:none;} .wrap{grid-template-columns:1fr;} main{max-width:none; padding:20px;}}
@@ -136,29 +168,27 @@
 
       <div class="callout key"><div class="lbl">핵심</div><p>보고 전체를 관통하는 원칙·결론 <strong>한 문장</strong>.</p></div>
 
-      <!-- figure 예시: 단계 다이어그램. 색·마커·프레임 규칙은 report.md 참조 -->
+      <!-- figure 예시: 단계 다이어그램. 색은 svg 클래스로 — 규칙은 report.md, 글은 writing-rules.md -->
       <figure>
         <div class="fig-body">
         <svg viewBox="0 0 920 150" width="920" role="img" aria-label="전체 구성 예시">
           <defs>
-            <marker id="arr" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L7,3 L0,6 Z" fill="#8a98a8"/></marker>
-            <linearGradient id="gout" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4339c7"/><stop offset="1" stop-color="#7b4bd6"/></linearGradient>
+            <marker id="arr" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto" markerUnits="strokeWidth"><path class="arrow-head" d="M0,0 L7,3 L0,6 Z"/></marker>
+            <linearGradient id="gout" x1="0" y1="0" x2="1" y2="0"><stop class="g-start" offset="0"/><stop class="g-end" offset="1"/></linearGradient>
           </defs>
-          <text x="20" y="26" font-size="13" font-weight="700" fill="#4339c7">① 단계 그룹 라벨</text>
-          <rect x="14" y="34" width="892" height="96" rx="12" fill="#f4f4fe" stroke="#c9cdf7"/>
-          <rect x="40" y="58" width="180" height="50" rx="9" fill="#fff" stroke="#4339c7" stroke-width="1.4"/>
-          <text x="130" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#181a1c">단계 A</text>
-          <text x="130" y="97" text-anchor="middle" font-size="11.5" fill="#6b7280">설명 한 줄</text>
-          <rect x="300" y="58" width="180" height="50" rx="9" fill="#fff" stroke="#4339c7" stroke-width="1.4"/>
-          <text x="390" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#181a1c">단계 B</text>
-          <text x="390" y="97" text-anchor="middle" font-size="11.5" fill="#6b7280">설명 한 줄</text>
+          <text class="t-primary" x="20" y="26" font-size="13" font-weight="700">① 단계 그룹 라벨</text>
+          <rect class="band" x="14" y="34" width="892" height="96" rx="12"/>
+          <rect class="box" x="40" y="58" width="180" height="50" rx="9"/>
+          <text class="t-ink" x="130" y="80" text-anchor="middle" font-size="14" font-weight="700">단계 A</text>
+          <text class="t-muted" x="130" y="97" text-anchor="middle" font-size="11.5">설명 한 줄</text>
+          <rect class="box" x="300" y="58" width="180" height="50" rx="9"/>
+          <text class="t-ink" x="390" y="80" text-anchor="middle" font-size="14" font-weight="700">단계 B</text>
+          <text class="t-muted" x="390" y="97" text-anchor="middle" font-size="11.5">설명 한 줄</text>
           <rect x="560" y="52" width="300" height="62" rx="11" fill="url(#gout)"/>
-          <text x="710" y="79" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">최종 산출</text>
-          <text x="710" y="99" text-anchor="middle" font-size="11.5" fill="#e9e7ff">한 줄 설명</text>
-          <g stroke="#8a98a8" stroke-width="1.8">
-            <line x1="220" y1="83" x2="298" y2="83" marker-end="url(#arr)"/>
-            <line x1="480" y1="83" x2="558" y2="83" marker-end="url(#arr)"/>
-          </g>
+          <text class="t-white" x="710" y="79" text-anchor="middle" font-size="16" font-weight="800">최종 산출</text>
+          <text class="t-white" x="710" y="99" text-anchor="middle" font-size="11.5" opacity=".85">한 줄 설명</text>
+          <line class="edge" x1="220" y1="83" x2="298" y2="83" marker-end="url(#arr)"/>
+          <line class="edge" x1="480" y1="83" x2="558" y2="83" marker-end="url(#arr)"/>
         </svg>
         </div>
         <figcaption><b>그림 1.</b> 캡션은 "그림 N." 으로 시작 — 그림이 말하는 결론을 한 문장으로.</figcaption>
@@ -180,6 +210,12 @@
       </table>
 
       <div class="callout why"><div class="lbl">Why · 한 줄 요약</div><p>이 선택을 한 이유를 <strong>한 문장</strong>으로.</p></div>
+      <!-- 근거 자료가 여럿이면: why 안에 ul.b — 제목 굵게 + small 에 출처·링크 -->
+      <div class="callout why"><div class="lbl">근거 자료</div>
+        <ul class="b">
+          <li><strong>근거 한 줄 요지</strong><small>자료 제목 (<a href="#" style="color:var(--primary)">링크</a>)</small></li>
+        </ul>
+      </div>
       <div class="callout dec"><div class="lbl">참고</div><p>맥락·전제 등 오해를 막는 보충 한 줄.</p></div>
 
       <h3 id="s2-2"><span class="num">2.2</span>○○ 하위 항목</h3>
@@ -192,19 +228,60 @@
       <figure>
         <div class="fig-body">
         <svg viewBox="0 0 760 190" width="760" role="img" aria-label="지표 비교 예시">
-          <text x="30" y="26" font-size="13" font-weight="700" fill="#181a1c">지표 비교 (기준: ○○, 기간: ○○)</text>
+          <text class="t-ink" x="30" y="26" font-size="13" font-weight="700">지표 비교 (기준: ○○, 기간: ○○)</text>
           <g font-size="12.5">
-            <text x="150" y="66" text-anchor="end" fill="#6b7280">Before</text>
-            <rect x="162" y="50" width="300" height="24" rx="5" fill="#e3e6ec"/>
-            <text x="470" y="66" fill="#6b7280">60.0</text>
-            <text x="150" y="106" text-anchor="end" fill="#6b7280">After</text>
-            <rect x="162" y="90" width="430" height="24" rx="5" fill="#4339c7"/>
-            <text x="600" y="106" font-weight="700" fill="#181a1c">86.0</text>
-            <text x="162" y="146" font-size="12" fill="#1e9c84" font-weight="700">▲ +26.0 (기준·산출 방식 명기)</text>
+            <text class="t-muted" x="150" y="66" text-anchor="end">Before</text>
+            <rect class="bar-base" x="162" y="50" width="300" height="24" rx="5"/>
+            <text class="t-muted" x="470" y="66">60.0</text>
+            <text class="t-muted" x="150" y="106" text-anchor="end">After</text>
+            <rect class="bar-hi" x="162" y="90" width="430" height="24" rx="5"/>
+            <text class="t-ink" x="600" y="106" font-weight="700">86.0</text>
+            <text class="t-good" x="162" y="146" font-size="12" font-weight="700">▲ +26.0 (기준·산출 방식 명기)</text>
           </g>
         </svg>
         </div>
         <figcaption><b>그림 2.</b> 개선 폭은 수치와 함께 산출 기준을 반드시 명기한다.</figcaption>
+      </figure>
+
+      <!-- figure 예시: 여러 대상 비교. 비교 대상은 회색, 우리 결과만 강조. 제목 옆에 좋은 방향 -->
+      <figure>
+        <div class="fig-body">
+        <svg viewBox="0 0 430 205" width="430" role="img" aria-label="대상별 지표 비교 예시">
+          <text class="t-ink" x="20" y="22" font-size="13" font-weight="700">지표 이름</text>
+          <text class="t-good" x="90" y="22" font-size="11">↑ 높을수록 좋음</text>
+          <line class="axis" x1="32" y1="171" x2="410" y2="171"/>
+          <rect class="bar-base" x="50" y="101" width="46" height="70" rx="3"/><text class="t-muted" x="73" y="96" text-anchor="middle" font-size="10">.028</text>
+          <rect class="bar-base" x="126" y="91" width="46" height="80" rx="3"/><text class="t-muted" x="149" y="86" text-anchor="middle" font-size="10">.031</text>
+          <rect class="bar-base" x="202" y="77" width="46" height="94" rx="3"/><text class="t-muted" x="225" y="72" text-anchor="middle" font-size="10">.035</text>
+          <rect class="bar-ours" x="278" y="61" width="46" height="110" rx="3"/><text class="t-good" x="301" y="56" text-anchor="middle" font-size="10" font-weight="700">.041</text>
+          <g font-size="10" text-anchor="middle">
+            <text class="t-muted" x="73" y="188">비교 A</text><text class="t-muted" x="149" y="188">비교 B</text><text class="t-muted" x="225" y="188">비교 C</text>
+            <text class="t-good" x="301" y="188" font-weight="700">우리</text>
+          </g>
+        </svg>
+        </div>
+        <figcaption><b>그림 3.</b> 결론 한 문장 — 무엇이 얼마나 나은지. 지표가 여럿이면 이 패널을 2×2 로 복제한다.</figcaption>
+      </figure>
+
+      <!-- figure 예시: 추이(꺾은선). 결정 지점은 점선 세로선 + 라벨, 범례는 그림 안 -->
+      <figure>
+        <div class="fig-body">
+        <svg viewBox="0 0 780 234" width="780" role="img" aria-label="추이 예시">
+          <text class="t-ink" x="20" y="16" font-size="13" font-weight="700">추이 제목 — 그림의 결론</text>
+          <line class="axis" x1="70" y1="40" x2="70" y2="195"/>
+          <line class="axis" x1="70" y1="195" x2="730" y2="195"/>
+          <text class="t-faint" x="40" y="44" font-size="10">값</text>
+          <line class="guide" x1="400" y1="40" x2="400" y2="195"/>
+          <text class="t-good" x="400" y="52" text-anchor="middle" font-size="10.5" font-weight="700">결정 지점</text>
+          <polyline class="line-a" points="70,60 180,98 290,128 400,148 510,162 620,172 730,178"/>
+          <polyline class="line-b" points="70,72 180,112 290,142 400,152 510,140 620,118 730,98"/>
+          <g font-size="9.5" text-anchor="middle"><text class="t-muted" x="70" y="210">0</text><text class="t-muted" x="400" y="210">중간</text><text class="t-muted" x="730" y="210">끝</text></g>
+          <text class="t-faint" x="400" y="226" text-anchor="middle" font-size="9.5">축 이름</text>
+          <g font-size="10.5"><rect x="95" y="175" width="14" height="3" style="fill:var(--mint-ink)"/><text class="t-muted" x="113" y="179">계열 A</text>
+          <rect x="185" y="175" width="14" height="3" style="fill:var(--pink)"/><text class="t-muted" x="203" y="179">계열 B</text></g>
+        </svg>
+        </div>
+        <figcaption><b>그림 4.</b> 결론 한 문장 — 어디서 무엇이 바뀌었는지.</figcaption>
       </figure>
     </section>
 
@@ -216,7 +293,11 @@
         <tr><td>이슈 요지 한 줄</td><td class="c"><span class="pill p">높음</span></td><td>대응 방안 한 줄</td><td class="c">○○○ · 00/00</td></tr>
         <tr><td>이슈 요지 한 줄</td><td class="c"><span class="pill a">중간</span></td><td>대응 방안 한 줄</td><td class="c">○○○ · 00/00</td></tr>
       </table>
-      <div class="callout todo"><div class="lbl">확인 필요</div><p>보고 전 확정해야 할 항목·질문을 여기에 모은다. 최종본에서는 비우거나 삭제.</p></div>
+      <div class="callout todo"><div class="lbl">확인 필요</div><p>보고 전 확정할 항목. 최종본에서는 삭제.</p>
+        <ul class="chk">
+          <li>확정할 항목 한 줄<small>누가 · 언제까지</small></li>
+        </ul>
+      </div>
     </section>
 
     <!-- ── 4. 요약·향후 계획 — 요약 3줄 + Next steps + 요청 사항 ── -->
