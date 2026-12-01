@@ -1,18 +1,18 @@
 ---
-# 이 파일의 책임: /vais brief 진입점 — 인디고 고정 양식 기반 임원/대외 보고용 HTML 보고서·슬라이드 생성.
+# 이 파일의 책임: /vais 보고서 · /vais 슬라이드 진입점 — 인디고 고정 양식 기반 임원/대외 보고용 HTML 보고서·슬라이드 생성.
 name: brief
 description: >
   Generates executive-facing reports in the fixed 인디고 house style: a technical-report
   HTML document (default) or a 16:9 slide deck (--deck). Content structure is composed
   freely from conversation context and user-provided material; layout, colors, and
   typography are locked by the template. Independent of the development workflow.
-  Use when: /vais brief is invoked, or the user asks for an executive report,
+  Use when: /vais 보고서 or /vais 슬라이드 (aliases /vais brief, --deck) is invoked, or the user asks for an executive report,
   기술 보고서, 과제 보고, or 보고용 슬라이드 on an arbitrary topic.
 ---
 
 # Brief — 임원/대외 보고 생성기 (인디고 양식)
 
-`/vais brief {주제}` — 기술 보고서 문서형 (기본) · `/vais brief {주제} --deck` — 16:9 슬라이드 덱.
+`/vais 보고서 {주제}` — 기술 보고서 문서형 · `/vais 슬라이드 {주제}` — 16:9 슬라이드 덱 (내부적으로 `--deck`). 영어 별칭 `/vais brief {주제}` · `--deck` 도 같다.
 
 📝 기술 문서·보고 전문가가 쓰는 도구다. 개발 작업과 상관없이 언제든 부를 수 있다.
 

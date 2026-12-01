@@ -1,5 +1,5 @@
 {
-  "version": "5.0.0",
+  "version": "5.1.0",
   "plugin": {
     "name": "vais-code",
     "description": "VAIS Code — 개발을 돕는 전문가 팀 (기획·화면·디자인·프론트·백엔드·데이터·인프라·QA·보안·AI·문서·테크 리드)",
@@ -11,7 +11,7 @@
   },
   "decisionsFile": "docs/vais/decisions.md",
   "diagrams": {
-    "_diagrams": "/vais diagram 의 저장 폴더. 프로젝트 안 상대 경로.",
+    "_diagrams": "/vais 그림 의 저장 폴더. 프로젝트 안 상대 경로.",
     "dir": "docs/diagrams"
   }
 }

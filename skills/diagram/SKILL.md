@@ -4,7 +4,7 @@ description: >
   VAIS 다이어그램 스킬. 흐름도·유저 저니·스윔레인·시퀀스·상태 기계·구조도·상위 구조·데이터 흐름·ER·타임라인·트리
   11종을 외부 의존성 없는 HTML + 인라인 SVG 한 파일로 그리고, 요청 시 SVG·PNG 로 내보낸다.
   Use when the user asks for a diagram, flowchart, user flow, sequence, state, architecture, ER, timeline, tree,
-  다이어그램, 흐름도, 유저 플로우, 시퀀스, 구조도, 화면 흐름, or invokes `/vais diagram <요청>`;
+  다이어그램, 흐름도, 유저 플로우, 시퀀스, 구조도, 화면 흐름, or invokes `/vais 그림 <요청>` (별칭 `/vais diagram`);
   also when a VAIS expert (화면 설계·테크 리드·데이터·기술 문서) needs a picture.
 license: MIT
 metadata:
@@ -186,7 +186,7 @@ metadata:
 
 | 상황 | 저장 위치 |
 |---|---|
-| `/vais diagram <요청>` 또는 "파일로 만들어줘" | `docs/diagrams/<slug>.html` (프로젝트 `vais.config.json > diagrams.dir` 로 변경) |
+| `/vais 그림 <요청>` 또는 "파일로 만들어줘" | `docs/diagrams/<slug>.html` (프로젝트 `vais.config.json > diagrams.dir` 로 변경) |
 | 설명 중에 그림이 도움이 될 때 (파일 요청 없음) | scratchpad 에 그리고 PNG 로 찍어 보여준다. 프로젝트에는 남기지 않는다 |
 | 만들기 계획에 그림 파일이 들어 있을 때 | 계획의 `바꿀 파일` 에 적은 경로 |
 

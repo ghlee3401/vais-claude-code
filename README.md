@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-5.0.0-blue?style=flat-square" alt="version" />
+  <img src="https://img.shields.io/badge/version-5.1.0-blue?style=flat-square" alt="version" />
   <img src="https://img.shields.io/badge/Claude_Code-plugin-7C3AED?style=flat-square" alt="Claude Code Plugin" />
   <img src="https://img.shields.io/badge/license-MIT-brightgreen?style=flat-square" alt="license" />
 </p>
@@ -42,10 +42,12 @@
 | `/vais 흡수 references/좋은-스킬` | 코드가 있으면 추출, 결과물만 있으면 역설계해서 VAIS 에 편입 |
 | `/vais 저장` | 커밋 메시지 초안 + 비밀값 검사 → 동의하면 커밋 |
 | `/vais 되돌리기` | 체크포인트 목록에서 골라 작업 폴더를 그 상태로 |
-| `/vais 팀` · `/vais 결정` · `/vais doctor` | 명단 · 결정 기록 · 건강검진 |
-| `/vais brief <주제>` · `/vais diagram <요청>` | 임원 보고서·슬라이드 · 다이어그램 |
+| `/vais 팀` · `/vais 결정` · `/vais 점검` | 명단 · 결정 기록 · 건강검진 |
+| `/vais 보고서 <주제>` · `/vais 슬라이드 <주제>` · `/vais 그림 <요청>` | 임원 보고서 · 발표 슬라이드 · 다이어그램 |
 
-`/vais` 없이 개발 질문을 해도 팀 방식으로 답한다.
+키워드는 한글이 기본이고, 영어 별칭(`commit`·`undo`·`brief`·`diagram`·`doctor` 등)도 같은 절차로 간다. 전체 표는 `skills/vais/SKILL.md`.
+
+AI 는 글자가 아니라 **문장 뜻**으로 판단한다(`/vais 저장 기능은 어떻게 만들어?` 는 설명). 애매하면 파일을 건드리지 않는 설명으로 가고, 파일을 바꾸는 일은 모두 실행 전에 먼저 보여준다. 확실하게 하려면 **키워드를 맨 앞에** 둔다. `/vais` 없이 개발 질문을 해도 팀 방식으로 답한다.
 
 ## 원칙
 

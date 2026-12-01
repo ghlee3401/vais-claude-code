@@ -1,7 +1,7 @@
 ---
 name: vais
-description: VAIS 전문가 팀 — 서비스 기획·화면 설계·디자인·프론트엔드·백엔드·데이터·인프라·QA·보안·AI·기술 문서·테크 리드 12명이 질문에 맞춰 나와 설명하거나, 회의로 합의안을 만들거나, 직접 만든다. Use for /vais, and for any software development question or request (기획, 화면, 디자인, 프론트, 백엔드, DB, 배포, 테스트, 보안, AI 기능, 문서) where an expert explanation, a trade-off decision, or building with a confirmed plan helps. Also handles /vais 회의, 만들어, 흡수, 저장, 되돌리기, 팀, doctor.
-argument-hint: "질문 | 회의: <주제> | 만들어: <요청> | 흡수 <경로|URL> | 저장 | 되돌리기 | 팀 | doctor"
+description: VAIS 전문가 팀 — 서비스 기획·화면 설계·디자인·프론트엔드·백엔드·데이터·인프라·QA·보안·AI·기술 문서·테크 리드 12명이 질문에 맞춰 나와 설명하거나, 회의로 합의안을 만들거나, 직접 만든다. Use for /vais, and for any software development question or request (기획, 화면, 디자인, 프론트, 백엔드, DB, 배포, 테스트, 보안, AI 기능, 문서) where an expert explanation, a trade-off decision, or building with a confirmed plan helps. Also handles /vais 회의, 만들어, 흡수, 저장, 되돌리기, 팀, 결정, 보고서, 슬라이드, 그림, 점검 (영어 별칭 commit, undo, team, brief, diagram, doctor 등도 받는다).
+argument-hint: "질문 | 회의: <주제> | 만들어: <요청> | 흡수 <경로|URL> | 저장 | 되돌리기 | 팀 | 결정 | 보고서 | 슬라이드 | 그림 | 점검"
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit, Agent, AskUserQuestion, WebSearch, WebFetch
 ---
 
@@ -15,20 +15,28 @@ allowed-tools: Read, Grep, Glob, Bash, Write, Edit, Agent, AskUserQuestion, WebS
 
 ## 무엇을 할지 고르기
 
-| 사용자 입력 | 모드 | 절차 |
-|---|---|---|
-| 질문 (`/vais 로그인은 어떻게 만들어?`, 또는 `/vais` 없는 개발 질문) | **설명** | 아래 "설명" |
-| `/vais 회의: <주제>` 또는 설명 중 장단점이 크게 갈림 | **회의** | `meeting.md` |
-| `/vais 만들어: …`, `고쳐줘`, `추가해줘` 처럼 파일을 바꾸는 요청 | **만들기** | `build.md` |
-| `/vais 흡수 <경로·URL·붙여 넣은 내용>` | **흡수** | `absorb.md` |
-| `/vais 저장` | 저장 | 아래 "저장" |
-| `/vais 되돌리기` | 되돌리기 | 아래 "되돌리기" |
-| `/vais 팀` | 명단 | `vais.js team` 결과를 그대로 보인다 |
-| `/vais 결정` | 결정 기록 보기 | `docs/vais/decisions.md` 를 읽어 최근 10개를 보인다 |
-| `/vais brief …` · `/vais diagram …` | 보고서·그림 | `brief` · `diagram` 스킬 (기술 문서·보고 전문가가 맡는다) |
-| `/vais doctor` | 건강검진 | `vais.js doctor` 결과를 그대로 보인다 |
+키워드는 **한글이 기본**이다. 안내·예시·응답에는 한글 키워드만 쓴다. 별칭은 사용자가 그렇게 쳐도 같은 절차로 가게 하려는 것이다. 키워드 뒤 `:` 는 있어도 없어도 된다.
 
-애매하면 설명 모드로 시작한다. 설명 끝에 "만들까요?" 를 물을 수는 있지만, 확인 없이 만들기로 넘어가지 않는다.
+| 키워드 | 별칭 (같은 절차) | 모드 | 절차 |
+|---|---|---|---|
+| (없음, 그냥 질문) — `/vais 로그인은 어떻게 만들어?`, 또는 `/vais` 없는 개발 질문 | — | **설명** | 아래 "설명" |
+| `회의: <주제>` | 토론, 협의, meeting | **회의** | `meeting.md`. 설명 중 장단점이 크게 갈려도 제안한다 |
+| `만들어: <요청>` | 고쳐줘, 추가해줘, 바꿔줘, 구현해줘, build, fix | **만들기** | `build.md` |
+| `흡수 <경로·URL·붙여 넣은 내용>` | 가져와, absorb | **흡수** | `absorb.md` |
+| `저장` | 커밋, commit, save | 저장 | 아래 "저장" |
+| `되돌리기` | 되돌려, 롤백, undo, rollback | 되돌리기 | 아래 "되돌리기" |
+| `팀` | 전문가, 명단, team | 명단 | `vais.js team` 결과를 그대로 보인다 |
+| `결정` | 결정 기록, decisions | 결정 기록 보기 | `docs/vais/decisions.md` 를 읽어 최근 10개를 보인다 |
+| `보고서 <주제>` | 보고, brief | 보고서 | `brief` 스킬 문서형 (기술 문서·보고 전문가) |
+| `슬라이드 <주제>` | 발표 자료, 덱, deck, `brief … --deck` | 슬라이드 | `brief` 스킬 덱 (`--deck`) |
+| `그림 <요청>` | 다이어그램, 흐름도, 구조도, diagram | 그림 | `diagram` 스킬 |
+| `점검` | 건강검진, doctor | 건강검진 | `vais.js doctor` 결과를 그대로 보인다 |
+
+판단 방법:
+
+1. **문장 뜻으로 판단한다.** 키워드는 힌트이지 글자 맞추기가 아니다. `/vais 저장 기능은 어떻게 만들어?` 는 "저장" 이 들어 있어도 질문이므로 설명이다.
+2. **애매하면 설명으로 간다.** 파일을 건드리지 않는 쪽이 기본이다. 설명 끝에 "만들까요?" 를 물을 수는 있지만, 확인 없이 만들기로 넘어가지 않는다. 저장·되돌리기·만들기·회의는 모두 실행 전에 초안·목록·계획·안건을 먼저 보이므로, 잘못 알아들어도 파일은 바뀌지 않는다.
+3. **키워드를 맨 앞에 두면 확실하다.** 사용자가 어떻게 써야 하는지 물으면 `/vais 저장`, `/vais 회의: DB 선택` 처럼 키워드를 앞에 두라고 안내한다.
 
 ## 전문가 고르기
 
