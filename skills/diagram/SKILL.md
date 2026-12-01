@@ -3,9 +3,9 @@ name: diagram
 description: >
   VAIS 다이어그램 스킬. 흐름도·유저 저니·스윔레인·시퀀스·상태 기계·구조도·상위 구조·데이터 흐름·ER·타임라인·트리
   11종을 외부 의존성 없는 HTML + 인라인 SVG 한 파일로 그리고, 요청 시 SVG·PNG 로 내보낸다.
-  Use when the user asks for a diagram, flowchart, user flow, sequence, state, architecture, ER, timeline, tree,
-  다이어그램, 흐름도, 유저 플로우, 시퀀스, 구조도, 화면 흐름, or invokes `/vais 그림 <요청>` (별칭 `/vais diagram`);
-  also when a VAIS expert (화면 설계·테크 리드·데이터·기술 문서) needs a picture.
+  Use when the user asks for a static diagram, flowchart, sequence, state, architecture, ER, timeline, tree,
+  다이어그램, 흐름도, 시퀀스, 구조도, or invokes `/vais 그림 <요청>` (별칭 `/vais diagram`);
+  also when a VAIS expert (화면 설계·테크 리드·데이터·기술 문서) needs a picture. 기획 회의에서 같이 보며 고치는 인터랙티브 사용자 플로우는 flow 스킬(/vais 플로우).
 license: MIT
 metadata:
   origin: "cathrynlavery/diagram-design main@9874ad7 (2026-09-17, MIT, 수정본)"

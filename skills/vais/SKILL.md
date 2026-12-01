@@ -1,7 +1,7 @@
 ---
 name: vais
-description: VAIS 전문가 팀 — 서비스 기획·화면 설계·디자인·프론트엔드·백엔드·데이터·인프라·QA·보안·AI·기술 문서·테크 리드 12명이 질문에 맞춰 나와 설명하거나, 회의로 합의안을 만들거나, 직접 만든다. Use for /vais, and for any software development question or request (기획, 화면, 디자인, 프론트, 백엔드, DB, 배포, 테스트, 보안, AI 기능, 문서) where an expert explanation, a trade-off decision, or building with a confirmed plan helps. Also handles /vais 회의, 만들어, 흡수, 저장, 되돌리기, 팀, 결정, 보고서, 슬라이드, 그림, 점검 (영어 별칭 commit, undo, team, brief, diagram, doctor 등도 받는다).
-argument-hint: "질문 | 회의: <주제> | 만들어: <요청> | 흡수 <경로|URL> | 저장 | 되돌리기 | 팀 | 결정 | 보고서 | 슬라이드 | 그림 | 점검"
+description: VAIS 전문가 팀 — 서비스 기획·화면 설계·디자인·프론트엔드·백엔드·데이터·인프라·QA·보안·AI·기술 문서·테크 리드 12명이 질문에 맞춰 나와 설명하거나, 회의로 합의안을 만들거나, 직접 만든다. Use for /vais, and for any software development question or request (기획, 화면, 디자인, 프론트, 백엔드, DB, 배포, 테스트, 보안, AI 기능, 문서) where an expert explanation, a trade-off decision, or building with a confirmed plan helps. Also handles /vais 회의, 만들어, 흡수, 저장, 되돌리기, 팀, 결정, 보고서, 슬라이드, 그림, 플로우, 점검 (영어 별칭 commit, undo, team, brief, diagram, doctor 등도 받는다).
+argument-hint: "질문 | 회의: <주제> | 만들어: <요청> | 흡수 <경로|URL> | 저장 | 되돌리기 | 팀 | 결정 | 보고서 | 슬라이드 | 그림 | 플로우 | 점검"
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit, Agent, AskUserQuestion, WebSearch, WebFetch
 ---
 
@@ -29,7 +29,8 @@ allowed-tools: Read, Grep, Glob, Bash, Write, Edit, Agent, AskUserQuestion, WebS
 | `결정` | 결정 기록, decisions | 결정 기록 보기 | `docs/vais/decisions.md` 를 읽어 최근 10개를 보인다 |
 | `보고서 <주제>` | 보고, brief | 보고서 | `brief` 스킬 문서형 (기술 문서·보고 전문가) |
 | `슬라이드 <주제>` | 발표 자료, 덱, deck, `brief … --deck` | 슬라이드 | `brief` 스킬 덱 (`--deck`) |
-| `그림 <요청>` | 다이어그램, 흐름도, 구조도, diagram | 그림 | `diagram` 스킬 |
+| `그림 <요청>` | 다이어그램, 흐름도, 구조도, diagram | 그림 | `diagram` 스킬 — 문서에 넣는 정적 그림 11종 |
+| `플로우 <주제>` | 사용자 플로우, 유저 플로우, user flow | 플로우 | `flow` 스킬 — 회의에서 갈래를 눌러 따라가는 인터랙티브 플로우 (화면 설계·서비스 기획) |
 | `점검` | 건강검진, doctor | 건강검진 | `vais.js doctor` 결과를 그대로 보인다 |
 
 판단 방법:

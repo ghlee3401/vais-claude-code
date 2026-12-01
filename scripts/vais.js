@@ -7,6 +7,7 @@
 //   checkpoint save "<이름>"     작업 폴더 저장점 / list / restore <id|latest> / diff <id|latest>
 //   screenshot <url|파일> --out <폴더>   데스크톱·모바일 PNG (로컬 Chrome)
 //   diagram export --file <html> [--svg] [--png]
+//   flow check <html>  · flow embed <html>   논의용 사용자 플로우 검사 · 화면 넣은 공유용 파일
 //   secret-scan                  저장소 전체 비밀값 검사
 //   doctor                       환경·플러그인 건강검진
 
@@ -92,6 +93,26 @@ function cmdDiagram(args) {
   print(exportDiagram(process.cwd(), file, { svg: Boolean(flag(args, '--svg')), png: Boolean(flag(args, '--png')) }));
 }
 
+function cmdFlow(args) {
+  const flow = require('../lib/flow');
+  const [action, file] = positional(args);
+  if (!file || !['check', 'embed'].includes(action)) throw new Error('flow check <html> | flow embed <html>');
+  if (action === 'embed') {
+    const result = flow.embed(file);
+    print(`✓ 공유용 파일 ${path.relative(process.cwd(), result.file)} (화면 ${result.embedded}장, ${Math.round(result.bytes / 1024)}KB)${result.missing.length ? `\n⚠ 못 넣은 화면: ${result.missing.join(', ')}` : ''}`);
+    return;
+  }
+  const result = flow.check(file);
+  const lines = [];
+  result.errors.forEach(e => lines.push(`❌ ${e}`));
+  result.warnings.forEach(w => lines.push(`⚠ ${w}`));
+  if (result.layout.ran) result.layout.issues.forEach(x => lines.push(`❌ 배치: ${({ 'node-overlap': '상자 겹침', 'edge-through-note': '선이 메모를 지나감' })[x.type] || '선이 상자를 지나감'} — ${x.edge || x.node} / ${x.other || x.node}`));
+  else lines.push(`⚠ ${result.layout.reason}`);
+  lines.push(result.ok ? '✓ 플로우 검사 통과' : '❌ 고칠 것이 있습니다 (배치 문제는 col·row 를 옮기거나 note 를 noteAbove 로)');
+  print(lines.join('\n'));
+  if (!result.ok) process.exitCode = 1;
+}
+
 function cmdSecretScan() {
   process.exitCode = require('../lib/secrets').main(process.cwd());
 }
@@ -109,6 +130,7 @@ const COMMANDS = {
   checkpoint: cmdCheckpoint,
   screenshot: cmdScreenshot,
   diagram: cmdDiagram,
+  flow: cmdFlow,
   'secret-scan': cmdSecretScan,
   doctor: cmdDoctor,
 };

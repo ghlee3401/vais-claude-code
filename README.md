@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-5.2.0-blue?style=flat-square" alt="version" />
+  <img src="https://img.shields.io/badge/version-5.3.0-blue?style=flat-square" alt="version" />
   <img src="https://img.shields.io/badge/Claude_Code-plugin-7C3AED?style=flat-square" alt="Claude Code Plugin" />
   <img src="https://img.shields.io/badge/license-MIT-brightgreen?style=flat-square" alt="license" />
 </p>
@@ -44,6 +44,7 @@
 | `/vais 되돌리기` | 체크포인트 목록에서 골라 작업 폴더를 그 상태로 |
 | `/vais 팀` · `/vais 결정` · `/vais 점검` | 명단 · 결정 기록 · 건강검진 |
 | `/vais 보고서 <주제>` · `/vais 슬라이드 <주제>` · `/vais 그림 <요청>` | 임원 보고서 · 발표 슬라이드 · 다이어그램 |
+| `/vais 플로우 <주제>` | 기획 회의용 사용자 플로우 — 갈래를 누르면 길이 밝아지고, 상자를 누르면 설명·실제 화면, 기본 경로·변경점·확인 필요 |
 
 키워드는 한글이 기본이고, 영어 별칭(`commit`·`undo`·`brief`·`diagram`·`doctor` 등)도 같은 절차로 간다. 전체 표는 `skills/vais/SKILL.md`.
 
@@ -87,6 +88,7 @@ node scripts/vais.js route "<질문>"             # 전문가 후보 (힌트)
 node scripts/vais.js checkpoint save "<이름>"   # list · restore <id|latest> · diff <id|latest>
 node scripts/vais.js screenshot <url|파일> --out <폴더>   # 데스크톱·모바일 PNG (로컬 Chrome)
 node scripts/vais.js diagram export --file <html> --svg --png
+node scripts/vais.js flow check <html>          # 플로우 형식·배치 검사 · flow embed <html> = 화면 넣은 공유용 파일
 node scripts/vais.js secret-scan               # 저장소 전체 비밀값 검사
 node scripts/vais.js doctor                    # 건강검진
 ```
@@ -107,9 +109,9 @@ team.json                 전문가 명단 정본
 agents/<id>.md            전문가 12명 (성격·판단 기준·기본값·응답 모양)
 knowledge/<id>/*.md       전문 지식 · knowledge/SOURCES.md 흡수 출처
 skills/vais/              SKILL.md(입구) · meeting.md · build.md · absorb.md
-skills/brief/ · skills/diagram/   보고서·다이어그램
+skills/brief/ · skills/diagram/ · skills/flow/   보고서 · 다이어그램 · 논의용 사용자 플로우
 hooks/                    session-start.js(팀 소개) · guard.js(안전망)
-lib/                      guard · secrets · checkpoint · team · config · doctor · screen-capture · diagram-export
+lib/                      guard · secrets · checkpoint · team · config · doctor · screen-capture · diagram-export · flow
 scripts/vais.js           도구 모음
 ```
 

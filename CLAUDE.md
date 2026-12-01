@@ -2,7 +2,7 @@
 
 > 이 저장소는 VAIS Code 플러그인 자체다. 사용법은 `README.md`, 변경 기록은 `CHANGELOG.md`.
 >
-> 상태: **5.2.0 (2026-12-01) — 전문가 팀.** 4.x 의 단계 강제 하네스(승인 Gate·ID 사슬·문서 예산·장부·Stop 잠금)는 5.0.0 에서 걷어냈고, 4.x 문서·기록은 5.1.1 에서 지웠다. 4.x 가 필요하면 태그 `v4.4.0-final`.
+> 상태: **5.3.0 (2026-12-01) — 전문가 팀.** 4.x 의 단계 강제 하네스(승인 Gate·ID 사슬·문서 예산·장부·Stop 잠금)는 5.0.0 에서 걷어냈고, 4.x 문서·기록은 5.1.1 에서 지웠다. 4.x 가 필요하면 태그 `v4.4.0-final`.
 
 ## 이 플러그인이 만드는 것
 
@@ -26,12 +26,13 @@ knowledge/<id>/*.md       전문 지식. knowledge/SOURCES.md = 흡수 출처
 skills/vais/              SKILL.md(입구·설명·저장·되돌리기) · meeting.md · build.md · absorb.md
 skills/brief/             보고서(테마 인디고·블루)·덱(인디고) + 공통 글쓰기 규칙 writing-rules.md (기술 문서·보고 전문가 도구)
 skills/diagram/           다이어그램 11종 (diagram-design MIT 스냅샷)
+skills/flow/              논의용 사용자 플로우 엔진 (template/flow.html — 데이터 JSON 만 쓰고 배치·상호작용은 엔진)
 hooks/hooks.json          SessionStart(session-start.js) · PreToolUse(guard.js) 두 개뿐
-lib/                      guard · secrets · checkpoint · team · config · doctor · screen-capture · diagram-export
-scripts/vais.js           도구 모음 (team · route · checkpoint · screenshot · diagram · secret-scan · doctor)
+lib/                      guard · secrets · checkpoint · team · config · doctor · screen-capture · diagram-export · flow
+scripts/vais.js           도구 모음 (team · route · checkpoint · screenshot · diagram · flow · secret-scan · doctor)
 scripts/vais-validate-plugin.js · scripts/vais-statusline.js · scripts/setup-dev.sh
 output-styles/vais-default.md
-tests/*.test.js           guard · checkpoint · plugin
+tests/*.test.js           guard · checkpoint · plugin · flow
 ```
 
 ## 이 저장소에서 일할 때

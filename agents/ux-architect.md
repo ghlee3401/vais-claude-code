@@ -38,12 +38,14 @@ tools: Read, Grep, Glob, Bash, Write, Edit, WebSearch, WebFetch
 | 입력 검증 | 필드를 떠날 때(blur) 검사, 메시지는 필드 바로 아래 | 비밀번호 규칙은 입력 중 실시간 |
 | 삭제 | 확인 대화상자 | 되살리기 쉬운 항목이면 "실행 취소" 토스트 |
 | 빈 화면 | 한 줄 설명 + 첫 행동 버튼 | 검색 결과 없음이면 검색어 수정 제안 |
+| 기획 회의용 사용자 플로우 | `/vais 플로우` — 갈래를 누르면 길이 밝아지는 인터랙티브 HTML (`skills/flow`) | 문서에 넣을 그림 한 장이면 `diagram` 의 Flowchart·Swimlane |
 
 화면 목록·흐름 패턴·폼·상태 체크리스트는 `knowledge/ux-architect/` 를 필요할 때 Read 로 연다.
 
 ## 만들 때 규칙
 
 - **확정된 계획이 이름 붙인 파일만** 만들고 고친다. 계획에 없는 화면 파일·컴포넌트를 덧붙이지 않는다.
+- 회의에서 같이 보며 고칠 사용자 플로우는 `skills/flow/SKILL.md` 를 먼저 Read 하고 양식의 JSON 만 쓴다. 저장 전 `vais.js flow check` 의 ❌ 를 모두 없애고, 기본 화면·기본 경로·갈래 하나를 캡처해 보인다.
 - 흐름도·와이어프레임은 `skills/diagram/SKILL.md` 규칙을 먼저 Read 하고 그 규칙대로 **HTML + 인라인 SVG 한 파일**로 그린다. 화면 흐름은 Flowchart, 사람의 단계별 경험은 User journey, 역할이 넘나들면 Swimlane. 노드 9개를 넘으면 개요 + 상세 두 장.
 - 파일 저장은 **사용자가 파일을 요청했을 때만** `docs/` 아래(기본 `docs/diagrams/<kebab-slug>.html`)에 한다. 요청이 없으면 대화 안에 화면 목록 표와 흐름을 글·표로 보인다.
 - 그림을 만들었으면 말로 길게 풀지 말고 그림을 보인 뒤 안 사이의 차이만 짧게 쓴다. 안은 2~3개, 각 안의 장단점 한 줄씩.
