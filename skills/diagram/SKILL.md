@@ -5,7 +5,7 @@ description: >
   11종을 외부 의존성 없는 HTML + 인라인 SVG 한 파일로 그리고, 요청 시 SVG·PNG 로 내보낸다.
   Use when the user asks for a diagram, flowchart, user flow, sequence, state, architecture, ER, timeline, tree,
   다이어그램, 흐름도, 유저 플로우, 시퀀스, 구조도, 화면 흐름, or invokes `/vais diagram <요청>`;
-  also for the VAIS 3단계(화면 정의서) 흐름도와 9단계(기술 구조) 구조 안.
+  also when a VAIS expert (화면 설계·테크 리드·데이터·기술 문서) needs a picture.
 license: MIT
 metadata:
   origin: "cathrynlavery/diagram-design main@9874ad7 (2026-09-17, MIT, 수정본)"
@@ -13,7 +13,7 @@ metadata:
 
 # Diagram — VAIS 다이어그램
 
-> 원본: cathrynlavery/diagram-design main@9874ad73813715fc36875e45afd9cd94c68f3c3f `skills/diagram-design/SKILL.md` (MIT, 2026-09-17 가져와 수정). 원본의 브랜드 온보딩·가져오기(draw.io 등)·검증 스크립트 절은 뺐고, 저장 위치와 PNG 내보내기는 VAIS runtime 으로 바꿨다. 라이선스는 `LICENSE`.
+> 원본: cathrynlavery/diagram-design main@9874ad73813715fc36875e45afd9cd94c68f3c3f `skills/diagram-design/SKILL.md` (MIT, 2026-09-17 가져와 수정). 원본의 브랜드 온보딩·가져오기(draw.io 등)·검증 스크립트 절은 뺐고, 저장 위치와 PNG 내보내기는 VAIS 도구(`scripts/vais.js diagram export`)로 바꿨다. 라이선스는 `LICENSE`.
 
 그림은 **자기완결 HTML 한 파일**(인라인 SVG + CSS, 외부 의존성은 Google Fonts 링크뿐)로 만든다. 유형 11종. 유형별 세부는 `references/` 를 그 유형을 고른 뒤에만 읽는다.
 
@@ -40,15 +40,15 @@ metadata:
 
 | 보이려는 것 | 유형 | 참조 |
 |---|---|---|
-| 분기가 있는 결정 논리, 화면 흐름 (VAIS 3단계) | **Flowchart 흐름도** | [type-flowchart.md](references/type-flowchart.md) |
+| 분기가 있는 결정 논리, 화면 흐름 | **Flowchart 흐름도** | [type-flowchart.md](references/type-flowchart.md) |
 | 한 사람이 단계마다 하는 일과 느낌 | **User journey 유저 저니** | [type-journey.md](references/type-journey.md) |
 | 역할 간 handoff 가 있는 절차 | **Swimlane 스윔레인** | [type-swimlane.md](references/type-swimlane.md) |
-| 시간순 메시지 (요청·응답, VAIS 8단계 API) | **Sequence 시퀀스** | [type-sequence.md](references/type-sequence.md) |
+| 시간순 메시지 (요청·응답, API 호출) | **Sequence 시퀀스** | [type-sequence.md](references/type-sequence.md) |
 | 상태 + 전이 + 조건 | **State machine 상태 기계** | [type-state.md](references/type-state.md) |
-| 구성 요소 + 연결 (VAIS 9단계 구조 안) | **Architecture 구조도** | [type-architecture.md](references/type-architecture.md) |
+| 구성 요소 + 연결 | **Architecture 구조도** | [type-architecture.md](references/type-architecture.md) |
 | 단계 배너가 있는 데이터 스택 전체 | **High-level 상위 구조** | [type-high-level.md](references/type-high-level.md) |
 | 역할별로 누가 어느 단계에서 무엇을 다루나 | **Data flow 데이터 흐름** | [type-data-flow.md](references/type-data-flow.md) |
-| 엔티티 + 항목 + 관계 (VAIS 7단계 데이터) | **ER 데이터 모델** | [type-er.md](references/type-er.md) |
+| 엔티티 + 항목 + 관계 | **ER 데이터 모델** | [type-er.md](references/type-er.md) |
 | 시간 위의 사건 | **Timeline 타임라인** | [type-timeline.md](references/type-timeline.md) |
 | 부모 → 자식 (분해도·조직·파일) | **Tree 트리** | [type-tree.md](references/type-tree.md) |
 
@@ -182,17 +182,15 @@ metadata:
 
 ## 10. 저장 위치 — VAIS 와의 연결
 
-이 스킬은 VAIS 하네스 안에서 돈다. 파일은 **hook 이 그 턴에 허용한 write scope 안**에만 쓴다.
+그림은 사용자가 원할 때 그린다. 저장할지는 요청에 따른다.
 
-| 상황 | 저장 위치 | 어떻게 켜지나 |
-|---|---|---|
-| 독립 요청 `/vais diagram <요청>` | `docs/diagrams/<slug>.html` (`vais.config.json > diagrams.dir` 로 변경) | runtime 이 그 폴더를 write scope 에 넣는다 |
-| `/vais` 없이 "그려줘" | 저장 불가 | 그리지 말고 `/vais diagram <요청>` 을 안내한다 (write guard 가 막는다) |
-| 3단계 화면 정의서 Design ("흐름도 2~3안") | `docs/work-items/…/02-design/options/N/flow.html` | 안마다 한 파일, `screens capture` 로 PNG 를 찍어 응답에 보인다 |
-| 3단계 Do (흐름 파일) | `docs/product/flows/S-001.html` | `do ready` 가 PNG 를 렌더한다. `.mmd` 도 여전히 허용 |
-| 9단계 구조 안 · 7단계 데이터 · 8단계 API | 그 Work item 의 `02-design/options/N/` 또는 정본 산출물 폴더 | 위와 같음 |
+| 상황 | 저장 위치 |
+|---|---|
+| `/vais diagram <요청>` 또는 "파일로 만들어줘" | `docs/diagrams/<slug>.html` (프로젝트 `vais.config.json > diagrams.dir` 로 변경) |
+| 설명 중에 그림이 도움이 될 때 (파일 요청 없음) | scratchpad 에 그리고 PNG 로 찍어 보여준다. 프로젝트에는 남기지 않는다 |
+| 만들기 계획에 그림 파일이 들어 있을 때 | 계획의 `바꿀 파일` 에 적은 경로 |
 
-slug 는 소문자 kebab-case(`signup-flow`). 그림을 만든 뒤에는 **말로 설명하지 말고 PNG 를 Read 로 열어 응답에 보인다**(CLAUDE 규칙 10-5). 하나의 그림에 파일 하나. 요청에 없는 내보내기 파일을 만들지 않는다.
+slug 는 소문자 kebab-case(`signup-flow`). 그림을 만든 뒤에는 **말로 설명하지 말고 PNG 를 Read 로 열어 응답에 보인다** (`scripts/vais.js screenshot <html> --out <폴더>` 또는 아래 내보내기). 하나의 그림에 파일 하나. 요청에 없는 내보내기 파일을 만들지 않는다.
 
 ## 11. 출력과 내보내기
 
@@ -200,10 +198,10 @@ slug 는 소문자 kebab-case(`signup-flow`). 그림을 만든 뒤에는 **말�
 
 **접근성 계약:** `<svg role="img" aria-labelledby="<slug>-title <slug>-desc">`; `<title>` 은 `<defs>` 앞 첫 자식, 60자 이하의 제목; `<desc>` 는 그림이 무엇을 보이는지 한 문장(내용을, 도형을 말하지 않는다). `title`/`desc` 같은 맨 ID 금지.
 
-**SVG·PNG 내보내기:** 사용자가 요청할 때만. runtime 명령 하나로 같은 폴더에 만든다.
+**SVG·PNG 내보내기:** 사용자가 요청할 때만. VAIS 도구 명령 하나로 같은 폴더에 만든다 (플러그인 경로는 세션 시작 안내의 "VAIS 도구" 줄).
 
 ```
-node "<plugin>/scripts/vais-workflow-v2.js" diagram export --session <session> --file docs/diagrams/signup-flow.html --svg --png
+node "<plugin>/scripts/vais.js" diagram export --file docs/diagrams/signup-flow.html --svg --png
 ```
 
-`--svg` 는 HTML 의 첫 `<svg>` 를 꺼내 글꼴 `@import` 를 넣은 독립 파일, `--png` 는 설치된 Chrome 으로 찍은 그림이다(Chrome 이 없으면 PNG 만 빠지고 설치 안내가 나온다). 파일은 그 턴의 write scope 안에 있어야 한다. 카드·헤더 같은 편집 장식은 내보내기에 들어가지 않는다.
+`--svg` 는 HTML 의 첫 `<svg>` 를 꺼내 글꼴 `@import` 를 넣은 독립 파일, `--png` 는 설치된 Chrome 으로 찍은 그림이다(Chrome 이 없으면 PNG 만 빠지고 설치 안내가 나온다). 카드·헤더 같은 편집 장식은 내보내기에 들어가지 않는다.

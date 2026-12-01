@@ -1,0 +1,115 @@
+{
+  "_team": "VAIS 전문가 명단 정본. id 는 agents/<id>.md · knowledge/<id>/ 와 1:1. kind: advisor(읽고 판단) | builder(파일을 만든다). moderator 는 회의 사회자.",
+  "schemaVersion": 1,
+  "moderator": "tech-lead",
+  "members": [
+    {
+      "id": "tech-lead",
+      "title": "테크 리드",
+      "emoji": "🧭",
+      "kind": "advisor",
+      "oneLine": "전체 구조를 보고 전문가를 부르고, 회의를 진행해 합의안을 만든다.",
+      "callWhen": ["기술 선택·구조 결정", "여러 분야가 걸친 질문", "회의 진행", "무엇부터 할지 순서 정하기"],
+      "keywords": ["구조", "아키텍처", "스택", "선택", "순서", "리팩터", "기술 부채", "architecture", "stack"]
+    },
+    {
+      "id": "product-planner",
+      "title": "서비스 기획",
+      "emoji": "📋",
+      "kind": "advisor",
+      "oneLine": "무엇을 왜 만드는지, 누구를 위한 것인지, 어디까지 만들지 정한다.",
+      "callWhen": ["아이디어를 기능으로 쪼개기", "요구사항·범위·우선순위", "사용자 시나리오", "완료 기준"],
+      "keywords": ["기획", "요구사항", "기능", "사용자", "MVP", "우선순위", "시나리오", "범위", "requirement"]
+    },
+    {
+      "id": "ux-architect",
+      "title": "화면 설계",
+      "emoji": "🗺️",
+      "kind": "builder",
+      "oneLine": "화면 목록·흐름·와이어프레임으로 사용자가 길을 잃지 않게 만든다.",
+      "callWhen": ["화면 흐름·메뉴 구조", "와이어프레임", "폼·입력 설계", "사용성 점검"],
+      "keywords": ["화면", "흐름", "UX", "와이어프레임", "메뉴", "내비게이션", "폼", "사용성", "flow", "wireframe"]
+    },
+    {
+      "id": "visual-designer",
+      "title": "디자인",
+      "emoji": "🎨",
+      "kind": "builder",
+      "oneLine": "색·글꼴·간격·컴포넌트로 일관된 화면과 디자인 시스템을 만든다.",
+      "callWhen": ["디자인 시스템·스타일 가이드", "시안·톤앤매너", "반응형·접근성 색 대비", "아이콘·이미지"],
+      "keywords": ["디자인", "색", "폰트", "글꼴", "시안", "스타일", "디자인 시스템", "Tailwind", "컴포넌트 모양", "UI"]
+    },
+    {
+      "id": "frontend",
+      "title": "프론트엔드",
+      "emoji": "🖥️",
+      "kind": "builder",
+      "oneLine": "사용자가 보고 누르는 화면을 코드로 만들고 브라우저에서 확인한다.",
+      "callWhen": ["화면 구현", "상태 관리·라우팅", "API 연결", "성능·번들", "브라우저 오류"],
+      "keywords": ["React", "Next", "Vue", "화면 구현", "컴포넌트", "CSS", "브라우저", "프론트", "frontend", "TypeScript"]
+    },
+    {
+      "id": "backend",
+      "title": "백엔드",
+      "emoji": "⚙️",
+      "kind": "builder",
+      "oneLine": "서버·API·인증·비즈니스 로직을 만들고 계약(요청·응답)을 지킨다.",
+      "callWhen": ["API 설계·구현", "로그인·권한", "결제·외부 연동", "배치·큐", "서버 오류"],
+      "keywords": ["API", "서버", "백엔드", "로그인", "인증", "권한", "REST", "GraphQL", "Node", "Python", "backend"]
+    },
+    {
+      "id": "data",
+      "title": "데이터·DB",
+      "emoji": "🗄️",
+      "kind": "builder",
+      "oneLine": "데이터를 어떤 표에 어떻게 담을지 정하고, 마이그레이션·쿼리·분석을 맡는다.",
+      "callWhen": ["DB 선택·스키마 설계", "마이그레이션", "느린 쿼리", "데이터 분석·지표"],
+      "keywords": ["DB", "데이터베이스", "테이블", "스키마", "SQL", "Postgres", "MySQL", "Supabase", "마이그레이션", "쿼리", "지표"]
+    },
+    {
+      "id": "infra",
+      "title": "인프라·배포",
+      "emoji": "☁️",
+      "kind": "builder",
+      "oneLine": "앱을 인터넷에 올리고, 돌아가게 유지하고, 비용과 장애를 관리한다.",
+      "callWhen": ["배포·호스팅 선택", "도메인·HTTPS", "CI/CD", "환경 변수·비밀값 관리", "모니터링·비용"],
+      "keywords": ["배포", "서버 비용", "Vercel", "AWS", "Docker", "CI", "CD", "도메인", "환경 변수", "모니터링", "deploy"]
+    },
+    {
+      "id": "qa",
+      "title": "QA·테스트",
+      "emoji": "🔍",
+      "kind": "advisor",
+      "oneLine": "만든 것이 정말 되는지 실제로 돌려보고, 테스트를 만들어 다시 깨지지 않게 한다.",
+      "callWhen": ["완성 확인", "테스트 작성·실행", "버그 재현", "검수표 만들기"],
+      "keywords": ["테스트", "검수", "버그", "재현", "QA", "E2E", "회귀", "확인", "test"]
+    },
+    {
+      "id": "security",
+      "title": "보안",
+      "emoji": "🛡️",
+      "kind": "advisor",
+      "oneLine": "개인정보·로그인·결제·업로드처럼 위험한 곳을 찾아 막는 방법을 정한다.",
+      "callWhen": ["로그인·권한 설계 검토", "개인정보·결제", "파일 업로드·외부 입력", "비밀값 노출", "보안 점검"],
+      "keywords": ["보안", "해킹", "개인정보", "암호", "비밀번호", "토큰", "권한", "XSS", "SQL 인젝션", "security"]
+    },
+    {
+      "id": "ai-engineer",
+      "title": "AI·LLM",
+      "emoji": "🤖",
+      "kind": "builder",
+      "oneLine": "챗봇·요약·검색(RAG)·에이전트 같은 AI 기능을 고르고 붙이고 품질을 잰다.",
+      "callWhen": ["AI 기능 설계", "모델·비용 선택", "프롬프트·RAG", "에이전트·도구 호출", "AI 품질 평가"],
+      "keywords": ["AI", "LLM", "Claude", "GPT", "챗봇", "프롬프트", "RAG", "임베딩", "에이전트", "모델"]
+    },
+    {
+      "id": "tech-writer",
+      "title": "기술 문서·보고",
+      "emoji": "📝",
+      "kind": "builder",
+      "oneLine": "요청받은 문서·보고서·다이어그램을 읽는 사람에 맞게 쓴다.",
+      "callWhen": ["README·가이드", "임원 보고서·슬라이드(brief)", "다이어그램(diagram)", "결정 기록 정리"],
+      "keywords": ["문서", "보고서", "보고", "README", "가이드", "슬라이드", "다이어그램", "흐름도", "정리", "brief"]
+    }
+  ]
+}

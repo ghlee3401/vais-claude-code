@@ -5,15 +5,15 @@
     "email": "57140818+ghlee3401@users.noreply.github.com"
   },
   "metadata": {
-    "description": "VAIS Code — 비개발자가 개발자처럼 웹 앱을 만들게 해주는 Claude Code 하네스. 단일 /vais 진입, 5단계 상태 머신 강제, 독립 AI QA, runtime write scope guard.",
-    "version": "4.4.0"
+    "description": "VAIS Code — 개발을 돕는 전문가 팀 12명. 설명·회의·만들기·흡수, 체크포인트, 안전망.",
+    "version": "5.0.0"
   },
   "plugins": [
     {
       "name": "vais-code",
       "source": "./",
-      "description": "Development harness for non-developers: one /vais entry drives Plan→Design→Do→Review→Report with runtime-enforced approvals, write scopes, independent read-only AI QA, and frozen Reports.",
-      "version": "4.4.0",
+      "description": "A team of 12 development experts (planning, UX, design, frontend, backend, data, infra, QA, security, AI, docs, tech lead) that explain, deliberate in meetings, build after one confirmation, and absorb external work by extraction or reverse-engineering. Checkpoints and a minimal safety net.",
+      "version": "5.0.0",
       "author": {
         "name": "VAIS Voice",
         "email": "57140818+ghlee3401@users.noreply.github.com"
@@ -22,8 +22,8 @@
       "license": "MIT",
       "category": "development",
       "keywords": [
-        "harness",
-        "workflow",
+        "agents",
+        "team",
         "development",
         "qa",
         "planning",

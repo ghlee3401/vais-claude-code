@@ -1,5 +1,28 @@
 # Changelog
 
+## [5.0.0] - 2026-12-01
+
+> 전면 개편: 단계 강제 하네스 → **전문가 팀**. 4.x 는 승인 Gate·ID 사슬·문서 예산·장부·Stop 잠금 때문에 사용자가 일일이 확인해야 했고, 하네스를 쓰는 시간이 오히려 늘었다. 5.0 은 질문에 맞는 전문가가 설명·회의·만들기를 하고, 코드로 막는 것은 안전망 둘(위험 명령·비밀값)만 남긴다. 4.x 기록은 `docs/archive/v4/`, 롤백 태그 `v4.4.0-final`.
+
+### Added
+
+- **전문가 12명** — `team.json` + `agents/<id>.md` + `knowledge/<id>/`: 테크 리드(사회자)·서비스 기획·화면 설계·디자인·프론트엔드·백엔드·데이터·DB·인프라·배포·QA·테스트·보안·AI·LLM·기술 문서·보고. 모두 같은 `응답 모양`(설명·회의 라운드 1/2·만들기)
+- **`/vais` 스킬 재작성** — 설명(서브에이전트 없이 전문가 관점으로 답함) · 회의(`meeting.md`: 독립 의견 → 충돌 시 2라운드 → 합의안·남은 이견·정할 것) · 만들기(`build.md`: 계획 한 화면 → 확인 1회 → 체크포인트 → 구현 → QA 확인) · 흡수(`absorb.md`: 추출/역설계, 라이선스 규칙, `knowledge/SOURCES.md`) · 저장 · 되돌리기 · 결정 기록(`docs/vais/decisions.md`)
+- **안전망** — `lib/guard.js` + `hooks/guard.js`(PreToolUse): 되돌릴 수 없는 명령은 deny, 위험하지만 쓸 일이 있는 명령은 ask, 파일 속 비밀값은 deny(`.env` 허용). `VAIS_GUARD_OFF=1` · `guard.enabled=false`
+- **체크포인트** — `lib/checkpoint.js`: 임시 index 로 작업 폴더 전체를 `refs/vais/checkpoints/` 에 저장. 브랜치·index 무변경, 되돌리기 전 자동 저장, 최근 50개
+- **도구 모음** `scripts/vais.js` — team · route · checkpoint · screenshot · diagram export · secret-scan · doctor
+
+### Removed
+
+- v2 runtime 전체(`lib/workflow/v2` 41 모듈, `contracts/`, `schemas/`, 내부 CLI, UserPromptSubmit·PostToolUse·Stop 훅, `v2-specialist`), 회귀 장면 테스트, 의존성 ajv·gray-matter·js-yaml
+- `ONBOARDING.md`, `docs/harness`·`docs/product`·`docs/work-items`·`docs/features` → `docs/archive/v4/` 로 이동
+
+### Changed
+
+- `diagram` 스킬: write scope·단계 연결 제거, 내보내기는 `vais.js diagram export`. `brief` 스킬: 기술 문서·보고 전문가 도구
+- `vais.config.json`: `guard` · `decisionsFile` · `diagrams`. `workflowV2.mode=disabled` 는 4.x 설치본 호환용으로만 남김
+- 응답 스타일: 단일 목소리 → 말하는 전문가를 표시
+
 ## [4.4.0] - 2026-09-29
 
 > `unattended-chain` U1 마찰 제거. po_report 구성원 관리 21시간의 transaction 실패 13건은 전부 하네스 자신이 만든 것이었다(인가 만료 4, 문서 형식 6, 범위·파일 2). 자동 진행(U3)은 사람이 없는 동안 이런 거부가 나면 멈추므로, 뜻이 같은데 형식·시각 때문에 나는 거부를 runtime 이 흡수한다. 장부 결정 LG-c98b7753 · 부채 LG-0775d07a.
