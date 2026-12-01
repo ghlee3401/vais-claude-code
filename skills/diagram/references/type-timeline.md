@@ -15,6 +15,3 @@
 - Equal-spacing events that aren't equally spaced in time.
 - Missing axis labels ("what unit is this?").
 - Crowded labels without vertical offset — illegible.
-
-## Examples
-- `assets/example-timeline.html` — minimal light

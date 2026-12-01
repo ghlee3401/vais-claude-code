@@ -1,34 +1,9 @@
 {
   "name": "vais-code",
-  "version": "5.1.0",
+  "version": "5.1.1",
   "description": "VAIS Code — 개발을 돕는 전문가 팀 Claude Code 플러그인 (설명·회의·만들기·흡수)",
   "author": "ghlee3401",
   "license": "MIT",
-  "claude-plugin": {
-    "skills": [
-      "skills/vais/SKILL.md",
-      "skills/brief/SKILL.md",
-      "skills/diagram/SKILL.md"
-    ],
-    "agents": [
-      "agents/ai-engineer.md",
-      "agents/backend.md",
-      "agents/data.md",
-      "agents/frontend.md",
-      "agents/infra.md",
-      "agents/product-planner.md",
-      "agents/qa.md",
-      "agents/security.md",
-      "agents/tech-lead.md",
-      "agents/tech-writer.md",
-      "agents/ux-architect.md",
-      "agents/visual-designer.md"
-    ],
-    "hooks": [
-      "hooks/hooks.json"
-    ],
-    "outputStyles": "output-styles/vais-default.md"
-  },
   "scripts": {
     "test": "node --test tests/*.test.js",
     "lint": "eslint scripts/ lib/ hooks/ tests/ --max-warnings=0",

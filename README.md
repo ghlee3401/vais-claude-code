@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-5.1.0-blue?style=flat-square" alt="version" />
+  <img src="https://img.shields.io/badge/version-5.1.1-blue?style=flat-square" alt="version" />
   <img src="https://img.shields.io/badge/Claude_Code-plugin-7C3AED?style=flat-square" alt="Claude Code Plugin" />
   <img src="https://img.shields.io/badge/license-MIT-brightgreen?style=flat-square" alt="license" />
 </p>
@@ -111,7 +111,6 @@ skills/brief/ · skills/diagram/   보고서·다이어그램
 hooks/                    session-start.js(팀 소개) · guard.js(안전망)
 lib/                      guard · secrets · checkpoint · team · config · doctor · screen-capture · diagram-export
 scripts/vais.js           도구 모음
-docs/archive/v4/          4.x 하네스 기록 보관 (롤백 태그 v4.4.0-final)
 ```
 
 ## 개발

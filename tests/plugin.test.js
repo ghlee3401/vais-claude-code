@@ -15,12 +15,6 @@ test('플러그인 구조 검증이 통과한다 (명단·역할·지식·스킬
   assert.deepEqual(failures, []);
 });
 
-test('package.json 의 agents 목록이 agents/ 폴더와 같다', () => {
-  const listed = require('../package.json')['claude-plugin'].agents.slice().sort();
-  const actual = fs.readdirSync(path.join(ROOT, 'agents')).map(name => `agents/${name}`).sort();
-  assert.deepEqual(listed, actual);
-});
-
 test('모든 전문가의 응답 모양 절이 테크 리드와 같다', () => {
   const section = text => /## 응답 모양[\s\S]*?(?=\n## )/.exec(text)[0];
   const base = section(fs.readFileSync(path.join(ROOT, 'agents/tech-lead.md'), 'utf8'));

@@ -73,6 +73,3 @@ Rules:
 - Every box in coral ("this is important too") — hierarchy collapses.
 - Bidirectional arrow when one direction is obvious from context.
 - Legend floating inside the diagram area.
-
-## Examples
-- `assets/example-architecture.html` — minimal light

@@ -1,12 +1,8 @@
 node_modules/
-.vais/
 /references/
 .claude/settings.local.json
 .claude/settings.json
 .claude/agent-memory/
 *.log
 .DS_Store
-__pycache__/
-*.pyc
 .env
-docs/archive/v4/state/

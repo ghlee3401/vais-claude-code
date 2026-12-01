@@ -347,7 +347,3 @@ Above 4 lanes or 6 steps: split into two diagrams.
 - Lane tints over-applied — apply to ≤1 lane.
 
 ---
-
-## 12. Examples
-
-- `assets/example-data-flow.html` — minimal light (4-role × 5-step platform).

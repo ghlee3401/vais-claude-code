@@ -172,11 +172,11 @@ metadata:
 
 | 변형 | 파일 | 언제 |
 |---|---|---|
-| **Minimal light** (기본) | `assets/template.html`, `assets/example-<type>.html` | 스크린샷·문서 삽입용. 그림 + 제목 |
+| **Minimal light** (기본) | `assets/template.html` | 스크린샷·문서 삽입용. 그림 + 제목 |
 | **Minimal dark** | `assets/template-dark.html` | 다크 사이트·슬라이드 |
 
 1. `assets/template.html`(다크면 `template-dark.html`)을 복사한다.
-2. 행동이 중요하면 의미 패턴을 고르고, 유형 참조를 읽는다. 같은 유형의 `example-*.html` 이 있으면 구조를 참고한다(예제는 옛 스킨이라 색은 style-guide 를 따른다).
+2. 행동이 중요하면 의미 패턴을 고르고, 유형 참조를 읽는다.
 3. 아이브로·h1·SVG 본문을 바꾼다. `[diagram-slug]` 를 파일 slug 로, `<title>`/`<desc>` 를 채운다.
 4. §8 점검표를 돈다.
 

@@ -387,7 +387,3 @@ Reserved names `Orchestration`, `Security`, `Observability`, `Governance`, `Back
 - Source fanning out to >3 components without a hub.
 
 ---
-
-## 9. Examples
-
-- `assets/example-high-level.html` — horizontal-only, 5 phases, light skin.

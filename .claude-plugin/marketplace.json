@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "VAIS Code — 개발을 돕는 전문가 팀 12명. 설명·회의·만들기·흡수, 체크포인트, 안전망.",
-    "version": "5.1.0"
+    "version": "5.1.1"
   },
   "plugins": [
     {
       "name": "vais-code",
       "source": "./",
       "description": "A team of 12 development experts (planning, UX, design, frontend, backend, data, infra, QA, security, AI, docs, tech lead) that explain, deliberate in meetings, build after one confirmation, and absorb external work by extraction or reverse-engineering. Checkpoints and a minimal safety net.",
-      "version": "5.1.0",
+      "version": "5.1.1",
       "author": {
         "name": "VAIS Voice",
         "email": "57140818+ghlee3401@users.noreply.github.com"

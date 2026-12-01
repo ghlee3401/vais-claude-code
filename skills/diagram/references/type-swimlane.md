@@ -15,6 +15,3 @@
 - Lanes without labels.
 - A step drawn across two lanes (pick one owner).
 - Arrows that snake back and forth — reorder steps so the flow is mostly straight.
-
-## Examples
-- `assets/example-swimlane.html` — minimal light

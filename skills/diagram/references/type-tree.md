@@ -19,6 +19,3 @@
 - Diagonal connector lines.
 - Skipped levels (parent connected to grandchild with no middle).
 - Coral on root AND a leaf.
-
-## Examples
-- `assets/example-tree.html` — minimal light

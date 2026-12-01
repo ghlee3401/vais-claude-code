@@ -122,6 +122,3 @@ If you exceed, split: overview (happy path) + detail (failure / refresh path).
 - Frame that covers actors with no messages inside the fragment.
 - Filled arrowhead on async fire-and-forget (use open marker).
 - Open arrowhead on return messages (returns stay filled + dashed).
-
-## Examples
-- `assets/example-sequence.html` — minimal light (cold-cache happy path)

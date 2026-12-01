@@ -2,7 +2,7 @@
 
 > 이 저장소는 VAIS Code 플러그인 자체다. 사용법은 `README.md`, 변경 기록은 `CHANGELOG.md`.
 >
-> 상태: **5.0.0 (2026-12-01) — 전문가 팀으로 전면 개편.** 4.x 의 단계 강제 하네스(승인 Gate·ID 사슬·문서 예산·장부·Stop 잠금)를 걷어냈다. 기록은 `docs/archive/v4/`, 롤백 태그 `v4.4.0-final`.
+> 상태: **5.1.1 (2026-12-01) — 전문가 팀.** 4.x 의 단계 강제 하네스(승인 Gate·ID 사슬·문서 예산·장부·Stop 잠금)는 5.0.0 에서 걷어냈고, 4.x 문서·기록은 5.1.1 에서 지웠다. 4.x 가 필요하면 태그 `v4.4.0-final`.
 
 ## 이 플러그인이 만드는 것
 
@@ -32,12 +32,11 @@ scripts/vais.js           도구 모음 (team · route · checkpoint · screensh
 scripts/vais-validate-plugin.js · scripts/vais-statusline.js · scripts/setup-dev.sh
 output-styles/vais-default.md
 tests/*.test.js           guard · checkpoint · plugin
-docs/archive/v4/          4.x 기록 (읽기 전용 보관)
 ```
 
 ## 이 저장소에서 일할 때
 
-- 전문가를 더하거나 바꾸면 `team.json` · `agents/<id>.md` · `knowledge/<id>/` · `package.json > claude-plugin.agents` 를 함께 고친다. `npm run validate` 가 어긋남을 잡는다.
+- 전문가를 더하거나 바꾸면 `team.json` · `agents/<id>.md` · `knowledge/<id>/` 를 함께 고친다. `npm run validate` 가 어긋남을 잡는다.
 - 외부 결과물 흡수는 `skills/vais/absorb.md` 절차를 따르고, `knowledge/SOURCES.md` 에 출처를 남긴다. `/references/` 는 gitignore 인박스다. 공유 문서를 두는 곳이 아니다.
 - 안전망 규칙을 바꾸면 `tests/guard.test.js` 에 막을 것·물을 것·통과할 것을 함께 더한다.
 - 실행 중인 플러그인은 `~/.claude/plugins/cache/vais-marketplace/vais-code/{version}` 사본이다. 이 저장소를 고쳐도 push + 플러그인 업데이트 전에는 반영되지 않는다.
@@ -58,5 +57,4 @@ npm run doctor      # 건강검진
 ## Do NOT
 
 - 사용자 요청 없이 커밋·push 하지 말 것 (`/vais 저장` 절차: 초안 → 사용자 동의 → 커밋)
-- `docs/archive/` 를 고치지 말 것
 - 강제 장치(승인 Gate·쓰기 범위·턴 종료 잠금 등)를 합의 없이 다시 들이지 말 것

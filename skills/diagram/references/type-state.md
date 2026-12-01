@@ -22,6 +22,3 @@
 - More transitions than states × 2 → likely two state machines.
 - "From any state" transitions drawn from every state — use a single annotation (`* → Error on timeout`) instead.
 - Unlabeled transitions (the whole point is *what triggers this*).
-
-## Examples
-- `assets/example-state.html` — minimal light
