@@ -41,7 +41,6 @@ docs/archive/v4/          4.x 기록 (읽기 전용 보관)
 - 외부 결과물 흡수는 `skills/vais/absorb.md` 절차를 따르고, `knowledge/SOURCES.md` 에 출처를 남긴다. `/references/` 는 gitignore 인박스다. 공유 문서를 두는 곳이 아니다.
 - 안전망 규칙을 바꾸면 `tests/guard.test.js` 에 막을 것·물을 것·통과할 것을 함께 더한다.
 - 실행 중인 플러그인은 `~/.claude/plugins/cache/vais-marketplace/vais-code/{version}` 사본이다. 이 저장소를 고쳐도 push + 플러그인 업데이트 전에는 반영되지 않는다.
-- `vais.config.json > workflowV2.mode = disabled` 는 4.x 설치본이 잠기지 않게 두는 호환 키다. 5.0 으로 업데이트한 뒤 지운다.
 
 ## Testing
 

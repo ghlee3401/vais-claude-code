@@ -13,9 +13,5 @@
   "diagrams": {
     "_diagrams": "/vais diagram 의 저장 폴더. 프로젝트 안 상대 경로.",
     "dir": "docs/diagrams"
-  },
-  "workflowV2": {
-    "_workflowV2": "4.x 설치본 호환용. 4.x 하네스는 이 값이 없으면 잠긴다. 플러그인을 5.0 으로 업데이트한 뒤에는 지워도 된다.",
-    "mode": "disabled"
   }
 }
