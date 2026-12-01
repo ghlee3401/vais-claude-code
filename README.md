@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-5.3.0-blue?style=flat-square" alt="version" />
+  <img src="https://img.shields.io/badge/version-5.3.1-blue?style=flat-square" alt="version" />
   <img src="https://img.shields.io/badge/Claude_Code-plugin-7C3AED?style=flat-square" alt="Claude Code Plugin" />
   <img src="https://img.shields.io/badge/license-MIT-brightgreen?style=flat-square" alt="license" />
 </p>
@@ -99,6 +99,8 @@ node scripts/vais.js doctor                    # 건강검진
 claude plugin marketplace add https://github.com/ghlee3401/vais-claude-code
 claude plugin install vais-code@vais-marketplace
 ```
+
+훅은 Node 16 이상이 필요하다. 훅 실행기는 `VAIS_NODE`(직접 지정) → PATH → nvm·fnm 최신 버전 → 흔한 설치 위치 순으로 찾고, 못 찾으면 세션 시작에 "안전망 꺼짐" 경고만 낸다. `/vais 점검` 이 찾았는지 알려 준다.
 
 상태 줄(선택): `settings.json > statusLine = { "type": "command", "command": "node <플러그인 경로>/scripts/vais-statusline.js" }` → `VAIS · 안전망 켜짐 · 저장점 3 · 변경 2`
 

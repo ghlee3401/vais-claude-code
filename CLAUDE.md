@@ -2,7 +2,7 @@
 
 > 이 저장소는 VAIS Code 플러그인 자체다. 사용법은 `README.md`, 변경 기록은 `CHANGELOG.md`.
 >
-> 상태: **5.3.0 (2026-12-01) — 전문가 팀.** 4.x 의 단계 강제 하네스(승인 Gate·ID 사슬·문서 예산·장부·Stop 잠금)는 5.0.0 에서 걷어냈고, 4.x 문서·기록은 5.1.1 에서 지웠다. 4.x 가 필요하면 태그 `v4.4.0-final`.
+> 상태: **5.3.1 (2026-12-01) — 전문가 팀.** 4.x 의 단계 강제 하네스(승인 Gate·ID 사슬·문서 예산·장부·Stop 잠금)는 5.0.0 에서 걷어냈고, 4.x 문서·기록은 5.1.1 에서 지웠다. 4.x 가 필요하면 태그 `v4.4.0-final`.
 
 ## 이 플러그인이 만드는 것
 
@@ -32,7 +32,7 @@ lib/                      guard · secrets · checkpoint · team · config · do
 scripts/vais.js           도구 모음 (team · route · checkpoint · screenshot · diagram · flow · secret-scan · doctor)
 scripts/vais-validate-plugin.js · scripts/vais-statusline.js · scripts/setup-dev.sh
 output-styles/vais-default.md
-tests/*.test.js           guard · checkpoint · plugin · flow
+tests/*.test.js           guard · checkpoint · plugin · flow · run-node
 ```
 
 ## 이 저장소에서 일할 때

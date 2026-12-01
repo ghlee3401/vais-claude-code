@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.3.1] - 2026-12-01
+
+### Fixed
+
+- **다른 서버에서 `SessionStart`·`PreToolUse` hook failed** — 훅 실행기 `hooks/run-node.sh` 가 PATH 를 보지 않고 정해진 8곳에서만 Node 를 찾아, Node 가 다른 곳(snap·`~/.local` 등)에 있는 서버에서 두 훅이 모두 실패했다. 이제 `VAIS_NODE` → PATH → nvm·fnm 최신 버전(이름순 첫 버전이 아니라) → 흔한 위치 순으로 찾고, Node 16 이상인지 확인한다
+- Node 를 끝내 못 찾으면 매번 "hook failed" 대신, 세션 시작에 "안전망 꺼짐" 경고 한 줄만 낸다
+- `/vais 점검` 이 훅 실행기가 Node 를 찾는지 보여 준다. 새 테스트 `tests/run-node.test.js`
+
 ## [5.3.0] - 2026-12-01
 
 ### Added
