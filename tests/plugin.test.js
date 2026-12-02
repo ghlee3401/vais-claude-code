@@ -36,3 +36,19 @@ test('다이어그램 SVG 추출', () => {
   assert.match(svg, /xmlns="http:\/\/www.w3.org\/2000\/svg"/);
   assert.match(svg, /a &amp; b/);
 });
+
+test('저장소 파일에 브랜드명·원본 이름이 없다 (흡수 결과물에 출처를 남기지 않는다)', () => {
+  // 금지어 목록은 그 자체가 흔적이 되지 않도록 base64 로 둔다
+  const banned = JSON.parse(Buffer.from('WyJ2YXJjbyIsInZhZXRraSIsIm5jc29mdCIsIm5jIGFpIiwibmNhaSIsIu2ZlOuptO2VtOyEpCIsIm1iYyJd', 'base64').toString('utf8'));
+  const { execFileSync } = require('child_process');
+  const files = execFileSync('git', ['ls-files', '-co', '--exclude-standard', '-z'], { cwd: ROOT, encoding: 'utf8' }).split('\0').filter(Boolean);
+  const hits = [];
+  for (const file of files) {
+    const full = path.join(ROOT, file);
+    if (!fs.existsSync(full) || fs.statSync(full).size > 2 * 1024 * 1024) continue;
+    const text = fs.readFileSync(full, 'utf8').toLowerCase();
+    const name = file.toLowerCase();
+    for (const word of banned) if (text.includes(word) || name.includes(word)) hits.push(`${file}: ${word.length}자 금지어`);
+  }
+  assert.deepEqual(hits, []);
+});

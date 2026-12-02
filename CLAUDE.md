@@ -2,7 +2,7 @@
 
 > 이 저장소는 VAIS Code 플러그인 자체다. 사용법은 `README.md`, 변경 기록은 `CHANGELOG.md`.
 >
-> 상태: **5.3.1 (2026-12-01) — 전문가 팀.** 4.x 의 단계 강제 하네스(승인 Gate·ID 사슬·문서 예산·장부·Stop 잠금)는 5.0.0 에서 걷어냈고, 4.x 문서·기록은 5.1.1 에서 지웠다. 4.x 가 필요하면 태그 `v4.4.0-final`.
+> 상태: **5.3.2 (2026-12-02) — 전문가 팀.** 4.x 의 단계 강제 하네스(승인 Gate·ID 사슬·문서 예산·장부·Stop 잠금)는 5.0.0 에서 걷어냈고, 4.x 문서·기록은 5.1.1 에서 지웠다. 4.x 가 필요하면 태그 `v4.4.0-final`.
 
 ## 이 플러그인이 만드는 것
 
@@ -24,8 +24,8 @@ team.json                 명단 정본 (id ↔ agents/<id>.md ↔ knowledge/<id
 agents/<id>.md            전문가 12명. 모두 같은 '## 응답 모양' 절을 가진다 (테스트가 검사)
 knowledge/<id>/*.md       전문 지식. knowledge/SOURCES.md = 흡수 출처
 skills/vais/              SKILL.md(입구·설명·저장·되돌리기) · meeting.md · build.md · absorb.md
-skills/brief/             보고서(테마 인디고·블루)·덱(인디고) + 공통 글쓰기 규칙 writing-rules.md (기술 문서·보고 전문가 도구)
-skills/diagram/           다이어그램 11종 (diagram-design MIT 스냅샷)
+skills/brief/             보고서(테마 인디고·블루)·덱 + 공통 글쓰기 규칙 writing-rules.md (기술 문서·보고 전문가 도구)
+skills/diagram/           다이어그램 11종 (제3자 MIT 코드 포함 — NOTICE·skills/diagram/LICENSE 유지)
 skills/flow/              논의용 사용자 플로우 엔진 (template/flow.html — 데이터 JSON 만 쓰고 배치·상호작용은 엔진)
 hooks/hooks.json          SessionStart(session-start.js) · PreToolUse(guard.js) 두 개뿐
 lib/                      guard · secrets · checkpoint · team · config · doctor · screen-capture · diagram-export · flow
@@ -38,7 +38,7 @@ tests/*.test.js           guard · checkpoint · plugin · flow · run-node
 ## 이 저장소에서 일할 때
 
 - 전문가를 더하거나 바꾸면 `team.json` · `agents/<id>.md` · `knowledge/<id>/` 를 함께 고친다. `npm run validate` 가 어긋남을 잡는다.
-- 외부 결과물 흡수는 `skills/vais/absorb.md` 절차를 따르고, `knowledge/SOURCES.md` 에 출처를 남긴다. `/references/` 는 gitignore 인박스다. 공유 문서를 두는 곳이 아니다.
+- 외부 결과물 흡수는 `skills/vais/absorb.md` 절차를 따르고, 결과물에 원본의 브랜드명·출처를 남기지 않는다(라이선스가 요구하는 표시만 `NOTICE`·`LICENSE`·`knowledge/SOURCES.md`). `/references/` 는 gitignore 인박스다. 공유 문서를 두는 곳이 아니다.
 - 안전망 규칙을 바꾸면 `tests/guard.test.js` 에 막을 것·물을 것·통과할 것을 함께 더한다.
 - 실행 중인 플러그인은 `~/.claude/plugins/cache/vais-marketplace/vais-code/{version}` 사본이다. 이 저장소를 고쳐도 push + 플러그인 업데이트 전에는 반영되지 않는다.
 

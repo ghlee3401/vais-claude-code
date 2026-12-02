@@ -1,8 +1,8 @@
 ---
-# 이 파일의 책임: /vais 슬라이드 (--deck) 의 인디고 슬라이드 양식 규칙 — 레이아웃·토큰·16장 카탈로그·내용 규칙.
+# 이 파일의 책임: /vais 슬라이드 (--deck) 의 슬라이드 양식 규칙 — 레이아웃·토큰·16장 카탈로그·내용 규칙.
 ---
 
-# 인디고 과제 보고 양식 (덱)
+# 과제 보고 양식 (덱)
 
 
 ## 이 스킬이 하는 일
@@ -20,9 +20,8 @@ cp -r skills/brief/template <작업 폴더>/<보고서명>
 
 ## 절대 바꾸지 말 것 (양식의 정체성)
 
-1. **코너 그래픽** — 모든 `<section>` 첫 4줄에 있는 얇은 원호 + 좌측 그라디언트 셰브론 슬리버
-   + 민트 도트, 그리고 우상단 `assets/logo.png`. 위치·크기 좌표는 원본 PPT의 EMU 값을
-   그대로 옮긴 것이다. 지우거나 옮기지 않는다. 새 슬라이드를 추가할 때도 이 블록을 복사해 넣는다.
+1. **코너 그래픽** — 모든 `<section>` 첫머리의 얇은 원호 + 민트 도트, 그리고 우상단 **글자 로고**(`○○` 자리에 과제·제품 이름).
+   위치·크기를 바꾸지 않는다. 새 슬라이드를 추가할 때도 이 블록을 복사해 넣는다.
 2. **캔버스** — 1920×1080 고정. `<deck-stage>` 가 자동으로 화면에 맞춰 스케일한다.
    슬라이드 안에서 `vw`/`vh` 를 쓰지 않는다. 모든 값은 px 절대값.
 3. **본문 여백** — 좌우 89px, 콘텐츠 폭 1742px, 제목 블록 top 52px, 푸터 bottom 44px.
@@ -114,11 +113,10 @@ cp -r skills/brief/template <작업 폴더>/<보고서명>
 ```html
 <section data-label="슬라이드명" data-screen-label="NN" data-speaker-notes="한 줄 노트"
   style="background:#FFFFFF;color:#181A1C;font-family:'Pretendard',sans-serif;overflow:hidden">
-  <!-- 공통 코너 그래픽: 기존 슬라이드에서 이 4줄을 그대로 복사 -->
+  <!-- 공통 코너 그래픽: 기존 슬라이드에서 이 블록을 그대로 복사 -->
   <div style="position:absolute;left:-90px;top:-52px;width:182px;height:182px;border:1px solid #DDE0E5;border-radius:50%;transform:rotate(9deg)"></div>
-  <div style="position:absolute;left:0;top:26px;width:53px;height:164px;overflow:hidden"><img src="assets/corner-chevron.png" alt="" style="position:absolute;left:-90px;top:21px;width:164px;height:122px;transform:rotate(90deg)"></div>
   <div style="position:absolute;left:84px;top:33px;width:15px;height:15px;border-radius:50%;background:#64DEC7;border:1px solid #FFFFFF"></div>
-  <img src="assets/logo.png" alt="○○" style="position:absolute;left:1747px;top:78px;width:95px;height:27px">
+  <div style="position:absolute;right:78px;top:76px;font-size:24px;font-weight:800;letter-spacing:.18em;color:#4339C7">○○</div>
 
   <div style="position:absolute;left:89px;top:52px;width:1660px">
     <div style="font-size:24px;font-weight:600;letter-spacing:.12em;color:#547AF2">KICKER</div>

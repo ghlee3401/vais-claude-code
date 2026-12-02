@@ -6,7 +6,7 @@
 <title>○○ · Technical Report</title>
 <style>
   /* ── 테마 토큰 — report.md "테마" 표와 1:1. 값 변경 금지 ──
-     기본 = 인디고. <html lang="ko" data-theme="blue"> 이면 블루(원본) 테마. */
+     기본 = 인디고. <html lang="ko" data-theme="blue"> 이면 블루 테마. */
   :root{
     --bg:#ffffff; --paper:#f6f7f9; --ink:#181a1c; --body:#33414f; --muted:#6b7280; --faint:#9ca3af;
     --line:#e3e6ec; --line2:#d6deea;
@@ -44,8 +44,7 @@
 
   /* ── 사이드바 (인쇄 시 숨김) ── */
   aside{position:sticky; top:0; align-self:start; height:100vh; overflow-y:auto; padding:34px 22px; border-right:1px solid var(--line); background:var(--paper);}
-  aside .logo img{height:22px; display:block;}
-  aside .logo-text{font-size:18px; font-weight:800; letter-spacing:.22em; color:var(--primary);} /* 블루 테마: 이미지 대신 글자 로고 */
+  aside .logo-text{font-size:18px; font-weight:800; letter-spacing:.22em; color:var(--primary);} /* 글자 로고 — ○○ 자리에 과제·제품 이름 */
   aside .tag{font-size:11px; color:var(--faint); letter-spacing:.08em; text-transform:uppercase; margin-top:8px;}
   nav{margin-top:24px; font-size:13.5px;}
   nav a{display:block; color:var(--muted); text-decoration:none; padding:5px 10px; border-radius:7px; border-left:2px solid transparent; transition:.15s;}
@@ -134,7 +133,7 @@
 
   <!-- ══ 사이드바 목차 — 실제 섹션 구성에 맞춰 항목을 갱신한다 ══ -->
   <aside>
-    <div class="logo"><img src="assets/logo.png" alt="○○"></div>
+    <div class="logo-text">○○</div>
     <div class="tag">Technical Report</div>
     <nav id="toc">
       <a href="#s1">1 · 개요</a>

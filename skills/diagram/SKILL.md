@@ -8,12 +8,10 @@ description: >
   also when a VAIS expert (화면 설계·테크 리드·데이터·기술 문서) needs a picture. 기획 회의에서 같이 보며 고치는 인터랙티브 사용자 플로우는 flow 스킬(/vais 플로우).
 license: MIT
 metadata:
-  origin: "cathrynlavery/diagram-design main@9874ad7 (2026-09-17, MIT, 수정본)"
 ---
 
 # Diagram — VAIS 다이어그램
 
-> 원본: cathrynlavery/diagram-design main@9874ad73813715fc36875e45afd9cd94c68f3c3f `skills/diagram-design/SKILL.md` (MIT, 2026-09-17 가져와 수정). 원본의 브랜드 온보딩·가져오기(draw.io 등)·검증 스크립트 절은 뺐고, 저장 위치와 PNG 내보내기는 VAIS 도구(`scripts/vais.js diagram export`)로 바꿨다. 라이선스는 `LICENSE`.
 
 그림은 **자기완결 HTML 한 파일**(인라인 SVG + CSS, 외부 의존성은 Google Fonts 링크뿐)로 만든다. 유형 11종. 유형별 세부는 `references/` 를 그 유형을 고른 뒤에만 읽는다.
 

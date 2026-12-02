@@ -1,16 +1,16 @@
 ---
-# 이 파일의 책임: /vais 보고서 · /vais 슬라이드 진입점 — 고정 양식(문서형 인디고·블루 테마, 덱 인디고) 기반 보고용 HTML 보고서·슬라이드 생성.
+# 이 파일의 책임: /vais 보고서 · /vais 슬라이드 진입점 — 고정 양식(문서형 인디고·블루 테마, 덱) 기반 보고용 HTML 보고서·슬라이드 생성.
 name: brief
 description: >
   Generates reports in a fixed house style: a technical-report HTML document (default,
-  인디고 or blue theme) or a 16:9 인디고 slide deck (--deck). Content structure is composed
+  indigo or blue theme) or a 16:9 slide deck (--deck). Content structure is composed
   freely from conversation context and user-provided material; layout, colors, and
   typography are locked by the template. Independent of the development workflow.
   Use when: /vais 보고서 or /vais 슬라이드 (aliases /vais brief, --deck) is invoked, or the user asks for an executive report,
   기술 보고서, 과제 보고, or 보고용 슬라이드 on an arbitrary topic.
 ---
 
-# Brief — 임원/대외 보고 생성기 (인디고 양식)
+# Brief — 임원/대외 보고 생성기
 
 `/vais 보고서 {주제}` — 기술 보고서 문서형 · `/vais 슬라이드 {주제}` — 16:9 슬라이드 덱 (내부적으로 `--deck`). 영어 별칭 `/vais brief {주제}` · `--deck` 도 같다.
 
@@ -24,7 +24,7 @@ description: >
 |---|---|---|
 | 공통 글쓰기 | — | `skills/brief/writing-rules.md` (항상 먼저) |
 | 문서형 (기본) | `template/report.html` — 테마 인디고(기본) · 블루 | `skills/brief/report.md` |
-| 덱 (`--deck`) | `template/deck.html` — 인디고 | `skills/brief/deck.md` |
+| 덱 (`--deck`) | `template/deck.html` | `skills/brief/deck.md` |
 
 ## 파이프라인
 

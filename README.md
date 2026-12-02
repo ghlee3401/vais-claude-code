@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-5.3.1-blue?style=flat-square" alt="version" />
+  <img src="https://img.shields.io/badge/version-5.3.2-blue?style=flat-square" alt="version" />
   <img src="https://img.shields.io/badge/Claude_Code-plugin-7C3AED?style=flat-square" alt="Claude Code Plugin" />
   <img src="https://img.shields.io/badge/license-MIT-brightgreen?style=flat-square" alt="license" />
 </p>
@@ -78,7 +78,7 @@ AI 는 글자가 아니라 **문장 뜻**으로 판단한다(`/vais 저장 기�
 2. **살펴보기**: 무엇인지, 라이선스, 좋은 점·버릴 점
 3. **어디에**: 전문가 지식 / 새 스킬 / 새 전문가 / 도구 코드
 4. **추출**(코드 있음) 또는 **역설계**(결과물만: 구조·규칙 뽑기 → 재현 지시문 → 재현 시험으로 원본과 비교)
-5. `knowledge/SOURCES.md` 에 출처·라이선스 기록
+5. 결과물에는 원본의 브랜드명·출처를 남기지 않는다. 라이선스가 요구하는 표시만 `NOTICE`·`LICENSE` 에
 
 ## 도구
 
@@ -109,7 +109,7 @@ claude plugin install vais-code@vais-marketplace
 ```
 team.json                 전문가 명단 정본
 agents/<id>.md            전문가 12명 (성격·판단 기준·기본값·응답 모양)
-knowledge/<id>/*.md       전문 지식 · knowledge/SOURCES.md 흡수 출처
+knowledge/<id>/*.md       전문 지식 · knowledge/SOURCES.md 라이선스상 필요한 외부 출처
 skills/vais/              SKILL.md(입구) · meeting.md · build.md · absorb.md
 skills/brief/ · skills/diagram/ · skills/flow/   보고서 · 다이어그램 · 논의용 사용자 플로우
 hooks/                    session-start.js(팀 소개) · guard.js(안전망)
@@ -127,4 +127,4 @@ npm run validate  # 명단·역할·지식·스킬·훅·버전 7곳
 
 ## 라이선스
 
-MIT. `skills/diagram/` 은 diagram-design(MIT) 기반 — `NOTICE`, `skills/diagram/LICENSE`.
+MIT. 포함된 제3자 코드의 라이선스는 `NOTICE` 참조.
