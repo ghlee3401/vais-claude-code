@@ -21,6 +21,33 @@ Changes:  한국어로 옮기고 VAIS 저장 위치·내보내기(scripts/vais.j
           맞게 고침. 브랜드 온보딩·가져오기·검증 스크립트(Python·Playwright)는 뺌.
           원본 라이선스 전문은 skills/diagram/LICENSE.
 
+--------------------------------------------------------------------------------
+2. frontend-design
+--------------------------------------------------------------------------------
+
+Source:   https://github.com/anthropics/skills (skills/frontend-design)
+          (main@6e83444ffacecd38b93d1be8381967de84a427f6, 2026-12-01)
+License:  Apache-2.0
+Where:    knowledge/visual-designer/design-direction.md
+Changes:  한국어로 옮기고 VAIS 지식 파일 양식(표·절 번호)으로 다시 묶음.
+          만들기 계획의 "디자인 방향 3줄"로 쓰이게 고치고, 원본의 비유와
+          특정 서비스 언급은 뺌. 원본 라이선스 전문은
+          knowledge/visual-designer/LICENSE.
+
+--------------------------------------------------------------------------------
+3. web-interface-guidelines
+--------------------------------------------------------------------------------
+
+Source:   https://github.com/vercel-labs/agent-skills (skills/web-design-guidelines,
+          references/command.md 스냅샷 434b7f91364665f2f733b310ec54809bf8f37937)
+          (main@5a37a6329fbad3666c3207392a6a7c0110e92efb, 2026-11-20)
+License:  MIT
+Where:    knowledge/qa/ui-review-rules.md
+Changes:  한국어로 옮기고 중요도([상]·[중])를 매김. React·Tailwind 표현에
+          일반 HTML·CSS 표현을 함께 적고, 결과를 QA 검수표에 잇게 고침.
+          영어 문장 전용 규칙은 한국어 화면에 맞게 줄임. 원본 라이선스 전문은
+          knowledge/qa/LICENSE.
+
 ================================================================================
 
 End of Notices.

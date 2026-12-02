@@ -75,6 +75,8 @@
 
 ## 6. 접근성 기본
 
+> 자주 놓치는 것만 적었다. 포커스·폼·움직임·글자까지 포함한 전체 점검 규칙은 `knowledge/qa/ui-review-rules.md`.
+
 - [ ] 모든 기능을 키보드(Tab, Enter, Space, Esc)로 쓸 수 있다
 - [ ] 포커스 표시가 보인다(`outline: none` 금지, 대체 스타일 제공)
 - [ ] 클릭되는 것은 `<button>`·`<a>` 를 쓴다. `div onClick` 금지

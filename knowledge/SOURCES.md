@@ -5,3 +5,5 @@
 | 날짜 | 이름 | 라이선스 | 넣은 곳 |
 |---|---|---|---|
 | 2026-09-17 | diagram-design | MIT | `skills/diagram/`, `lib/diagram-export.js` |
+| 2026-12-02 | frontend-design | Apache-2.0 | `knowledge/visual-designer/design-direction.md` |
+| 2026-12-02 | web-interface-guidelines | MIT | `knowledge/qa/ui-review-rules.md` |
