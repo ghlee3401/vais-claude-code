@@ -19,6 +19,7 @@ svg .br{cursor:pointer;} svg .br:hover circle,svg .br:hover rect{filter:brightne
 svg.tour .br.avail circle,svg.tour .br.avail rect{fill:#fff!important;stroke:#111;stroke-width:2.2;}
 svg.tour .br.avail text{fill:#111!important;}
 svg .n{cursor:pointer;}
+svg .n:focus,svg .br:focus{outline:none;} svg .n:focus-visible,svg .br:focus-visible{outline:3px solid #3D5AFE;outline-offset:4px;border-radius:6px;}
 svg .chg{display:none;} body.chg-on svg .chg{display:inline;}
 .inst svg .n,.inst svg .e{transition:none!important;}
 /* 도구 모음 */
@@ -29,6 +30,7 @@ svg .chg{display:none;} body.chg-on svg .chg{display:inline;}
 #nav button.on{background:#3D5AFE;border-color:#3D5AFE;color:#fff;}
 #nav .ic{width:34px;padding:7px 0;text-align:center;}
 #nav .sep{width:1px;height:22px;background:#E5E7EB;margin:0 4px;}
+@media (max-width:720px){#nav{left:8px;right:8px;bottom:8px;transform:none;flex-wrap:wrap;justify-content:center;white-space:normal;row-gap:6px;padding:8px;}#nav .sep{display:none;}#nav button{padding:6px 9px;font-size:13px;}#nav .ic{width:32px;}}
 #zv{font-size:13px;color:#374151;min-width:44px;text-align:center;font-variant-numeric:tabular-nums;}
 /* 변경점 목록 */
 #chg{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);display:none;gap:6px;padding:8px;background:#fff;border:1px solid #E5E7EB;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.12);z-index:5;max-width:94vw;flex-wrap:wrap;justify-content:center;}
@@ -39,7 +41,7 @@ svg .chg{display:none;} body.chg-on svg .chg{display:inline;}
 #chg button.on b{background:#fff;color:#8B5CF6;}
 #chg i.ck{font-style:normal;font-size:11px;font-weight:700;color:#B45309;background:#FEF3C7;border:1px solid #FCD34D;border-radius:999px;padding:0 6px;margin-left:6px;}
 /* 말풍선 */
-.popx{position:fixed;display:none;z-index:6;width:400px;max-height:66vh;overflow:auto;background:#fff;border:1px solid #E5E7EB;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:14px 16px;font-size:13.5px;color:#1F2937;line-height:1.55;word-break:keep-all;}
+.popx{position:fixed;display:none;z-index:6;width:min(400px,calc(100vw - 20px));box-sizing:border-box;max-height:66vh;overflow:auto;background:#fff;border:1px solid #E5E7EB;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:14px 16px;font-size:13.5px;color:#1F2937;line-height:1.55;word-break:keep-all;}
 .popx h4{margin:0 28px 4px 0;font-size:16px;color:#111827;}
 .popx .sub{color:#6B7280;font-size:13px;margin-bottom:4px;}
 .popx ul{margin:6px 0 0;padding-left:18px;} .popx li{margin:2px 0;}
@@ -58,6 +60,8 @@ svg .chg{display:none;} body.chg-on svg .chg{display:inline;}
 #lb{position:fixed;inset:0;background:rgba(17,24,39,.75);display:none;z-index:7;align-items:center;justify-content:center;cursor:zoom-out;}
 #lb.open{display:flex;}
 #lb img{max-width:92vw;max-height:86vh;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.4);background:#fff;}
+#lb .lbx{position:fixed;top:14px;right:16px;width:40px;height:40px;border:none;border-radius:50%;background:rgba(255,255,255,.92);font-size:18px;color:#111827;cursor:pointer;}
+#lb .lbx:focus-visible{outline:3px solid #fff;outline-offset:2px;}
 #lb .cap{position:fixed;bottom:22px;left:0;right:0;text-align:center;color:#fff;font-size:14px;}
 /* 보는 법 */
 #guide{position:fixed;inset:0;z-index:8;display:none;align-items:center;justify-content:center;background:rgba(17,24,39,.28);}
@@ -66,12 +70,15 @@ svg .chg{display:none;} body.chg-on svg .chg{display:inline;}
 #guide h4{margin:0 0 8px;font-size:18px;color:#111827;} #guide ul{margin:0;padding-left:18px;} #guide li{margin:5px 0;}
 #guide .gx{position:absolute;top:12px;right:12px;width:30px;height:30px;border:none;background:none;font-size:16px;color:#6B7280;cursor:pointer;}
 #guide .gok{display:block;margin:14px 0 0 auto;font:inherit;font-size:14px;padding:8px 16px;border:none;border-radius:8px;background:#3D5AFE;color:#fff;cursor:pointer;}
+#err{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;}
+#err .eb{max-width:560px;background:#fff;border:1px solid #FCA5A5;border-radius:12px;padding:18px 20px;color:#1F2937;font-size:14.5px;line-height:1.6;}
+#err h4{margin:0 0 6px;font-size:17px;color:#B91C1C;}
 </style>
 </head><body>
 <div id="view"><div id="root"></div></div>
 <div id="chg"></div>
 <div id="nav">
-<button class="ic" id="zo" title="축소 (-)">−</button><span id="zv">100%</span><button class="ic" id="zi" title="확대 (+)">+</button><button id="zfit" title="화면에 맞추기 (0)">맞추기</button>
+<button class="ic" id="zo" title="축소 (-)" aria-label="축소">−</button><span id="zv">100%</span><button class="ic" id="zi" title="확대 (+)" aria-label="확대">+</button><button id="zfit" title="화면에 맞추기 (0)">맞추기</button>
 <span class="sep"></span>
 <button id="bk" title="뒤로 (←)">← 뒤로</button><button id="fw" title="앞으로 (→)">앞으로 →</button><button id="home" title="처음으로 (Esc)">처음으로</button><button id="preset" title="수정 없이 끝까지 가는 길">기본 경로</button><button id="chgBtn" title="지난 회의 뒤 바뀐 곳">변경점</button><button id="termBtn">용어 정리</button><button id="guideBtn">보는 법</button>
 </div>
@@ -84,10 +91,11 @@ svg .chg{display:none;} body.chg-on svg .chg{display:inline;}
 <li>상자를 누르면 설명이 뜹니다. 화면이 있는 곳은 「화면 보기」로 실제 화면을 봅니다.</li>
 <li>「기본 경로」는 수정 없이 끝까지 가는 길, 「변경점」은 지난 회의 뒤 바뀐 곳, 「처음으로」는 원래 그림입니다.</li>
 <li>끌어서 옮기고, 마우스 휠로 확대·축소합니다. 기호와 선의 뜻은 그림 아래 범례에 있습니다.</li>
+<li>키보드: Tab 으로 갈래·상자를 옮겨 다니고 Enter 로 고릅니다. Shift+방향키로 그림을 옮기고, ←·→ 는 뒤로·앞으로, + · − 는 확대·축소입니다.</li>
 </ul>
 <button class="gok" type="button">시작하기</button>
 </div></div>
-<div id="lb"><img alt=""><div class="cap"></div></div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="화면 크게 보기"><button class="lbx" type="button" aria-label="닫기">✕</button><img alt=""><div class="cap"></div></div>
 
 <!-- 화면 캡처를 파일 하나에 담을 때 vais.js flow embed 가 여기에 window.__IMGS 를 넣는다 -->
 <script id="flow-imgs"></script>
@@ -161,7 +169,15 @@ svg .chg{display:none;} body.chg-on svg .chg{display:inline;}
 /* ══════════ 엔진: 고치지 않는다 ══════════ */
 (function () {
 'use strict';
-const D = JSON.parse(document.getElementById('flow-data').textContent);
+function stop(msgs) {
+  document.getElementById('nav').style.display = 'none';
+  const box = document.createElement('div'); box.id = 'err';
+  box.innerHTML = '<div class="eb" role="alert"><h4>플로우를 그릴 수 없습니다</h4><ul></ul></div>';
+  msgs.slice(0, 8).forEach(m => { const li = document.createElement('li'); li.textContent = m; box.querySelector('ul').appendChild(li); });
+  document.body.appendChild(box);
+}
+let D;
+try { D = JSON.parse(document.getElementById('flow-data').textContent); } catch (err) { stop(['내용(JSON) 형식이 깨졌습니다: ' + err.message]); return; }
 const IMGS = window.__IMGS || {};
 const C = { blue: '#3D5AFE', bt: '#3B5BFD', act: '#E4E9FE', note: '#6E86F7', red: '#F26B6B', call: '#1F2937', res: '#14B8A6',
   q: '#F59E0B', mk: '#8B5CF6', ink: '#1F2937', muted: '#6B7280', wait: '#E5E7EB', waitLine: '#C9CCD3', sys: '#1F2328' };
@@ -171,6 +187,17 @@ const lines = s => String(s == null ? '' : s).split('\n');
 const wide = ch => /[ᄀ-ᇿ㄰-㆏가-힯一-鿿　-〿＀-￯]/.test(ch);
 const textW = (s, size) => Math.max(0, ...lines(s).map(l => [...l].reduce((w, ch) => w + (wide(ch) ? 1 : 0.58), 0))) * size;
 const list = v => (v == null ? [] : Array.isArray(v) ? v : [v]);
+
+/* ── 데이터 확인: 빠지거나 어긋나면 빈 화면 대신 안내 ── */
+D.lanes = list(D.lanes); D.nodes = list(D.nodes); D.edges = list(D.edges);
+{
+  const laneIds = new Set(D.lanes.map(l => l.id)), nodeIds = new Set(D.nodes.map(n => n.id)), bad = [];
+  if (!D.lanes.length) bad.push('줄(lanes)이 비어 있습니다.');
+  if (!D.nodes.length) bad.push('상자(nodes)가 비어 있습니다.');
+  D.nodes.forEach(n => { if (D.lanes.length && !laneIds.has(n.lane)) bad.push(`상자 "${n.id}" 의 줄 "${n.lane}" 이 lanes 에 없습니다.`); });
+  D.edges.forEach(e => { [e.from, e.to].forEach(id => { if (!nodeIds.has(id)) bad.push(`선 "${e.from} → ${e.to}" 의 상자 "${id}" 가 nodes 에 없습니다.`); }); });
+  if (bad.length) { stop(bad); return; }
+}
 
 function T(x, y, s, o = {}) {
   const size = o.size || 16, lh = o.lh || Math.round(size * 1.4), ls = lines(s);
@@ -278,7 +305,7 @@ function drawEdge(e) {
   if (e.branch) {
     const [x1, y1] = e.pts[0], [x2, y2] = e.pts[1], len = Math.hypot(x2 - x1, y2 - y1) || 1, t = Math.min(30, len / 2);
     const bx = x1 + (x2 - x1) / len * t, by = y1 + (y2 - y1) / len * t, short = [...e.branch].length <= 2;
-    h += `</g><g class="br" data-b="${e.i}">` + (short
+    h += `</g><g class="br" data-b="${e.i}" tabindex="0" role="button" aria-label="${esc(lines(N[e.from].label).join(' ') + ' → ' + e.branch + ' 길 고르기')}">` + (short
       ? `<circle cx="${bx}" cy="${by}" r="13" fill="#222"/>` + T(bx, by + 1, e.branch, { size: 13, color: '#fff', weight: 700 })
       : (w => `<rect x="${bx - w / 2}" y="${by - 13}" width="${w}" height="26" rx="13" fill="#222"/>`)(textW(e.branch, 12.5) + 22) + T(bx, by + 1, e.branch, { size: 12.5, color: '#fff', weight: 700 }));
   }
@@ -286,7 +313,7 @@ function drawEdge(e) {
 }
 function drawNode(n) {
   const t = n.type || 'action', x0 = n.x - n.w / 2, y0 = n.y - n.h / 2;
-  let h = `<g class="n" data-n="${esc(n.id)}">`;
+  let h = `<g class="n" data-n="${esc(n.id)}" tabindex="0" role="button" aria-label="${esc(lines(n.label).join(' ') + ' 설명 보기')}">`;
   if (t === 'start' || t === 'end') h += `<ellipse cx="${n.x}" cy="${n.y}" rx="${n.w / 2}" ry="${n.h / 2}" fill="#fff" stroke="${C.blue}" stroke-width="1.8"/>` + T(n.x, n.y + 1, n.label, { size: 18, color: C.bt, weight: 700 });
   else if (t === 'decision') h += `<polygon points="${n.x},${y0} ${n.x + n.w / 2},${n.y} ${n.x},${n.y + n.h / 2} ${x0},${n.y}" fill="#fff" stroke="${C.blue}" stroke-width="1.8"/>` + T(n.x, n.y + 1, n.label, { size: 15, color: C.bt, weight: 700, lh: 21 });
   else if (t === 'wait') h += `<rect x="${x0}" y="${y0}" width="${n.w}" height="${n.h}" rx="8" fill="${C.wait}" stroke="${C.waitLine}" stroke-width="1.4" stroke-dasharray="5 4"/>` + T(n.x, n.y + 1, n.label, { size: 15, color: '#4B5563', weight: 700 });
@@ -451,25 +478,41 @@ function preset() {
 function home() { lit = null; avail = new Set(); closePop(); setChg(-1); paint(); push(); }
 
 /* ── 화면 이동 ── */
-const view = document.getElementById('view'), zv = document.getElementById('zv'), NAVH = 80;
+const view = document.getElementById('view'), zv = document.getElementById('zv'), navEl = document.getElementById('nav');
+const navH = () => Math.max(80, navEl.offsetHeight + 32);
 let s = 1, tx = 0, ty = 0;
 const SVGW = +svg.getAttribute('width'), SVGH = +svg.getAttribute('height');
 function apply() { svgRoot.style.transform = `translate(${tx}px,${ty}px) scale(${s})`; zv.textContent = Math.round(s * 100) + '%'; }
-function fit() { const vw = view.clientWidth, vh = view.clientHeight - NAVH; if (!vw) return; s = Math.min(vw / (SVGW + 40), vh / (SVGH + 40)); tx = (vw - SVGW * s) / 2; ty = (vh - SVGH * s) / 2 + 10; apply(); }
-function zoomTo(ns, cx, cy) { ns = Math.max(0.08, Math.min(3, ns)); cx = cx == null ? view.clientWidth / 2 : cx; cy = cy == null ? (view.clientHeight - NAVH) / 2 : cy; tx = cx - (cx - tx) * ns / s; ty = cy - (cy - ty) * ns / s; s = ns; apply(); }
-function focusNode(id, ns) { const n = N[id]; s = ns || Math.max(s, 0.8); tx = (view.clientWidth - 420) / 2 - n.x * s; ty = (view.clientHeight - NAVH) / 2 - n.y * s; apply(); }
+function fit() { const vw = view.clientWidth, vh = view.clientHeight - navH(); if (!vw) return; s = Math.min(vw / (SVGW + 40), vh / (SVGH + 40)); tx = (vw - SVGW * s) / 2; ty = (vh - SVGH * s) / 2 + 10; apply(); }
+function zoomTo(ns, cx, cy) { ns = Math.max(0.08, Math.min(3, ns)); cx = cx == null ? view.clientWidth / 2 : cx; cy = cy == null ? (view.clientHeight - navH()) / 2 : cy; tx = cx - (cx - tx) * ns / s; ty = cy - (cy - ty) * ns / s; s = ns; apply(); }
+function focusNode(id, ns) { const n = N[id]; s = ns || Math.max(s, 0.8); tx = (view.clientWidth - 420) / 2 - n.x * s; ty = (view.clientHeight - navH()) / 2 - n.y * s; apply(); }
 view.addEventListener('wheel', e => { e.preventDefault(); const r = view.getBoundingClientRect(); zoomTo(s * Math.exp(-e.deltaY * 0.0015), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
 let drag = null;
 view.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, tx, ty, moved: false }; view.setPointerCapture(e.pointerId); });
 view.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (!drag.moved && Math.hypot(dx, dy) < 4) return; drag.moved = true; view.classList.add('drag'); tx = drag.tx + dx; ty = drag.ty + dy; apply(); });
 view.addEventListener('pointerup', e => { const d = drag; drag = null; view.classList.remove('drag'); if (d && !d.moved) onClick(document.elementFromPoint(e.clientX, e.clientY), e.clientX, e.clientY); });
 
+function pan(dx, dy) { tx += dx; ty += dy; apply(); }
+/* 포커스가 옮겨질 때 브라우저가 #view 를 스크롤하면, 그만큼을 그림 이동으로 바꾼다 */
+function unscroll() { const dx = view.scrollLeft, dy = view.scrollTop; if (!dx && !dy) return; view.scrollLeft = 0; view.scrollTop = 0; pan(-dx, -dy); }
+view.addEventListener('scroll', unscroll);
+svgRoot.addEventListener('focusin', e => setTimeout(() => {
+  unscroll(); const r = e.target.getBoundingClientRect(), vw = view.clientWidth, vh = view.clientHeight - navH();
+  if (r.left < 0 || r.top < 0 || r.right > vw || r.bottom > vh) pan(vw / 2 - (r.left + r.width / 2), vh / 2 - (r.top + r.height / 2));
+}));
+svgRoot.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const t = e.target.closest && e.target.closest('.br, .n'); if (!t) return;
+  e.preventDefault(); e.stopPropagation();
+  const r = t.getBoundingClientRect(); onClick(t, r.right, r.top);
+});
+
 /* ── 말풍선 ── */
 const pop = document.getElementById('pop');
 let popKey = null;
 function openPop(html, x, y, key) {
   pop.innerHTML = '<button class="x" data-a="close" aria-label="닫기">✕</button>' + html; pop.style.display = 'block'; popKey = key;
-  const w = pop.offsetWidth, h = pop.offsetHeight, vw = innerWidth, vh = innerHeight - NAVH;
+  const w = pop.offsetWidth, h = pop.offsetHeight, vw = innerWidth, vh = innerHeight - navH();
   pop.style.left = Math.max(10, Math.min(x + 16, vw - w - 10)) + 'px'; pop.style.top = Math.max(10, Math.min(y - 20, vh - h - 10)) + 'px';
 }
 function closePop() { pop.style.display = 'none'; popKey = null; }
@@ -491,8 +534,13 @@ function nodePop(id, x, y) {
 pop.addEventListener('pointerdown', e => e.stopPropagation());
 pop.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.a === 'close') closePop(); if (b.dataset.img) showImg(b.dataset.img, b.dataset.cap); });
 const lb = document.getElementById('lb');
-function showImg(f, c) { lb.querySelector('img').src = IMGS[f] || IMGS[f.normalize('NFC')] || f; lb.querySelector('.cap').textContent = c || ''; lb.classList.add('open'); }
-lb.onclick = () => lb.classList.remove('open');
+let lbFrom = null;
+function showImg(f, c) {
+  const img = lb.querySelector('img'); img.src = IMGS[f] || IMGS[f.normalize('NFC')] || f; img.alt = (c || '') + ' 화면';
+  lb.querySelector('.cap').textContent = c || ''; lbFrom = document.activeElement; lb.classList.add('open'); lb.querySelector('.lbx').focus();
+}
+function closeLb() { lb.classList.remove('open'); if (lbFrom && lbFrom.focus) lbFrom.focus(); lbFrom = null; }
+lb.onclick = closeLb;
 
 function onClick(t, x, y) {
   const b = t && t.closest && t.closest('.br'); if (b) { choose(+b.dataset.b); return; }
@@ -512,7 +560,7 @@ function showChg(i) {
   paint(); push(); focusNode(c.node, 0.9);
   const r = svg.querySelector(`.n[data-n="${CSS.escape(c.node)}"]`).getBoundingClientRect(); nodePop(c.node, r.right, r.top);
 }
-function chgToggle(on) { document.body.classList.toggle('chg-on', on); chgEl.classList.toggle('open', on); chgBtn.classList.toggle('on', on); if (!on) { setChg(-1); } }
+function chgToggle(on) { chgEl.style.bottom = (navEl.offsetHeight + 24) + 'px'; document.body.classList.toggle('chg-on', on); chgEl.classList.toggle('open', on); chgBtn.classList.toggle('on', on); if (!on) { setChg(-1); } }
 chgBtn.onclick = () => chgToggle(!document.body.classList.contains('chg-on'));
 if (!CHG.length) chgBtn.disabled = true;
 chgEl.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; if (i === chgSel) home(); else showChg(i); });
@@ -530,15 +578,17 @@ $('termBtn').onclick = () => openPop('<h4>용어 정리</h4><table><tr><th>용�
 if (!GL.length) $('termBtn').disabled = true;
 document.querySelectorAll('#nav button').forEach(b => b.addEventListener('pointerdown', e => e.stopPropagation()));
 chgEl.addEventListener('pointerdown', e => e.stopPropagation());
+const guide = $('guide'), GKEY = 'vais_flow_guide_seen';
+const closeG = () => { guide.classList.remove('open'); try { localStorage.setItem(GKEY, '1'); } catch (_) { /* 저장 불가 */ } };
 window.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { if (lb.classList.contains('open')) { lb.classList.remove('open'); return; } if (pop.style.display === 'block') { closePop(); return; } home(); }
+  if (e.key === 'Tab' && lb.classList.contains('open')) { e.preventDefault(); lb.querySelector('.lbx').focus(); return; } /* 크게 보기가 열려 있으면 포커스가 창 밖으로 나가지 않게 */
+  if (e.key === 'Escape') { if (lb.classList.contains('open')) { closeLb(); return; } if (guide.classList.contains('open')) { closeG(); return; } if (pop.style.display === 'block') { closePop(); return; } home(); }
+  else if (e.shiftKey && e.key.startsWith('Arrow')) { e.preventDefault(); const k = 80; pan({ ArrowLeft: k, ArrowRight: -k }[e.key] || 0, { ArrowUp: k, ArrowDown: -k }[e.key] || 0); }
   else if (e.key === 'ArrowLeft') { e.preventDefault(); back(); } else if (e.key === 'ArrowRight') { e.preventDefault(); fwd(); }
   else if (e.key === '+' || e.key === '=') zoomTo(s * 1.25); else if (e.key === '-') zoomTo(s / 1.25); else if (e.key === '0') fit();
 });
 
 /* ── 보는 법 (처음 한 번) ── */
-const guide = $('guide'), GKEY = 'vais_flow_guide_seen';
-const closeG = () => { guide.classList.remove('open'); try { localStorage.setItem(GKEY, '1'); } catch (_) { /* 저장 불가 */ } };
 guide.querySelector('.gx').onclick = closeG; guide.querySelector('.gok').onclick = closeG;
 $('guideBtn').onclick = () => guide.classList.add('open');
 
@@ -563,7 +613,7 @@ if ([...q.keys()].length) {
     });
     openPop('<h4>배치 검사</h4>' + (ISSUES.length ? '<ul>' + ISSUES.map(x => `<li>${({ 'node-overlap': '상자 겹침', 'edge-through-note': '선이 메모 글자를 지나감' })[x.type] || '선이 상자를 지나감'}: ${esc(x.edge || x.node)} → ${esc(x.type === 'node-overlap' ? x.other : x.node)}</li>`).join('') + '</ul>' : '<div>문제 없음</div>'), 20, 20, 'check');
   }
-  if (q.get('legend')) { s = 0.9; tx = 20 - L.laneHead * s; ty = (view.clientHeight - NAVH) - SVGH * s; apply(); }
+  if (q.get('legend')) { s = 0.9; tx = 20 - L.laneHead * s; ty = (view.clientHeight - navH()) - SVGH * s; apply(); }
 } else {
   let seen = false; try { seen = localStorage.getItem(GKEY) === '1'; } catch (_) { /* 저장 불가 */ }
   if (!seen) guide.classList.add('open');
