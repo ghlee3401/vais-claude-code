@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-5.4.1-blue?style=flat-square" alt="version" />
+  <img src="https://img.shields.io/badge/version-5.5.0-blue?style=flat-square" alt="version" />
   <img src="https://img.shields.io/badge/Claude_Code-plugin-7C3AED?style=flat-square" alt="Claude Code Plugin" />
   <img src="https://img.shields.io/badge/license-MIT-brightgreen?style=flat-square" alt="license" />
 </p>
@@ -44,6 +44,7 @@
 | `/vais 되돌리기` | 체크포인트 목록에서 골라 작업 폴더를 그 상태로 |
 | `/vais 팀` · `/vais 결정` · `/vais 점검` | 명단 · 결정 기록 · 건강검진 |
 | `/vais 보고서 <주제>` · `/vais 슬라이드 <주제>` · `/vais 그림 <요청>` | 임원 보고서 · 발표 슬라이드 · 다이어그램 |
+| `/vais 기획서 <PDF>` | 받은 화면설계서를 **기준 문서** 한 파일로 정리 — 화면 목록 · 원문 문구 · 미정의 · 확인할 것(꼭 확인 7건 이하). 그 뒤 `만들어: … (기준 docs/specs/○○.md)` 라고 하면 그대로 만들고 QA 가 기준 문서와 맞댄다 |
 | `/vais 플로우 <주제>` | 기획 회의용 사용자 플로우 — 갈래를 누르면 길이 밝아지고, 상자를 누르면 설명·실제 화면, 기본 경로·변경점·확인 필요 |
 
 키워드는 한글이 기본이고, 영어 별칭(`commit`·`undo`·`brief`·`diagram`·`doctor` 등)도 같은 절차로 간다. 전체 표는 `skills/vais/SKILL.md`.

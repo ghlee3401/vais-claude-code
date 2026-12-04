@@ -2,7 +2,7 @@
 
 > 이 저장소는 VAIS Code 플러그인 자체다. 사용법은 `README.md`, 변경 기록은 `CHANGELOG.md`.
 >
-> 상태: **5.4.1 (2026-12-02) — 전문가 팀.** 4.x 의 단계 강제 하네스(승인 Gate·ID 사슬·문서 예산·장부·Stop 잠금)는 5.0.0 에서 걷어냈고, 4.x 문서·기록은 5.1.1 에서 지웠다. 4.x 가 필요하면 태그 `v4.4.0-final`.
+> 상태: **5.5.0 (2026-12-03) — 전문가 팀.** 4.x 의 단계 강제 하네스(승인 Gate·ID 사슬·문서 예산·장부·Stop 잠금)는 5.0.0 에서 걷어냈고, 4.x 문서·기록은 5.1.1 에서 지웠다. 4.x 가 필요하면 태그 `v4.4.0-final`.
 
 ## 이 플러그인이 만드는 것
 
@@ -23,7 +23,7 @@
 team.json                 명단 정본 (id ↔ agents/<id>.md ↔ knowledge/<id>/ 1:1, validate 가 검사)
 agents/<id>.md            전문가 12명. 모두 같은 '## 응답 모양' 절을 가진다 (테스트가 검사)
 knowledge/<id>/*.md       전문 지식. knowledge/SOURCES.md = 흡수 출처
-skills/vais/              SKILL.md(입구·설명·저장·되돌리기) · meeting.md · build.md · absorb.md
+skills/vais/              SKILL.md(입구·설명·저장·되돌리기) · meeting.md · build.md(기준 문서가 있으면 `기준:` 줄) · absorb.md
 skills/brief/             보고서(테마 인디고·블루)·덱 + 공통 글쓰기 규칙 writing-rules.md (기술 문서·보고 전문가 도구)
 skills/diagram/           다이어그램 11종 (제3자 MIT 코드 포함 — NOTICE·skills/diagram/LICENSE 유지)
 skills/flow/              논의용 사용자 플로우 엔진 (template/flow.html — 데이터 JSON 만 쓰고 배치·상호작용은 엔진)

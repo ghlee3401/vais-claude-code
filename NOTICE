@@ -48,6 +48,22 @@ Changes:  한국어로 옮기고 중요도([상]·[중])를 매김. React·Tailw
           영어 문장 전용 규칙은 한국어 화면에 맞게 줄임. 원본 라이선스 전문은
           knowledge/qa/LICENSE.
 
+--------------------------------------------------------------------------------
+4. storyboard-to-screen
+--------------------------------------------------------------------------------
+
+Source:   https://github.com/Highstand/storyboard-to-screen
+          (main@5a084aed598b80680abc84870897bc8e0be8de06, 2026-12-02)
+License:  MIT
+Where:    knowledge/ux-architect/spec-intake.md, knowledge/qa/spec-check.md,
+          knowledge/frontend/frontend-checklist.md (8절)
+Changes:  스킬 세 개와 지휘 명령어를 따로 두지 않고 VAIS 만들기 절차의
+          "기준 문서"로 녹임. 검수 분류는 VAIS 검수표의 PASS·FAIL·미실행에
+          맞추고, 미정 항목은 실제 코드에서는 임시 기본값 + 표시로 바꿈.
+          디자인 도구 연동 단계·진행 파일·확인 지점 강제·로컬 서버(Python)·
+          예시 문서는 뺌. 원본 라이선스 전문은 knowledge/ux-architect/LICENSE,
+          knowledge/qa/LICENSE.
+
 ================================================================================
 
 End of Notices.
