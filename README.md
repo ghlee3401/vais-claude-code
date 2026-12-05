@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-5.5.0-blue?style=flat-square" alt="version" />
+  <img src="https://img.shields.io/badge/version-5.6.0-blue?style=flat-square" alt="version" />
   <img src="https://img.shields.io/badge/Claude_Code-plugin-7C3AED?style=flat-square" alt="Claude Code Plugin" />
   <img src="https://img.shields.io/badge/license-MIT-brightgreen?style=flat-square" alt="license" />
 </p>
@@ -87,7 +87,8 @@ AI 는 글자가 아니라 **문장 뜻**으로 판단한다(`/vais 저장 기�
 node scripts/vais.js team                      # 명단
 node scripts/vais.js route "<질문>"             # 전문가 후보 (힌트)
 node scripts/vais.js checkpoint save "<이름>"   # list · restore <id|latest> · diff <id|latest>
-node scripts/vais.js screenshot <url|파일> --out <폴더>   # 데스크톱·모바일 PNG (로컬 Chrome)
+node scripts/vais.js screenshot <url|파일> --out <폴더>   # 데스크톱·모바일 PNG + 고정 요소·가로 넘침 수치 검사 (로컬 Chrome)
+node scripts/vais.js work show                         # 진행 중인 만들기 작업 메모 (save · done)
 node scripts/vais.js diagram export --file <html> --svg --png
 node scripts/vais.js flow check <html>          # 플로우 형식·배치 검사 · flow embed <html> = 화면 넣은 공유용 파일
 node scripts/vais.js secret-scan               # 저장소 전체 비밀값 검사
@@ -114,7 +115,7 @@ knowledge/<id>/*.md       전문 지식 · knowledge/SOURCES.md 라이선스상 
 skills/vais/              SKILL.md(입구) · meeting.md · build.md · absorb.md
 skills/brief/ · skills/diagram/ · skills/flow/   보고서 · 다이어그램 · 논의용 사용자 플로우
 hooks/                    session-start.js(팀 소개) · guard.js(안전망)
-lib/                      guard · secrets · checkpoint · team · config · doctor · screen-capture · diagram-export · flow
+lib/                      guard · secrets · checkpoint · team · config · doctor · screen-capture · screen-check · work · diagram-export · flow
 scripts/vais.js           도구 모음
 ```
 

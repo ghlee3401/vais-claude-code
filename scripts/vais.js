@@ -5,26 +5,32 @@
 //   team                         전문가 명단
 //   route "<질문>"               질문에 맞는 전문가 후보 (힌트)
 //   checkpoint save "<이름>"     작업 폴더 저장점 / list / restore <id|latest> / diff <id|latest>
-//   screenshot <url|파일> --out <폴더>   데스크톱·모바일 PNG (로컬 Chrome)
+//   screenshot <url|파일> --out <폴더>   데스크톱·모바일 PNG (로컬 Chrome) + 수치 검사 (--no-check 로 끔)
+//   work show | save | done      진행 중인 만들기 작업 메모 (<git dir>/vais/work.md, save 는 표준 입력)
 //   diagram export --file <html> [--svg] [--png]
 //   flow check <html>  · flow embed <html>   논의용 사용자 플로우 검사 · 화면 넣은 공유용 파일
 //   secret-scan                  저장소 전체 비밀값 검사
 //   doctor                       환경·플러그인 건강검진
 
+const fs = require('fs');
 const path = require('path');
 const { loadTeam, route, PLUGIN_ROOT } = require('../lib/team');
 const checkpoint = require('../lib/checkpoint');
 
+// 값을 받지 않는 플래그. 바로 뒤 인자를 값으로 가져가지 않는다.
+const BOOLEAN_FLAGS = new Set(['--no-check', '--svg', '--png']);
+
 function flag(args, name) {
   const index = args.indexOf(name);
   if (index < 0) return null;
+  if (BOOLEAN_FLAGS.has(name)) return true;
   return args[index + 1] && !args[index + 1].startsWith('--') ? args[index + 1] : true;
 }
 
 function positional(args) {
   const out = [];
   for (let i = 0; i < args.length; i += 1) {
-    if (args[i].startsWith('--')) { if (args[i + 1] && !args[i + 1].startsWith('--')) i += 1; continue; }
+    if (args[i].startsWith('--')) { if (!BOOLEAN_FLAGS.has(args[i]) && args[i + 1] && !args[i + 1].startsWith('--')) i += 1; continue; }
     out.push(args[i]);
   }
   return out;
@@ -76,13 +82,48 @@ function cmdCheckpoint(args) {
   throw new Error('checkpoint save "<이름>" | list | restore <id|latest> | diff <id|latest>');
 }
 
-function cmdScreenshot(args) {
-  const { capture } = require('../lib/screen-capture');
+async function cmdScreenshot(args) {
+  const { capture, rendererFor, SIZES } = require('../lib/screen-capture');
   const target = positional(args)[0];
   const out = flag(args, '--out');
-  if (!target || typeof out !== 'string') throw new Error('screenshot <url|파일> --out <폴더>');
+  if (!target || typeof out !== 'string') throw new Error('screenshot <url|파일> --out <폴더> [--no-check]');
   const result = capture(target, path.resolve(out));
   print({ renderer: result.renderer, url: result.url, files: result.files });
+  if (flag(args, '--no-check')) return;
+  // 수치 검사: 고정 요소가 화면에 제대로 붙었는가, 가로 넘침. 실패해도 캡처 결과는 그대로 둔다.
+  const { measure, describe } = require('../lib/screen-check');
+  const { chrome } = rendererFor();
+  const lines = ['수치 검사:'];
+  for (const [name, size] of Object.entries(SIZES)) {
+    const label = name === 'desktop' ? '데스크톱' : '모바일';
+    try {
+      lines.push(...describe(label, await measure(chrome, result.url, size)));
+    } catch (error) {
+      lines.push(`⚠ ${label}: 수치 검사 미실행 — ${error.message}`);
+    }
+  }
+  print(lines.join('\n'));
+  if (lines.some(line => line.startsWith('❌'))) process.exitCode = 1;
+}
+
+function cmdWork(args) {
+  const work = require('../lib/work');
+  const action = positional(args)[0] || 'show';
+  const cwd = process.cwd();
+  if (action === 'save') {
+    print(`✓ 작업 메모 저장 (${work.save(cwd, fs.readFileSync(0, 'utf8'))})`);
+    return;
+  }
+  if (action === 'done') {
+    print(work.clear(cwd) ? '✓ 작업 메모를 지웠습니다 (작업 끝)' : '작업 메모가 없습니다');
+    return;
+  }
+  if (action === 'show') {
+    const memo = work.read(cwd);
+    print(memo ? memo.text.trimEnd() : '진행 중인 작업 메모가 없습니다');
+    return;
+  }
+  throw new Error('work show | work save (내용은 표준 입력) | work done');
 }
 
 function cmdDiagram(args) {
@@ -129,6 +170,7 @@ const COMMANDS = {
   route: cmdRoute,
   checkpoint: cmdCheckpoint,
   screenshot: cmdScreenshot,
+  work: cmdWork,
   diagram: cmdDiagram,
   flow: cmdFlow,
   'secret-scan': cmdSecretScan,
@@ -143,12 +185,17 @@ function main(argv = process.argv.slice(2)) {
     process.exitCode = name ? 1 : 0;
     return;
   }
-  try {
-    command(args);
-  } catch (error) {
+  const fail = error => {
     process.stderr.write(`❌ ${error.message}\n`);
     process.exitCode = 1;
+  };
+  try {
+    const pending = command(args);
+    if (pending && typeof pending.then === 'function') return pending.catch(fail);
+  } catch (error) {
+    fail(error);
   }
+  return undefined;
 }
 
 module.exports = { main, COMMANDS };

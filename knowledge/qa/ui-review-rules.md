@@ -63,7 +63,7 @@ src/Button.tsx:67 — [중] transition: all → 바뀌는 속성만 나열
 
 - [상] 5초 넘게 저절로 움직이는 것이 다른 내용과 함께 있으면 멈춤·정지·숨김 조작 제공
 - [중] `prefers-reduced-motion` 존중 (줄인 버전 제공 또는 끔). 소리 없는 장식 반복도 이 설정에서 멈춘다
-- [중] `transform`·`opacity` 만 움직인다 (화면을 다시 배치하지 않는 속성)
+- [중] `transform`·`opacity` 만 움직인다 (화면을 다시 배치하지 않는 속성). 단, 화면 고정 요소를 품은 상자에는 `transform` 을 걸지 않는다 (11절)
 - [중] `transition: all` 금지, 바뀌는 속성만 나열
 - [중] 움직임 도중에 사용자가 조작하면 바로 반응한다 (중단 가능)
 - 맞는 `transform-origin`. SVG 는 `<g>` 에 변형을 주고 `transform-box: fill-box; transform-origin: center`
@@ -115,6 +115,8 @@ src/Button.tsx:67 — [중] transition: all → 바뀌는 속성만 나열
 
 - [중] 화면 끝까지 꽉 찬 배치는 노치를 피하게 `env(safe-area-inset-*)`
 - [중] 원치 않는 가로 스크롤바가 없다. 넘치는 내용을 고친다
+- [상] 화면에 고정한 요소(`position: fixed`)의 조상에 `transform`·`translate`·`scale`·`filter`·`backdrop-filter`·`perspective`·`will-change: transform|filter`·`contain: paint|layout|strict|content` 가 없다. 있으면 그 요소가 화면이 아니라 그 조상에 붙어 엉뚱한 곳에 뜬다. 끝난 애니메이션을 `animation-fill-mode: forwards`·`both` 로 유지해도(마지막 값이 `transform: none` 이어도) 같다. → 페이지 전환은 `opacity` 만 쓰거나, 고정 요소를 움직이는 상자 밖(포털로 `body` 아래)에 둔다. `vais.js screenshot` 의 수치 검사가 이것을 잡는다
+- [중] `position: sticky` 요소의 조상에 `overflow: hidden`·`auto` 가 끼면 그 조상 안에서만 붙는다. 의도한 스크롤 영역인지 확인한다
 - 배치는 JS 로 크기를 재지 말고 flex·grid 로. 그림 엔진(다이어그램, 지도, 캔버스)처럼 크기를 재는 것이 본업인 코드는 예외이고, 8절의 "읽기·쓰기 섞지 않기"만 본다
 
 ## 12. 다크 모드·테마
@@ -163,6 +165,7 @@ src/Button.tsx:67 — [중] transition: all → 바뀌는 속성만 나열
 | 라벨 없는 입력 칸, `aria-label` 없는 아이콘 버튼 | [상] |
 | 몸짓으로만 되는 행동 | [상] |
 | `<a>` 없이 onClick 으로 페이지 이동 | [중] |
+| 고정 요소를 품은 상자의 `transform`·`filter` 애니메이션 | [상] |
 | `transition: all` | [중] |
 | 크기 없는 이미지 | [중] |
 | 가상 목록 없이 큰 배열을 통째로 그리기 | [중] |
