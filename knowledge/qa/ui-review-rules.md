@@ -70,6 +70,7 @@ src/Button.tsx:67 — [중] transition: all → 바뀌는 속성만 나열
 
 ## 5. 글자
 
+- [중] 한글 본문·제목에 `word-break: keep-all` (단어 중간 끊김 방지). 긴 영문·URL 이 섞이는 곳은 `overflow-wrap: anywhere` 를 함께
 - [중] 숫자 열·비교 숫자에 `font-variant-numeric: tabular-nums` (자릿수 폭을 맞춰 흔들리지 않게)
 - `...` 대신 `…`, 불러오는 중 문구도 `…` 로 끝냄: "불러오는 중…", "저장 중…"
 - 단위·단축키 사이는 줄바꿈 안 되는 공백: `10&nbsp;MB`, `⌘&nbsp;K`
