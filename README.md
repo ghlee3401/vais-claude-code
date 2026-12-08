@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-5.7.0-blue?style=flat-square" alt="version" />
+  <img src="https://img.shields.io/badge/version-5.8.0-blue?style=flat-square" alt="version" />
   <img src="https://img.shields.io/badge/Claude_Code-plugin-7C3AED?style=flat-square" alt="Claude Code Plugin" />
   <img src="https://img.shields.io/badge/license-MIT-brightgreen?style=flat-square" alt="license" />
 </p>
@@ -45,6 +45,7 @@
 | `/vais 팀` · `/vais 결정` · `/vais 점검` | 명단 · 결정 기록 · 건강검진 |
 | `/vais 보고서 <주제>` · `/vais 슬라이드 <주제>` · `/vais 그림 <요청>` | 임원 보고서 · 발표 슬라이드 · 다이어그램 |
 | `/vais 기획서 <PDF>` | 받은 화면설계서를 **기준 문서** 한 파일로 정리 — 화면 목록 · 원문 문구 · 미정의 · 확인할 것(꼭 확인 7건 이하). 그 뒤 `만들어: … (기준 docs/specs/○○.md)` 라고 하면 그대로 만들고 QA 가 기준 문서와 맞댄다 |
+| `/vais 포트폴리오 <자료>` | 채용용 디자인 포트폴리오 덱 — 고정 틀, 주장·결과 헤드라인, 출처 붙은 숫자, AI 냄새 점검표로 스스로 비평 |
 | `/vais 플로우 <주제>` | 기획 회의용 사용자 플로우 — 갈래를 누르면 길이 밝아지고, 상자를 누르면 설명·실제 화면, 기본 경로·변경점·확인 필요 |
 
 키워드는 한글이 기본이고, 영어 별칭(`commit`·`undo`·`brief`·`diagram`·`doctor` 등)도 같은 절차로 간다. 전체 표는 `skills/vais/SKILL.md`.
@@ -90,6 +91,7 @@ node scripts/vais.js checkpoint save "<이름>"   # list · restore <id|latest> 
 node scripts/vais.js screenshot <url|파일> --out <폴더>   # 데스크톱·모바일 PNG + 고정 요소·가로 넘침 수치 검사 (로컬 Chrome)
 node scripts/vais.js work show                         # 진행 중인 만들기 작업 메모 (save · done)
 node scripts/vais.js diagram export --file <html> --svg --png
+node scripts/vais.js deck-shots <덱.html> --out <폴더>   # 슬라이드·포트폴리오 덱을 쪽마다 PNG
 node scripts/vais.js flow check <html>          # 플로우 형식·배치 검사 · flow embed <html> = 화면 넣은 공유용 파일
 node scripts/vais.js secret-scan               # 저장소 전체 비밀값 검사
 node scripts/vais.js doctor                    # 건강검진
@@ -113,9 +115,9 @@ team.json                 전문가 명단 정본
 agents/<id>.md            전문가 12명 (성격·판단 기준·기본값·응답 모양)
 knowledge/<id>/*.md       전문 지식 · knowledge/SOURCES.md 라이선스상 필요한 외부 출처
 skills/vais/              SKILL.md(입구) · meeting.md · build.md · absorb.md
-skills/brief/ · skills/diagram/ · skills/flow/   보고서 · 다이어그램 · 논의용 사용자 플로우
+skills/brief/ · skills/diagram/ · skills/flow/ · skills/portfolio/   보고서 · 다이어그램 · 논의용 사용자 플로우 · 포트폴리오
 hooks/                    session-start.js(팀 소개) · guard.js(안전망)
-lib/                      guard · secrets · checkpoint · team · config · doctor · screen-capture · screen-check · work · diagram-export · flow
+lib/                      guard · secrets · checkpoint · team · config · doctor · screen-capture · screen-check · deck-shots · work · diagram-export · flow
 scripts/vais.js           도구 모음
 ```
 

@@ -1,6 +1,6 @@
 ---
 name: vais
-description: VAIS 전문가 팀 — 서비스 기획·화면 설계·디자인·프론트엔드·백엔드·데이터·인프라·QA·보안·AI·기술 문서·테크 리드 12명이 질문에 맞춰 나와 설명하거나, 회의로 합의안을 만들거나, 직접 만든다. Use for /vais, and for any software development question or request (기획, 화면, 디자인, 프론트, 백엔드, DB, 배포, 테스트, 보안, AI 기능, 문서) where an expert explanation, a trade-off decision, or building with a confirmed plan helps. Also handles /vais 회의, 만들어, 흡수, 저장, 되돌리기, 팀, 결정, 보고서, 슬라이드, 그림, 플로우, 기획서, 점검 (영어 별칭 commit, undo, team, brief, diagram, doctor 등도 받는다).
+description: VAIS 전문가 팀 — 서비스 기획·화면 설계·디자인·프론트엔드·백엔드·데이터·인프라·QA·보안·AI·기술 문서·테크 리드 12명이 질문에 맞춰 나와 설명하거나, 회의로 합의안을 만들거나, 직접 만든다. Use for /vais, and for any software development question or request (기획, 화면, 디자인, 프론트, 백엔드, DB, 배포, 테스트, 보안, AI 기능, 문서) where an expert explanation, a trade-off decision, or building with a confirmed plan helps. Also handles /vais 회의, 만들어, 흡수, 저장, 되돌리기, 팀, 결정, 보고서, 슬라이드, 그림, 플로우, 기획서, 포트폴리오, 점검 (영어 별칭 commit, undo, team, brief, diagram, portfolio, doctor 등도 받는다).
 argument-hint: "질문 | 회의: <주제> | 만들어: <요청> | 흡수 <경로|URL> | 저장 | 되돌리기 | 팀 | 결정 | 보고서 | 슬라이드 | 그림 | 플로우 | 기획서 <파일> | 점검"
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit, Agent, AskUserQuestion, WebSearch, WebFetch
 ---
@@ -32,6 +32,7 @@ allowed-tools: Read, Grep, Glob, Bash, Write, Edit, Agent, AskUserQuestion, WebS
 | `그림 <요청>` | 다이어그램, 흐름도, 구조도, diagram | 그림 | `diagram` 스킬 — 문서에 넣는 정적 그림 11종 |
 | `플로우 <주제>` | 사용자 플로우, 유저 플로우, user flow | 플로우 | `flow` 스킬 — 회의에서 갈래를 눌러 따라가는 인터랙티브 플로우 (화면 설계·서비스 기획) |
 | `기획서 <파일>` | 화면설계서, 스토리보드, 화면정의서 | 기획서 정리 | **받은** 기획서(PDF 등)를 🗺️ 화면 설계가 `knowledge/ux-architect/spec-intake.md` 대로 읽어 기준 문서 `docs/specs/<이름>.md` 로 정리한다. 화면 목록 · 원문 문구 · 미정의 · 확인할 것. "Q2 답은 ○○" 처럼 답을 전해 받으면 그 문서의 `답` 칸만 채운다 |
+| `포트폴리오 <주제·자료>` | 포폴, portfolio | 포트폴리오 | `portfolio` 스킬 — 채용용 디자인 포트폴리오 덱을 고정 틀·규칙으로 만들고 점검표로 스스로 비평 (🎨 디자인). 이미 있는 포트폴리오 비평만이면 설명 모드에서 그 스킬의 점검표로 |
 | `점검` | 건강검진, doctor | 건강검진 | `vais.js doctor` 결과를 그대로 보인다 |
 
 판단 방법:

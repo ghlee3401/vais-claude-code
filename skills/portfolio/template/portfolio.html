@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>○○○ 포트폴리오</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  포트폴리오 양식. 규칙은 skills/portfolio/rules.md.
+  고정: 캔버스 1920×1080 · 여백 100 · 라벨 top 96 · 헤드라인 top 136 · 내용 top 340 · 꼬리말 bottom 44 · 글자 단계.
+  고르는 것: 프로젝트 강조색(--p1~--p4), 쪽마다 밝은/어두운 바탕(class="dark"), 쪽 종류와 순서.
+  화면 자리는 <image-slot> — 브라우저에서 이미지를 끌어다 놓거나 src 를 채운다.
+  예시 문구는 해요체다. 합니다체로 정했으면 모든 쪽(띠·표 안 문장 포함)을 바꾼다.
+  쪽 종류별 차이(표지·마무리에 꼬리말 쪽 번호 없음, 프로젝트 표지 헤드라인 60px, 결과 쪽 출처 줄)는 이 양식에 있는 그대로가 정답이다.
+-->
+<style>
+@font-face{font-family:"Pretendard";font-weight:400;font-display:swap;src:url("https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/woff2/Pretendard-Regular.woff2") format("woff2")}
+@font-face{font-family:"Pretendard";font-weight:600;font-display:swap;src:url("https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/woff2/Pretendard-SemiBold.woff2") format("woff2")}
+@font-face{font-family:"Pretendard";font-weight:700;font-display:swap;src:url("https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/woff2/Pretendard-Bold.woff2") format("woff2")}
+html,body{margin:0;background:#0B0C0F}
+deck-stage{display:block;width:100vw;height:100vh}
+
+/* ── 토큰: 바꾸는 곳은 프로젝트 강조색 네 줄뿐 ── */
+:root{
+  --p1:#3D63F5; --p2:#0F9D8A; --p3:#E2622E; --p4:#7B5CE0;   /* 프로젝트별 강조색. 프로젝트당 하나 */
+  --problem:#E5484D;                                         /* "문제" 표시에만 */
+  --m:100px;                                                 /* 바깥 여백 — 바꾸지 않는다 */
+}
+section{
+  --bg:#F4F5F7; --surface:#FFFFFF; --ink:#16181D; --ink-2:#555B68; --ink-3:#8A909C; --line:#E1E4EA; --dim:#E9EBEF;
+  --accent:var(--p1);
+  background:var(--bg); color:var(--ink);
+  font-family:"Pretendard",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  word-break:keep-all; overflow-wrap:anywhere; overflow:hidden;
+  font-variant-numeric:tabular-nums;
+}
+section.dark{--bg:#15171C; --surface:#1E2128; --ink:#F2F3F5; --ink-2:#A6ACB8; --ink-3:#6F7581; --line:#2C3039; --dim:#23262E}
+section[data-project="2"]{--accent:var(--p2)} section[data-project="3"]{--accent:var(--p3)} section[data-project="4"]{--accent:var(--p4)}
+
+/* ── 고정 틀 ── */
+.eyebrow{position:absolute;left:var(--m);top:96px;font-size:20px;font-weight:600;line-height:1;color:var(--accent);letter-spacing:.01em}
+.h{position:absolute;left:var(--m);top:136px;width:1180px;margin:0;font-size:46px;font-weight:700;line-height:1.36;letter-spacing:-.02em}
+.h .soft{font-weight:400;color:var(--ink-2)}
+.h .key{color:var(--accent)}
+.lede{margin:0;font-size:21px;line-height:1.65;color:var(--ink-2);max-width:760px}
+.h + .lede{position:absolute;left:var(--m);top:280px}
+.body{position:absolute;left:var(--m);right:var(--m);top:340px;bottom:110px;align-content:start}
+.foot{position:absolute;left:var(--m);right:var(--m);bottom:44px;display:flex;justify-content:space-between;font-size:16px;font-weight:600;color:var(--ink-3)}
+.src{font-size:16px;line-height:1.5;color:var(--ink-3)}                 /* 근거 표기: n=·기간·방법 */
+
+/* ── 부품 ── */
+.chip{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:17px;font-size:17px;font-weight:600;border:1px solid var(--line);color:var(--ink-2)}
+.chip.on{border-color:transparent;background:var(--accent);color:#fff}
+.meta{display:grid;grid-template-columns:150px 1fr;row-gap:14px;font-size:19px;line-height:1.5}
+.meta dt{color:var(--ink-3)} .meta dd{margin:0;color:var(--ink)}
+.big{font-size:84px;font-weight:700;line-height:1;letter-spacing:-.03em;color:var(--accent)}
+.from{font-size:34px;font-weight:600;color:var(--ink-3);text-decoration:line-through;text-decoration-thickness:2px}
+.quote{padding:26px 30px;border-radius:18px;background:var(--surface);font-size:21px;line-height:1.6}
+.quote b{font-weight:700}
+.quote .src{display:block;margin-top:12px}
+.band{display:flex;align-items:center;gap:24px;padding:30px 40px;border-radius:20px;background:var(--ink);color:var(--bg);font-size:28px;font-weight:600;line-height:1.45}
+.band .tag{flex:none;font-size:18px;color:var(--accent);font-weight:700}
+.rows{width:100%;height:auto;align-self:start;border-collapse:collapse;font-size:20px;line-height:1.55}
+.rows th{padding:0 24px 16px 0;text-align:left;font-size:17px;font-weight:600;color:var(--ink-3);border-bottom:1px solid var(--line)}
+.rows td{padding:22px 24px 22px 0;vertical-align:top;border-bottom:1px solid var(--line)}
+.rows .no{width:64px;font-weight:700;color:var(--problem)}
+.rows .pick td{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 9%,transparent),transparent)}
+.notes{margin:0;padding:0;list-style:none;display:grid;row-gap:26px}
+.notes li{display:grid;grid-template-columns:40px 1fr;column-gap:14px;font-size:20px;line-height:1.6;color:var(--ink-2)}
+.notes b{display:block;color:var(--ink);font-size:22px;margin-bottom:4px}
+.pin{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-size:17px;font-weight:700}
+.on-shot{position:absolute;box-shadow:0 0 0 4px var(--bg)}
+
+/* 화면 틀: 정면·평평. 기울임은 프로젝트 표지에서만 */
+.phone{position:relative;box-sizing:border-box;width:300px;height:640px;padding:10px;border-radius:46px;background:#0E0F12;box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.phone image-slot,.phone .fill{display:block;width:100%;height:100%;border-radius:36px;overflow:hidden;background:var(--dim)}
+.browser{position:relative;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(0,0,0,.25)}
+.browser::before{content:"";display:block;height:34px;border-bottom:1px solid var(--line);background:var(--dim)}
+.browser image-slot,.browser .fill{display:block;width:100%;height:calc(100% - 35px)}
+.as-is{filter:grayscale(1);opacity:.55}
+image-slot{display:block;min-width:0;min-height:0;height:100%}
+</style>
+<script src="image-slot.js"></script>
+<script src="deck-stage.js"></script>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+<!-- 01 표지: 누구 + 무슨 일을 하는 사람인지 한 문장 + 대표 결과 하나. "PORTFOLIO" 한 단어 표지는 쓰지 않는다.
+     오른쪽 띠 slot 은 넓은 웹 화면용. 폰 화면이면 띠 대신 04 프로젝트 표지처럼 .phone 두 개를 둔다 -->
+<section class="dark" data-label="표지">
+  <div style="position:absolute;left:var(--m);top:96px;font-size:20px;font-weight:600;color:var(--ink-3)">UI/UX 디자이너 · 2026</div>
+  <h1 style="position:absolute;left:var(--m);top:330px;width:1000px;margin:0;font-size:72px;font-weight:700;line-height:1.28;letter-spacing:-.03em">○○○<br><span style="font-weight:400;color:var(--ink-2)">복잡한 업무 화면을</span><br>한 번에 끝나게 만들어요</h1>
+  <p class="lede" style="position:absolute;left:var(--m);top:700px">대표 결과 한 줄 — 예: 신청 단계를 7단계에서 3단계로 줄여 완료율을 높였어요</p>
+  <div style="position:absolute;right:0;top:150px;width:700px;height:780px;display:grid;grid-template-rows:repeat(3,1fr);gap:18px">
+    <image-slot id="cover-1" fit="cover" placeholder="프로젝트 1 대표 화면" style="border-radius:16px 0 0 16px"></image-slot>
+    <image-slot id="cover-2" fit="cover" placeholder="프로젝트 2 대표 화면" style="border-radius:16px 0 0 16px;margin-left:80px"></image-slot>
+    <image-slot id="cover-3" fit="cover" placeholder="프로젝트 3 대표 화면" style="border-radius:16px 0 0 16px;margin-left:160px"></image-slot>
+  </div>
+  <div class="foot"><span>name@example.com · portfolio.example.com</span><span></span></div>
+</section>
+
+<!-- 02 소개: 일하는 방식은 카드 세 개가 아니라 "주장 + 그걸 보여 준 프로젝트" 줄로 -->
+<section data-label="소개">
+  <div class="eyebrow" style="color:var(--ink-3)">소개</div>
+  <h2 class="h"><span class="soft">문제를 숫자로 확인하고,</span><br>작게 고쳐 바로 다시 재요</h2>
+  <div class="body" style="display:grid;grid-template-columns:1fr 1fr;column-gap:120px">
+    <table class="rows">
+      <tr><th colspan="2">일하는 방식</th></tr>
+      <tr><td style="width:46%;font-weight:600">조사 전에 지표부터 정해요</td><td style="color:var(--ink-2)">프로젝트 1 — 이탈 구간을 먼저 재고 인터뷰 대상을 골랐어요</td></tr>
+      <tr><td style="font-weight:600">대안을 두 개 이상 만들고 버려요</td><td style="color:var(--ink-2)">프로젝트 2 — 탭 구조를 버리고 단계형을 고른 이유</td></tr>
+      <tr><td style="font-weight:600">출시 뒤에 다시 재요</td><td style="color:var(--ink-2)">프로젝트 3 — 2주 뒤 재측정으로 한 화면을 되돌렸어요</td></tr>
+    </table>
+    <table class="rows">
+      <tr><th style="width:190px">기간</th><th>경력·교육</th></tr>
+      <tr><td style="color:var(--ink-3)">2024.03 — 현재</td><td>○○ 서비스 · 프로덕트 디자이너</td></tr>
+      <tr><td style="color:var(--ink-3)">2022.07 — 2024.02</td><td>○○ 스튜디오 · UI 디자이너</td></tr>
+      <tr><td style="color:var(--ink-3)">도구</td><td>Figma · Protopie · 기본 HTML/CSS</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>○○○ 포트폴리오</span><span>02</span></div>
+</section>
+
+<!-- 03 목차: 프로젝트마다 대표 화면 + 한 줄 결과. 프로젝트 구분 색(--p1~)을 함께 쓰는 쪽은 표지·목차뿐.
+     폰 화면뿐인 프로젝트는 넓은 slot 대신 <div class="phone" style="width:200px;height:420px;margin:0 auto"> 안에 slot 을 넣는다 (가운데 잘림 방지) -->
+<section data-label="목차">
+  <div class="eyebrow" style="color:var(--ink-3)">목차</div>
+  <h2 class="h"><span class="soft">프로젝트 3개,</span><br>대표는 <span class="key">○○ 신청 흐름 개편</span>이에요</h2>
+  <div class="body" style="display:grid;grid-template-columns:repeat(3,1fr);column-gap:40px;align-content:stretch">
+    <div style="display:grid;grid-template-rows:420px auto;row-gap:26px"><image-slot id="toc-1" fit="cover" placeholder="프로젝트 1 대표 화면" style="border-radius:16px"></image-slot>
+      <div><p style="margin:0;font-size:18px;font-weight:700;color:var(--p1)">01 · 모바일 앱 · 2025</p><p style="margin:10px 0 0;font-size:28px;font-weight:700">○○ 신청 흐름 개편</p><p class="lede" style="margin-top:8px">완료율 41% → 68%</p><p class="src" style="margin-top:6px">UX·UI 80% · 4쪽부터</p></div></div>
+    <div style="display:grid;grid-template-rows:420px auto;row-gap:26px"><image-slot id="toc-2" fit="cover" placeholder="프로젝트 2 대표 화면" style="border-radius:16px"></image-slot>
+      <div><p style="margin:0;font-size:18px;font-weight:700;color:var(--p2)">02 · 웹 B2B · 2024</p><p style="margin:10px 0 0;font-size:28px;font-weight:700">○○ 관리자 대시보드</p><p class="lede" style="margin-top:8px">주간 처리 시간 −35%</p><p class="src" style="margin-top:6px">UI 100%, 기획 50% · 16쪽부터</p></div></div>
+    <div style="display:grid;grid-template-rows:420px auto;row-gap:26px"><image-slot id="toc-3" fit="cover" placeholder="프로젝트 3 대표 화면" style="border-radius:16px"></image-slot>
+      <div><p style="margin:0;font-size:18px;font-weight:700;color:var(--p3)">03 · 웹·앱 공통 · 2024</p><p style="margin:10px 0 0;font-size:28px;font-weight:700">○○ 디자인 시스템</p><p class="lede" style="margin-top:8px">화면 제작 시간 절반</p><p class="src" style="margin-top:6px">토큰·컴포넌트 70% · 27쪽부터</p></div></div>
+  </div>
+  <div class="foot"><span>○○○ 포트폴리오</span><span>03</span></div>
+</section>
+
+<!-- 04 프로젝트 표지: 두 줄 제목(무엇 + 결과) · 메타 표 · 대표 화면 하나. 기울인 화면은 이 쪽에서만 -->
+<section class="dark" data-project="1" data-label="프로젝트 1 표지">
+  <div class="eyebrow">01 · 모바일 앱</div>
+  <h2 class="h" style="width:820px;font-size:60px;line-height:1.3">○○ 신청 흐름 개편<br><span class="soft">7단계를 3단계로</span></h2>
+  <p class="lede" style="position:absolute;left:var(--m);top:340px;width:760px">한 줄 설명 — 누가 무엇을 하다가 어디서 막혔고, 그걸 어떻게 바꿨는지.</p>
+  <dl class="meta" style="position:absolute;left:var(--m);top:520px;width:760px;margin:0">
+    <dt>기간</dt><dd>2025.03 — 2025.06 (14주)</dd>
+    <dt>팀</dt><dd>PM 1 · 디자이너 2 · 개발 4</dd>
+    <dt>내 역할</dt><dd>UX 리서치 · 흐름 설계 · UI (기여도 80%)</dd>
+    <dt>결과</dt><dd>완료율 41% → 68% <span class="src">(출시 4주 뒤, 앱 분석 도구)</span></dd>
+  </dl>
+  <div style="position:absolute;left:1080px;top:110px;display:flex;gap:36px;transform:rotate(-6deg);transform-origin:left top">
+    <div class="phone"><image-slot id="p1-hero-a" fit="cover" placeholder="대표 화면 1"></image-slot></div>
+    <div class="phone" style="margin-top:120px"><image-slot id="p1-hero-b" fit="cover" placeholder="대표 화면 2"></image-slot></div>
+  </div>
+  <div class="foot"><span>01 ○○ 신청 흐름 개편</span><span>04</span></div>
+</section>
+
+<!-- 05 배경·근거: 주장 하나 + 근거(숫자 1, 인용 2~3). 근거마다 n=·기간·방법 -->
+<section data-project="1" data-label="배경·근거">
+  <div class="eyebrow">배경</div>
+  <h2 class="h"><span class="soft">신청을 시작한 사람 중</span><br><span class="key">절반 넘게</span> 세 번째 단계에서 나갔어요</h2>
+  <div class="body" style="display:grid;grid-template-columns:520px 1fr;column-gap:100px;align-items:start">
+    <div>
+      <div class="big">59%</div>
+      <p class="lede" style="margin-top:20px">3단계(서류 첨부)에서 이탈한 비율</p>
+      <p class="src" style="margin-top:14px">2025.02 · 신청 시작 사용자 12,400명 · 앱 분석 도구</p>
+    </div>
+    <div style="display:grid;row-gap:20px">
+      <div class="quote">"서류를 지금 갖고 있지 않은데 <b>저장이 안 돼서 처음부터 다시</b> 해야 했어요" <span class="src">인터뷰 · 30대 · 2025.03</span></div>
+      <div class="quote">"사진을 찍었는데 <b>어떤 게 통과되는 건지</b> 모르겠어요" <span class="src">인터뷰 · 40대 · 2025.03</span></div>
+      <p class="src">심층 인터뷰 8명 · 이탈 경험자만 모집</p>
+    </div>
+  </div>
+  <div class="foot"><span>01 ○○ 신청 흐름 개편</span><span>05</span></div>
+</section>
+
+<!-- 06 핵심 문제: 한 문장 띠 + 문제→해결 매핑 표 (아이콘 카드 세 개로 만들지 않는다) -->
+<section data-project="1" data-label="핵심 문제">
+  <div class="eyebrow">문제 정의</div>
+  <h2 class="h">세 가지 막힘을<br><span class="key">세 가지 결정</span>으로 풀었어요</h2>
+  <div class="body" style="display:grid;row-gap:44px">
+    <div class="band"><span class="tag">핵심 문제</span>신청을 한 번에 끝내야만 하는 구조라, 서류가 없는 순간 전부 잃어요</div>
+    <table class="rows">
+      <tr><th class="no" style="color:var(--ink-3)">문제</th><th style="width:44%">막힌 곳</th><th>결정</th></tr>
+      <tr><td class="no">1</td><td>중간 저장이 없어 나가면 처음부터</td><td>단계마다 자동 저장, 나중에 이어서 하기</td></tr>
+      <tr><td class="no">2</td><td>서류 통과 기준을 모름</td><td>촬영 화면에 통과 예시와 즉시 판정</td></tr>
+      <tr><td class="no">3</td><td>7단계 중 3단계는 이미 아는 정보 재입력</td><td>회원 정보로 미리 채우고 확인만 받기</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>01 ○○ 신청 흐름 개편</span><span>06</span></div>
+</section>
+
+<!-- 07 해결(모바일): 기능 하나에 한 쪽. 왼쪽 글 단 + 오른쪽 큰 화면 1~2개 + 번호 점.
+     해결 쪽이 3쪽 이상 이어지면 이 쪽 · 07b(화면 왼쪽) · 화면 하나짜리를 번갈아 쓴다 (같은 배치 세 쪽 연속 금지) -->
+<section data-project="1" data-label="해결 1">
+  <div class="eyebrow">해결 1 · 이어서 하기</div>
+  <h2 class="h" style="width:760px">나갔다 와도<br><span class="key">하던 곳에서</span> 다시 시작해요</h2>
+  <div class="body" style="left:var(--m);width:720px;right:auto">
+    <ol class="notes">
+      <li><span class="pin">1</span><span><b>단계마다 자동 저장</b>입력을 마칠 때마다 저장하고, 저장됐다는 표시는 3초 뒤 사라져요.</span></li>
+      <li><span class="pin">2</span><span><b>첫 화면에 이어서 하기</b>미완료 신청이 있으면 홈 맨 위에 남은 단계 수와 함께 보여요.</span></li>
+    </ol>
+  </div>
+  <div style="position:absolute;left:1000px;top:200px;display:flex;gap:56px">
+    <div class="phone" style="height:780px;width:366px"><image-slot id="p1-s1-a" fit="cover" placeholder="저장 표시 화면"></image-slot><span class="pin on-shot" style="left:-14px;top:160px">1</span></div>
+    <div class="phone" style="height:780px;width:366px"><image-slot id="p1-s1-b" fit="cover" placeholder="홈 · 이어서 하기"></image-slot><span class="pin on-shot" style="left:-14px;top:120px">2</span></div>
+  </div>
+  <div class="foot"><span>01 ○○ 신청 흐름 개편</span><span>07</span></div>
+</section>
+
+<!-- 07b 해결(화면 왼쪽): 07 을 좌우로 뒤집은 배치. 해결 쪽이 이어질 때 번갈아 쓴다 -->
+<section data-project="1" data-label="해결 (화면 왼쪽)">
+  <div style="position:absolute;left:var(--m);top:200px;display:flex;gap:56px">
+    <div class="phone" style="height:780px;width:366px"><image-slot id="p1-s2-a" fit="cover" placeholder="촬영 · 통과 예시"></image-slot><span class="pin on-shot" style="right:-14px;top:420px">1</span></div>
+    <div class="phone" style="height:780px;width:366px"><image-slot id="p1-s2-b" fit="cover" placeholder="즉시 판정 결과"></image-slot><span class="pin on-shot" style="right:-14px;top:180px">2</span></div>
+  </div>
+  <div class="eyebrow" style="left:1060px">해결 2 · 서류 판정</div>
+  <h2 class="h" style="left:1060px;width:760px">찍는 순간<br><span class="key">통과할 사진인지</span> 알려 줘요</h2>
+  <div class="body" style="left:1060px;right:var(--m)">
+    <ol class="notes">
+      <li><span class="pin">1</span><span><b>통과 예시를 촬영 틀 위에</b>반려가 많던 세 가지(빛 번짐, 잘림, 흐림)를 예시로 보여 줘요.</span></li>
+      <li><span class="pin">2</span><span><b>찍자마자 판정</b>다시 찍어야 하면 그 자리에서 이유와 함께 알려 줘요.</span></li>
+    </ol>
+    <p class="src" style="margin-top:30px">반려 사유 상위 3개 · 2025.01–02 반려 1,920건 · 고객센터 기록</p>
+  </div>
+  <div class="foot"><span>01 ○○ 신청 흐름 개편</span><span>08</span></div>
+</section>
+
+<!-- 08 해결(웹): 화면이 주인공. 오른쪽 가장자리로 잘려 나가도 된다.
+     핵심(버튼·상태 열)이 오른쪽 끝에 있으면 오른쪽을 자르지 말고 slot 을 왼쪽으로 밀어(margin-left 음수) 사이드바 쪽을 숨긴다 -->
+<section data-project="2" data-label="해결 (웹)">
+  <div class="eyebrow">해결 2 · 일괄 처리</div>
+  <h2 class="h" style="width:700px">한 건씩 열던 승인을<br><span class="key">목록에서 한 번에</span></h2>
+  <ol class="notes" style="position:absolute;left:var(--m);top:340px;width:560px">
+    <li><span class="pin">1</span><span><b>조건으로 고르기</b>같은 사유의 요청을 필터 하나로 묶어요.</span></li>
+    <li><span class="pin">2</span><span><b>되돌리기 10초</b>일괄 승인 직후 하단에 되돌리기를 남겨요.</span></li>
+  </ol>
+  <div class="browser" style="position:absolute;left:740px;top:150px;width:1300px;height:820px"><image-slot id="p2-s2" fit="cover" placeholder="목록 · 일괄 승인 화면"></image-slot>
+    <span class="pin on-shot" style="left:40px;top:130px">1</span><span class="pin on-shot" style="left:520px;top:740px">2</span></div>
+  <div class="foot"><span>02 ○○ 관리자 대시보드</span><span>17</span></div>
+</section>
+
+<!-- 09 전/후: 바꾸기 전은 작고 흐리게, 바꾼 뒤는 크게. 숫자는 전 → 후 쌍 -->
+<section class="dark" data-project="1" data-label="전·후">
+  <div class="eyebrow">바꾸기 전 → 후</div>
+  <h2 class="h">7단계를 3단계로,<br><span class="key">평균 6분 12초 → 2분 40초</span></h2>
+  <div class="body" style="display:flex;align-items:flex-end;gap:80px">
+    <div><div class="phone as-is" style="width:220px;height:470px"><image-slot id="p1-before" fit="cover" placeholder="바꾸기 전"></image-slot></div><p class="src" style="margin-top:14px">바꾸기 전 · 7단계</p></div>
+    <div style="align-self:center;font-size:40px;color:var(--ink-3)">→</div>
+    <div><div class="phone" style="width:276px;height:580px"><image-slot id="p1-after" fit="cover" placeholder="바꾼 뒤"></image-slot></div><p class="src" style="margin-top:14px">바꾼 뒤 · 3단계</p></div>
+    <div style="margin-left:auto;width:560px;align-self:center">
+      <div class="from">6분 12초</div><div class="big" style="margin-top:10px">2분 40초</div>
+      <p class="lede" style="margin-top:22px">신청 한 건을 끝내는 평균 시간</p>
+      <p class="src" style="margin-top:12px">사용성 테스트 n=10 · 같은 과제 · 2025.05</p>
+    </div>
+  </div>
+  <div class="foot"><span>01 ○○ 신청 흐름 개편</span><span>09</span></div>
+</section>
+
+<!-- 10 버린 대안: 판단의 흔적. 가장 믿음을 주는 쪽 -->
+<section data-project="1" data-label="버린 대안">
+  <div class="eyebrow">대안 비교</div>
+  <h2 class="h">한 화면에 다 넣는 안은<br><span class="key">테스트에서 버렸어요</span></h2>
+  <div class="body">
+    <table class="rows">
+      <tr><th style="width:240px">안</th><th>장점</th><th>버리거나 고른 이유</th><th style="width:200px">과제 성공</th></tr>
+      <tr><td style="font-weight:600">A. 한 화면 폼</td><td>단계 이동 없음</td><td>스크롤이 길어 어디까지 했는지 놓침</td><td>5/10</td></tr>
+      <tr><td style="font-weight:600">B. 탭 구조</td><td>원하는 순서로 입력</td><td>빠진 항목을 마지막에야 알게 됨</td><td>6/10</td></tr>
+      <tr class="pick"><td style="font-weight:700;color:var(--accent)">C. 3단계 + 자동 저장 (채택)</td><td>끊겨도 이어서</td><td>단계별 확인으로 빠진 항목이 바로 보임</td><td style="font-weight:700">9/10</td></tr>
+    </table>
+    <p class="src" style="margin-top:20px">프로토타입 테스트 · 참가자 10명 · 대안당 같은 과제 · 2025.04</p>
+  </div>
+  <div class="foot"><span>01 ○○ 신청 흐름 개편</span><span>10</span></div>
+</section>
+
+<!-- 11 결과: 숫자 2~3개, 모두 전 → 후 + 측정 기준 -->
+<section class="dark" data-project="1" data-label="결과">
+  <div class="eyebrow">결과</div>
+  <h2 class="h">출시 4주 뒤,<br><span class="key">신청 완료율이 27%p</span> 올랐어요</h2>
+  <div class="body" style="display:grid;grid-template-columns:repeat(3,1fr);column-gap:0;align-content:center;bottom:200px">
+    <div style="padding-right:60px"><div class="from">41%</div><div class="big" style="margin-top:10px">68%</div><p class="lede" style="margin-top:20px">신청 완료율</p></div>
+    <div style="padding:0 60px;border-left:1px solid var(--line)"><div class="from">59%</div><div class="big" style="margin-top:10px">22%</div><p class="lede" style="margin-top:20px">3단계 이탈률</p></div>
+    <div style="padding-left:60px;border-left:1px solid var(--line)"><div class="from">하루 140건</div><div class="big" style="margin-top:10px;font-size:64px">하루 52건</div><p class="lede" style="margin-top:20px">서류 반려 문의</p></div>
+  </div>
+  <p class="src" style="position:absolute;left:var(--m);bottom:110px">출시 전 4주 대비 출시 후 4주 · 앱 분석 도구 · 고객센터 문의 기록</p>
+  <div class="foot"><span>01 ○○ 신청 흐름 개편</span><span>11</span></div>
+</section>
+
+<!-- 12 회고: 배운 것 · 못 한 것 · 다음에. 짧은 글, 카드 없이. 오른쪽은 최종 화면 한 장 -->
+<section data-project="1" data-label="회고">
+  <div class="eyebrow">회고</div>
+  <h2 class="h" style="width:820px">저장을 먼저 풀었다면<br><span class="soft">두 달을 아꼈을 거예요</span></h2>
+  <div class="body" style="right:auto;width:780px;display:grid;row-gap:40px">
+    <div><p style="margin:0 0 10px;font-size:20px;font-weight:700;color:var(--accent)">배운 것</p><p class="lede">이탈 구간을 먼저 재니 인터뷰 질문이 날카로워졌어요. 처음 4주는 화면부터 그렸어요.</p></div>
+    <div><p style="margin:0 0 10px;font-size:20px;font-weight:700;color:var(--ink)">못 한 것</p><p class="lede">서류 자동 판정은 정확도가 낮아 이번에는 예시 안내까지만 넣었어요.</p></div>
+    <div><p style="margin:0 0 10px;font-size:20px;font-weight:700;color:var(--ink-3)">다음에</p><p class="lede">반려 사유 데이터를 모아 판정 기준을 화면에 보여 주는 실험을 하려 해요.</p></div>
+  </div>
+  <div style="position:absolute;left:1080px;top:96px;width:840px;height:900px;border-radius:24px 0 0 24px;overflow:hidden"><image-slot id="p1-final" fit="cover" placeholder="출시된 최종 화면 (실사용 장면이면 더 좋음)"></image-slot></div>
+  <div class="foot"><span>01 ○○ 신청 흐름 개편</span><span>12</span></div>
+</section>
+
+<!-- 디자인 시스템: 해결 쪽 대신. 토큰 단계(기본 값 → 의미 → 컴포넌트) 표 + 도입 전 → 후. 컴포넌트 모음은 화면 한 장 -->
+<section data-project="3" data-label="디자인 시스템">
+  <div class="eyebrow">토큰 구조</div>
+  <h2 class="h">색을 값으로 쓰지 않고<br><span class="key">세 층을 거쳐</span> 컴포넌트에 닿게 했어요</h2>
+  <div class="body" style="display:grid;grid-template-columns:1fr 640px;column-gap:80px">
+    <table class="rows">
+      <tr><th style="width:200px">층</th><th>예</th><th style="width:240px">누가 바꾸나</th></tr>
+      <tr><td style="font-weight:600">기본 값</td><td>blue-600 = #2B5BD7</td><td style="color:var(--ink-2)">디자인 시스템 담당</td></tr>
+      <tr><td style="font-weight:600">의미</td><td>action-primary → blue-600</td><td style="color:var(--ink-2)">테마를 만들 때</td></tr>
+      <tr class="pick"><td style="font-weight:700;color:var(--accent)">컴포넌트</td><td>button-bg → action-primary</td><td style="color:var(--ink-2)">거의 바꾸지 않음</td></tr>
+    </table>
+    <div style="height:100%;border-radius:20px;overflow:hidden"><image-slot id="p3-components" fit="cover" placeholder="컴포넌트 모음 한 장"></image-slot></div>
+  </div>
+  <div class="foot"><span>03 ○○ 디자인 시스템</span><span>27</span></div>
+</section>
+
+<!-- 부록: 본문에 못 넣은 프로젝트나 화면 모음. 쪽당 화면 4~6개, 각 화면 아래 한 줄 설명. 본문 쪽 수를 채우려고 쓰지 않는다 -->
+<section data-label="부록">
+  <div class="eyebrow" style="color:var(--ink-3)">부록 · 그 밖의 작업</div>
+  <h2 class="h"><span class="soft">본문에 넣지 못한 작업은</span><br>화면과 한 줄로만 모았어요</h2>
+  <div class="body" style="display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr auto;column-gap:40px;row-gap:16px">
+    <image-slot id="ap-1" fit="cover" placeholder="작업 화면" style="border-radius:16px"></image-slot>
+    <image-slot id="ap-2" fit="cover" placeholder="작업 화면" style="border-radius:16px"></image-slot>
+    <image-slot id="ap-3" fit="cover" placeholder="작업 화면" style="border-radius:16px"></image-slot>
+    <p class="src" style="margin:0"><b style="color:var(--ink)">○○ 이벤트 페이지</b> · 2023 · UI 100%</p>
+    <p class="src" style="margin:0"><b style="color:var(--ink)">○○ 설정 화면 정리</b> · 2023 · UX·UI 60%</p>
+    <p class="src" style="margin:0"><b style="color:var(--ink)">○○ 아이콘 세트</b> · 2022 · 48종</p>
+  </div>
+  <div class="foot"><span>부록</span><span>40</span></div>
+</section>
+
+<!-- 13 마무리: "Thank you" 한 단어로 끝내지 않는다. 연락처 + 한 문장 -->
+<section class="dark" data-label="마무리">
+  <h2 style="position:absolute;left:var(--m);top:380px;margin:0;font-size:56px;font-weight:700;line-height:1.35;letter-spacing:-.02em">○○○<br><span style="font-weight:400;color:var(--ink-2)">다음 문제도 숫자로 확인하며 풀어 갈게요</span></h2>
+  <dl class="meta" style="position:absolute;left:var(--m);top:660px;margin:0;width:800px">
+    <dt>메일</dt><dd>name@example.com</dd>
+    <dt>웹</dt><dd>portfolio.example.com</dd>
+  </dl>
+</section>
+
+</deck-stage>
+</body>
+</html>

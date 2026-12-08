@@ -6,6 +6,7 @@
 //   route "<질문>"               질문에 맞는 전문가 후보 (힌트)
 //   checkpoint save "<이름>"     작업 폴더 저장점 / list / restore <id|latest> / diff <id|latest>
 //   screenshot <url|파일> --out <폴더>   데스크톱·모바일 PNG (로컬 Chrome) + 수치 검사 (--no-check 로 끔)
+//   deck-shots <덱.html> --out <폴더>   덱(deck-stage)을 쪽마다 PNG 로
 //   work show | save | done      진행 중인 만들기 작업 메모 (<git dir>/vais/work.md, save 는 표준 입력)
 //   diagram export --file <html> [--svg] [--png]
 //   flow check <html>  · flow embed <html>   논의용 사용자 플로우 검사 · 화면 넣은 공유용 파일
@@ -106,6 +107,15 @@ async function cmdScreenshot(args) {
   if (lines.some(line => line.startsWith('❌'))) process.exitCode = 1;
 }
 
+function cmdDeckShots(args) {
+  const { deckShots } = require('../lib/deck-shots');
+  const file = positional(args)[0];
+  const out = flag(args, '--out');
+  if (!file || typeof out !== 'string') throw new Error('deck-shots <덱.html> --out <폴더>');
+  const result = deckShots(file, out);
+  print(`✓ ${result.files.length}쪽 캡처 (${result.size.join('×')}) → ${path.relative(process.cwd(), path.resolve(out)) || '.'}\n${result.files.map(f => `  ${path.basename(f.file)}  ${f.label}`).join('\n')}`);
+}
+
 function cmdWork(args) {
   const work = require('../lib/work');
   const action = positional(args)[0] || 'show';
@@ -170,6 +180,7 @@ const COMMANDS = {
   route: cmdRoute,
   checkpoint: cmdCheckpoint,
   screenshot: cmdScreenshot,
+  'deck-shots': cmdDeckShots,
   work: cmdWork,
   diagram: cmdDiagram,
   flow: cmdFlow,

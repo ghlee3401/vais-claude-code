@@ -42,7 +42,7 @@ function briefing(cwd) {
   const count = checkpointCount(cwd);
   return [
     `[VAIS 팀 준비됨] ${names}`,
-    `VAIS 도구: node "${cli}" <team|route|checkpoint|screenshot|work|diagram|flow|secret-scan|doctor>`,
+    `VAIS 도구: node "${cli}" <team|route|checkpoint|screenshot|deck-shots|work|diagram|flow|secret-scan|doctor>`,
     `VAIS 플러그인 경로: ${PLUGIN_ROOT}`,
     `안전망: ${guard.on ? '켜짐' : `꺼짐 (${guard.why})`}${count == null ? ' · git 저장소 아님(체크포인트 불가)' : ` · 체크포인트 ${count}개`}`,
     '개발 질문·요청은 vais 스킬(skills/vais/SKILL.md)의 팀 방식으로 답한다.',
