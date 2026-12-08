@@ -101,7 +101,7 @@ Tailwind v4 면 `@theme` 블록에 같은 이름으로 선언해 `bg-primary` �
 | `radius-sm` / `md` / `lg` / `full` | 4 / 8 / 12 / 9999px |
 | `shadow-sm` / `md` | 떠 있는 요소(드롭다운·모달)에만. 카드는 테두리 우선 |
 | `duration-fast` / `base` | 120ms / 200ms, `ease-out` |
-| 움직임 줄이기 | `prefers-reduced-motion` 이면 전환 효과 끔 |
+| 움직임 줄이기 | `prefers-reduced-motion` 이면 전환 효과를 끄거나 페이드로 줄임 |
 
 ## 7. 컴포넌트 상태 표
 

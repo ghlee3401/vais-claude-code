@@ -1,11 +1,11 @@
 #!/bin/sh
-# VAIS 훅 실행기: 쓸 수 있는 Node(16 이상)를 찾아 훅 스크립트를 실행한다.
+# VAIS 훅 실행기: 쓸 수 있는 Node(18 이상)를 찾아 훅 스크립트를 실행한다.
 # 찾는 순서: VAIS_NODE(직접 지정) → PATH 의 node → nvm·fnm 의 최신 버전 → 흔한 설치 위치.
 # 끝내 못 찾으면 실패하지 않고 끝낸다. 세션 시작 훅이면 "안전망 꺼짐" 경고 한 줄을 대신 내보낸다
 # (Bash 를 실행할 때마다 "hook failed" 가 뜨지 않게).
 # 흔한 설치 위치 목록은 VAIS_NODE_CANDIDATES(공백으로 구분)로 바꿀 수 있다.
 
-MIN_MAJOR=16
+MIN_MAJOR=18
 
 usable() {
   [ -n "$1" ] && [ -x "$1" ] || return 1
@@ -41,7 +41,7 @@ fi
 
 case "$1" in
   *session-start.js)
-    printf '%s' '{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"⚠ VAIS: Node 16 이상을 찾지 못해 훅이 꺼져 있다. 안전망(위험 명령 차단·비밀값 검사)이 동작하지 않는다. 이 사실을 사용자에게 첫 줄에 알리고, node 설치 위치를 PATH 에 넣거나 환경변수 VAIS_NODE=<node 경로> 를 설정하라고 안내한다."}}'
+    printf '%s' '{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"⚠ VAIS: Node 18 이상을 찾지 못해 훅이 꺼져 있다. 안전망(위험 명령 차단·비밀값 검사)이 동작하지 않는다. 이 사실을 사용자에게 첫 줄에 알리고, node 설치 위치를 PATH 에 넣거나 환경변수 VAIS_NODE=<node 경로> 를 설정하라고 안내한다."}}'
     ;;
 esac
 echo "VAIS run-node.sh: Node $MIN_MAJOR 이상을 찾지 못함 (훅 건너뜀)" >&2

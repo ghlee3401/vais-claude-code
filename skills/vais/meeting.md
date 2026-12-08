@@ -67,7 +67,7 @@
 
 - 이견을 뭉개서 가짜 합의를 만들지 않는다.
 - 정할 것이 있으면 AskUserQuestion 으로 묻는다. 추천안을 첫 번째에 `(추천)` 표시.
-- 사용자가 정하면 `docs/vais/decisions.md` 에 한 줄 기록한다 (SKILL.md "결정 기록" 형식).
+- 사용자가 정하면, 또는 정할 것 없이 합의로 끝났으면 바로 `docs/vais/decisions.md` 에 한 줄 기록한다 (SKILL.md "결정 기록" 형식).
 
 ## 비용 감각
 

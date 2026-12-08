@@ -53,7 +53,7 @@ test('node 가 전혀 없으면: 실패하지 않고, 세션 시작에만 경고
   const env = { PATH: '/nonexistent', HOME: emptyHome(), VAIS_NODE_CANDIDATES: '' };
   const start = spawnSync('/bin/sh', [RUN, path.join(HOOKS, 'session-start.js')], { input: '{}', encoding: 'utf8', env });
   assert.equal(start.status, 0);
-  assert.match(JSON.parse(start.stdout).hookSpecificOutput.additionalContext, /Node 16 이상을 찾지 못해/);
+  assert.match(JSON.parse(start.stdout).hookSpecificOutput.additionalContext, /Node 18 이상을 찾지 못해/);
   const guard = spawnSync('/bin/sh', [RUN, path.join(HOOKS, 'guard.js')], { input: '{}', encoding: 'utf8', env });
   assert.equal(guard.status, 0);
   assert.equal(guard.stdout, '');

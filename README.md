@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-5.9.1-blue?style=flat-square" alt="version" />
+  <img src="https://img.shields.io/badge/version-5.9.2-blue?style=flat-square" alt="version" />
   <img src="https://img.shields.io/badge/Claude_Code-plugin-7C3AED?style=flat-square" alt="Claude Code Plugin" />
   <img src="https://img.shields.io/badge/license-MIT-brightgreen?style=flat-square" alt="license" />
 </p>
@@ -38,7 +38,7 @@
 |---|---|
 | `/vais 로그인은 어떻게 만들어?` | 맞는 전문가 1~3명이 각자 설명하고 테크 리드가 정리 |
 | `/vais 회의: DB 뭐 쓸까` | 전문가들이 독립 의견 → 충돌 지점만 2라운드 → **합의안 · 남은 이견 · 정하실 것** |
-| `/vais 만들어: 회원가입 화면` | **계획 한 화면** → "응" 한 번 → 체크포인트 → 구현 → QA 확인(테스트·화면 캡처) |
+| `/vais 만들어: 회원가입 화면` | **계획 한 화면**(고를 것은 그림으로 함께) → "응" 한 번 → 체크포인트 → 구현 → QA 확인(테스트·화면 캡처) |
 | `/vais 흡수 references/좋은-스킬` | 코드가 있으면 추출, 결과물만 있으면 역설계해서 VAIS 에 편입 |
 | `/vais 저장` | 커밋 메시지 초안 + 비밀값 검사 → 동의하면 커밋 |
 | `/vais 되돌리기` | 체크포인트 목록에서 골라 작업 폴더를 그 상태로 |
@@ -50,12 +50,12 @@
 
 키워드는 한글이 기본이고, 영어 별칭(`commit`·`undo`·`brief`·`diagram`·`doctor` 등)도 같은 절차로 간다. 전체 표는 `skills/vais/SKILL.md`.
 
-AI 는 글자가 아니라 **문장 뜻**으로 판단한다(`/vais 저장 기능은 어떻게 만들어?` 는 설명). 애매하면 파일을 건드리지 않는 설명으로 가고, 파일을 바꾸는 일은 모두 실행 전에 먼저 보여준다. 확실하게 하려면 **키워드를 맨 앞에** 둔다. `/vais` 없이 개발 질문을 해도 팀 방식으로 답한다.
+AI 는 글자가 아니라 **문장 뜻**으로 판단한다(`/vais 저장 기능은 어떻게 만들어?` 는 설명). 애매하면 파일을 건드리지 않는 설명으로 가고, 파일을 바꾸는 일은 실행 전에 먼저 보여준다(예외: 받은 기획서 정리, 내용이 다 정해진 그림은 새 파일 하나만 바로 쓴다). 확실하게 하려면 **키워드를 맨 앞에** 둔다. `/vais` 없이 개발 질문을 해도 팀 방식으로 답한다.
 
 ## 원칙
 
 - **문서는 요청할 때만.** 기본으로 남는 것은 중요한 결정 한 줄(`docs/vais/decisions.md`)뿐이다.
-- **확인은 만들기 전 한 번.** 승인 단계·ID·문서 분량 검사는 없다.
+- **확인은 만들기 전 한 번.** 승인 단계·ID·문서 분량 검사는 없다. 예외는 운영 서버 반영 전 전후 화면 확인 하나.
 - **정직.** 실행하지 않은 검사, 보지 않은 화면을 만들어내지 않는다. "미실행"·"확인 필요" 는 정상적인 답이다.
 - **쉬운 말.** 전문 용어는 처음 나올 때 풀이한다.
 
@@ -104,7 +104,7 @@ claude plugin marketplace add https://github.com/ghlee3401/vais-claude-code
 claude plugin install vais-code@vais-marketplace
 ```
 
-훅은 Node 16 이상이 필요하다. 훅 실행기는 `VAIS_NODE`(직접 지정) → PATH → nvm·fnm 최신 버전 → 흔한 설치 위치 순으로 찾고, 못 찾으면 세션 시작에 "안전망 꺼짐" 경고만 낸다. `/vais 점검` 이 찾았는지 알려 준다.
+훅은 Node 18 이상이 필요하다. 훅 실행기는 `VAIS_NODE`(직접 지정) → PATH → nvm·fnm 최신 버전 → 흔한 설치 위치 순으로 찾고, 못 찾으면 세션 시작에 "안전망 꺼짐" 경고만 낸다. `/vais 점검` 이 찾았는지 알려 준다.
 
 상태 줄(선택): `settings.json > statusLine = { "type": "command", "command": "node <플러그인 경로>/scripts/vais-statusline.js" }` → `VAIS · 안전망 켜짐 · 저장점 3 · 변경 2`
 
@@ -116,7 +116,7 @@ agents/<id>.md            전문가 12명 (성격·판단 기준·기본값·응
 knowledge/<id>/*.md       전문 지식 · knowledge/SOURCES.md 라이선스상 필요한 외부 출처
 skills/vais/              SKILL.md(입구) · meeting.md · build.md · absorb.md
 skills/brief/ · skills/diagram/ · skills/flow/ · skills/portfolio/   보고서 · 다이어그램 · 논의용 사용자 플로우 · 포트폴리오
-hooks/                    session-start.js(팀 소개) · guard.js(안전망)
+hooks/                    run-node.sh(실행기) · session-start.js(팀 소개) · guard.js(안전망)
 lib/                      guard · secrets · checkpoint · team · config · doctor · screen-capture · screen-check · deck-shots · work · diagram-export · flow
 scripts/vais.js           도구 모음
 ```
@@ -124,7 +124,7 @@ scripts/vais.js           도구 모음
 ## 개발
 
 ```bash
-npm test          # 안전망·체크포인트·플러그인 구조
+npm test          # 안전망·체크포인트·플러그인 구조·플로우·캡처 검사·덱 캡처
 npm run lint
 npm run validate  # 명단·역할·지식·스킬·훅·버전 7곳
 ```
