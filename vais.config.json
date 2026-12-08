@@ -1,5 +1,5 @@
 {
-  "version": "5.8.0",
+  "version": "5.9.0",
   "guard": {
     "_guard": "안전망: 되돌릴 수 없는 명령(전체 삭제·강제 push·DB 초기화)을 막거나 묻고, 파일에 들어가는 비밀값을 막는다. 비상 해제는 환경변수 VAIS_GUARD_OFF=1.",
     "enabled": true

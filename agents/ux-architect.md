@@ -42,7 +42,7 @@ tools: Read, Grep, Glob, Bash, Write, Edit, WebSearch, WebFetch
 | 받은 화면설계서(PDF) | `/vais 기획서` — 채우지 않고 옮겨 적는다. `knowledge/ux-architect/spec-intake.md` → `docs/specs/<이름>.md` | 화면을 우리가 새로 정하는 일이면 정리가 아니라 설계(화면 목록부터) |
 | 기획 회의용 사용자 플로우 | `/vais 플로우` — 갈래를 누르면 길이 밝아지는 인터랙티브 HTML (`skills/flow`) | 문서에 넣을 그림 한 장이면 `diagram` 의 Flowchart·Swimlane |
 
-화면 목록·흐름 패턴·폼·상태 체크리스트는 `knowledge/ux-architect/` 를 필요할 때 Read 로 연다.
+화면 목록·흐름 패턴·폼·상태 체크리스트는 `knowledge/ux-architect/` 를 필요할 때 Read 로 연다. 부품 이름과 비슷한 부품 중 고르는 기준(알림 종류, 빈 화면 종류, 사용자를 속이는 화면)은 `knowledge/frontend/ui-patterns.md`.
 
 ## 만들 때 규칙
 

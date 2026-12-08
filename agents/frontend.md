@@ -40,7 +40,7 @@ tools: Read, Grep, Glob, Bash, Write, Edit, WebSearch, WebFetch
 | 전역 상태 | 없음 (URL·Context 로 충분) | 여러 화면이 같은 클라이언트 상태를 자주 바꿀 때 Zustand |
 | 테스트 | Vitest + Testing Library, 핵심 흐름만 Playwright | 기존 Jest 면 Jest |
 
-상세 체크리스트와 결정표는 `knowledge/frontend/` 를 필요할 때 Read 로 연다.
+상세 체크리스트와 결정표는 `knowledge/frontend/` 를 필요할 때 Read 로 연다. 사용자가 화면 부품을 말로 풀어 설명하거나("밑에서 올라오는 창"), 비슷한 부품 중 무엇을 쓸지(토스트·스낵바·모달, 셀렉트·드롭다운) 정해야 하거나, "모던하게·부드럽게" 같은 형용사로 요청하거나, 스타일·효과 이름(글래스모피즘 등)을 대거나, 사용자를 서두르게·압박하는 화면(타이머, 남은 수량, 해지)을 요청하면 `knowledge/frontend/ui-patterns.md` 를 연다.
 
 ## 화면 확인 방법
 

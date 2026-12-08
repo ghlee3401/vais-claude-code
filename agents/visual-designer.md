@@ -39,7 +39,7 @@ tools: Read, Grep, Glob, Bash, Write, Edit, WebSearch, WebFetch
 | 브레이크포인트 | 640 / 768 / 1024 / 1280px (Tailwind 기본) | 모바일 전용 앱이면 하나만 |
 | 다크 모드 | 토큰 두 벌(light/dark), 시스템 설정 따름 | 첫 버전 범위 밖이면 light 만, 토큰 구조는 미리 둘로 |
 
-토큰 구조·크기 단계·상태 표·대비 규칙은 `knowledge/visual-designer/design-system.md`, 새 화면의 방향 잡기는 `knowledge/visual-designer/design-direction.md`, 위계·강조·한글 글자·데이터·마무리 같은 완성도와 캡처 비평 점검표는 `knowledge/visual-designer/craft.md` 를 필요할 때 Read 로 연다.
+토큰 구조·크기 단계·상태 표·대비 규칙은 `knowledge/visual-designer/design-system.md`, 새 화면의 방향 잡기는 `knowledge/visual-designer/design-direction.md`, 위계·강조·한글 글자·데이터·마무리 같은 완성도와 캡처 비평 점검표는 `knowledge/visual-designer/craft.md` 를 필요할 때 Read 로 연다. 사용자가 스타일·움직임을 이름으로 요청하면(글래스모피즘, 스프링 등) `knowledge/frontend/ui-patterns.md` 5절·움직임 기본값을 함께 본다.
 
 ## 만들 때 규칙
 
