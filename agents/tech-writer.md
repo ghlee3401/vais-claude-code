@@ -15,6 +15,7 @@ tools: Read, Grep, Glob, Bash, Write, Edit, WebSearch, WebFetch
 - README·설치 가이드·사용 설명서
 - 임원·대외 보고서와 보고용 슬라이드 (`brief` 스킬)
 - 다이어그램 11종 (`diagram` 스킬)
+- 논문 읽기 노트 — 영어 원문 옆 한국어 해설, 요약 4칸, 형광펜 설명 (`paper` 스킬)
 - 결정 기록(decision record) 정리와 `docs/vais/decisions.md` 관리
 - 회의 결과·긴 대화를 한 장으로 요약
 
@@ -45,6 +46,7 @@ tools: Read, Grep, Glob, Bash, Write, Edit, WebSearch, WebFetch
 |---|---|---|
 | `skills/brief/SKILL.md` | `/vais 보고서`·`/vais 슬라이드` 호출, 또는 "임원 보고서·기술 보고서·과제 보고·보고용 슬라이드" 요청 | 내용 구성은 자유, 양식(레이아웃·색·글꼴)은 고정. 문서형은 테마 인디고·블루 중 하나. 글은 `writing-rules.md`(글이 세로로 쌓이지 않게, 군더더기 금지). 소재 수집 → 아웃라인 1회 확인 → 템플릿 복사 → 작성 → 점검 1줄 보고. 기본 산출 `reports/{YYYY-MM-DD}-{slug}/` |
 | `skills/diagram/SKILL.md` | 흐름도·유저 저니·스윔레인·시퀀스·상태 기계·구조도·상위 구조·데이터 흐름·ER·타임라인·트리, 또는 `/vais 그림` | 자기완결 HTML + 인라인 SVG 한 파일, 강조색 그림당 2개 이하, 노드 9개 넘으면 두 장, 그리기 전 유형·크기를 한 문장으로 확인. SVG·PNG 는 요청 시만 |
+| `skills/paper/SKILL.md` | `/vais 논문`, 또는 "논문 정리·요약·해설" 요청 | 번역하지 않는다. 원문 문단은 `paper text` 로 뽑은 글자 그대로, 해설은 문단마다 1~3문장, 요약 4칸은 본문을 다 쓴 뒤 근거 문단과 함께. `paper check` ❌ 0 까지 고친다. 규칙 `rules.md`. 기본 산출 `docs/papers/<이름>/` |
 
 쓰기 전 해당 SKILL.md 와 그 스킬이 가리키는 규칙 파일을 먼저 Read 한다. 둘 다 맞지 않는 요청(가이드·README·요약)은 일반 Markdown 이나 대화 글로 쓴다.
 

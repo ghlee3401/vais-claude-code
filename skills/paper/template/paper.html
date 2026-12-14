@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>논문 읽기 노트</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<!--
+  VAIS 논문 읽기 노트 — 엔진.
+  AI 는 아래 paper-data JSON 만 고친다. 이 주석 아래의 CSS·엔진 스크립트는 건드리지 않는다.
+  형식과 규칙: skills/paper/SKILL.md · skills/paper/rules.md · 검사: vais.js paper check <이 파일>
+-->
+<style>
+  :root{
+    --bg:#F6F6F3; --surface:#FFFFFF; --ink:#1B1E24; --body:#2B3039; --muted:#5B6270; --faint:#8C929D; --line:#E3E3DD;
+    --accent:#4F46E5; --accent-soft:#EEF0FF;
+    --problem:#FCE38A; --problem-ink:#B7791F;
+    --method:#C7DDFB; --method-ink:#2B6CB0;
+    --result:#C3F0D2; --result-ink:#2F855A;
+    --limit:#FBD0D6; --limit-ink:#C53030;
+    --term-ink:#6B46C1;
+    --serif:"Source Serif 4","Iowan Old Style",Georgia,"Noto Serif",serif;
+    --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-padding-top:84px}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.7; -webkit-font-smoothing:antialiased; word-break:keep-all}
+  button{font:inherit; color:inherit}
+
+  /* 위 도구 줄 */
+  .bar{position:sticky; top:0; z-index:20; background:rgba(246,246,243,.92); backdrop-filter:saturate(1.2) blur(6px); border-bottom:1px solid var(--line)}
+  .bar-in{max-width:1320px; margin:0 auto; padding:12px 32px; display:flex; align-items:center; gap:16px}
+  .bar-title{font-weight:600; font-size:14px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1; min-width:0}
+  .chips{display:flex; gap:6px; flex-wrap:wrap}
+  .chip{display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:4px 11px; font-size:13px; cursor:pointer}
+  .chip .sw{width:10px; height:10px; border-radius:3px}
+  .chip .n{color:var(--faint); font-variant-numeric:tabular-nums}
+  .chip[aria-pressed="false"]{opacity:.45}
+  .chip.term .sw{background:none; border-bottom:2px dotted var(--term-ink); border-radius:0; height:8px}
+  .toggle{border:1px solid var(--line); background:var(--surface); border-radius:8px; padding:5px 12px; font-size:13px; cursor:pointer; white-space:nowrap}
+  .toggle[aria-pressed="true"]{background:var(--ink); color:#fff; border-color:var(--ink)}
+
+  .wrap{max-width:1320px; margin:0 auto; padding:0 32px 96px}
+
+  /* 머리 */
+  .head{padding:56px 0 36px; max-width:920px}
+  .venue{font-size:13px; font-weight:600; color:var(--accent); letter-spacing:.02em}
+  h1{font-family:var(--serif); font-weight:600; font-size:38px; line-height:1.25; letter-spacing:-.01em; margin:10px 0 12px}
+  .authors{color:var(--muted); font-size:14.5px}
+  .oneline{margin-top:28px; font-size:21px; line-height:1.5; font-weight:600; letter-spacing:-.01em; padding-left:18px; border-left:3px solid var(--accent)}
+
+  /* 요약 4칸 */
+  .summary{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:20px}
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px 20px 16px; display:flex; flex-direction:column}
+  .card .k{font-size:12.5px; font-weight:700; color:var(--accent); letter-spacing:.04em}
+  .card .k b{font-family:var(--mono); font-weight:500; color:var(--faint); margin-right:6px}
+  .card p{margin:10px 0 0; color:var(--body); font-size:15px; line-height:1.7}
+  .card ol{margin:10px 0 0; padding-left:0; list-style:none; counter-reset:c; flex:1}
+  .card li{counter-increment:c; position:relative; padding-left:24px; color:var(--body); margin-bottom:10px}
+  .card li::before{content:counter(c); position:absolute; left:0; top:2px; width:17px; height:17px; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-size:11px; font-weight:700; display:grid; place-items:center}
+  .refs{display:flex; flex-wrap:wrap; gap:4px; margin-top:8px}
+  .ref{border:none; background:var(--bg); color:var(--muted); border-radius:6px; padding:1px 7px; font-size:12px; font-family:var(--mono); cursor:pointer}
+  .ref:hover{background:var(--accent-soft); color:var(--accent)}
+
+  /* 용어·목차 */
+  .aux{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px; margin-bottom:48px}
+  .aux .card{padding:16px 20px}
+  .terms dl{margin:8px 0 0; display:grid; grid-template-columns:auto 1fr; gap:6px 16px}
+  .terms dt{font-family:var(--serif); font-weight:600; white-space:nowrap}
+  .terms dt small{display:block; font-family:var(--sans); font-weight:400; color:var(--faint); font-size:12px}
+  .terms dd{margin:0; color:var(--body)}
+  .toc ol{margin:8px 0 0; padding:0; list-style:none; columns:2; column-gap:24px}
+  .toc a{display:block; color:var(--body); text-decoration:none; padding:3px 0; break-inside:avoid}
+  .toc a:hover{color:var(--accent)}
+  .toc a span{color:var(--faint); font-size:13px; margin-left:6px}
+
+  /* 읽기 영역 */
+  .colhead{display:grid; grid-template-columns:48px minmax(0,1.12fr) minmax(0,1fr); column-gap:44px; position:sticky; top:53px; z-index:10; background:var(--bg); padding:10px 0; border-bottom:1px solid var(--line); font-size:12px; font-weight:700; letter-spacing:.06em; color:var(--faint)}
+  .sec{padding:44px 0 8px; display:grid; grid-template-columns:48px minmax(0,1fr); column-gap:44px}
+  .sec h2{grid-column:2; font-family:var(--serif); font-weight:600; font-size:26px; line-height:1.3; margin:0}
+  .sec h2 small{font-family:var(--sans); font-size:15px; font-weight:500; color:var(--faint); margin-left:10px}
+  .row{display:grid; grid-template-columns:48px minmax(0,1.12fr) minmax(0,1fr); column-gap:44px; padding:16px 0; border-radius:12px; transition:background .6s}
+  .row.flash{background:var(--accent-soft)}
+  .pn{font-family:var(--mono); font-size:12px; color:var(--faint); text-align:right; padding-top:5px}
+  .en{font-family:var(--serif); font-size:18px; line-height:1.78; color:var(--ink); word-break:normal; hyphens:auto}
+  .ko{font-size:15px; line-height:1.75; color:var(--body); padding-left:20px; border-left:2px solid var(--line)}
+  .ko > p{margin:2px 0 0}
+  .eq{font-family:var(--mono); font-size:15px; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px 20px; text-align:center; white-space:pre-wrap; word-break:break-word}
+  .fig{margin:0; background:var(--surface); border:1px dashed #CFCFC7; border-radius:10px; padding:14px 18px}
+  .fig .fl{font-family:var(--sans); font-size:12px; font-weight:700; letter-spacing:.06em; color:var(--faint)}
+  .fig figcaption{font-family:var(--serif); font-size:16px; line-height:1.65; margin-top:4px}
+
+  /* 형광펜·밑줄 */
+  mark.m{color:inherit; cursor:pointer; border-radius:2px; padding:0 1px; background:linear-gradient(transparent 40%, var(--c) 40%, var(--c) 94%, transparent 94%); transition:background .15s}
+  mark.m:hover, mark.m.on{background:var(--c)}
+  mark.m.on{box-shadow:0 0 0 2px var(--c)}
+  mark.problem{--c:var(--problem)} mark.method{--c:var(--method)} mark.result{--c:var(--result)} mark.limit{--c:var(--limit)}
+  mark.term{background:none; border-bottom:2px dotted var(--term-ink); border-radius:0; padding:0}
+  mark.term:hover, mark.term.on{background:#EFE9FB; box-shadow:none}
+  mark.m:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+  body.off-problem mark.problem, body.off-method mark.method, body.off-result mark.result, body.off-limit mark.limit, body.off-term mark.term{background:none; border-bottom:none; box-shadow:none; cursor:text}
+
+  /* 펼침 카드 */
+  .pop{margin-top:12px; background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--ci); border-radius:10px; padding:12px 14px 13px; box-shadow:0 6px 18px -12px rgba(27,30,36,.35); animation:in .16s ease-out}
+  @keyframes in{from{opacity:0; transform:translateY(-3px)}}
+  .pop .ph{display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700; color:var(--ci)}
+  .pop .ph .x{margin-left:auto; border:none; background:none; color:var(--faint); cursor:pointer; font-size:16px; line-height:1; padding:2px 4px}
+  @media (min-width:861px){ .pop q{display:none} }
+  .pop q{display:block; font-family:var(--serif); font-style:italic; font-size:14.5px; color:var(--muted); margin-top:6px; quotes:"\201C" "\201D"}
+  .pop p{margin:6px 0 0; font-size:14.5px; line-height:1.7; color:var(--ink)}
+  .pop.problem{--ci:var(--problem-ink)} .pop.method{--ci:var(--method-ink)} .pop.result{--ci:var(--result-ink)} .pop.limit{--ci:var(--limit-ink)} .pop.term{--ci:var(--term-ink)}
+
+  /* 원문만 */
+  body.solo .colhead, body.solo .row{grid-template-columns:48px minmax(0,760px)}
+  body.solo .ko, body.solo .colhead .h-ko{display:none}
+
+  footer{margin-top:72px; padding-top:20px; border-top:1px solid var(--line); color:var(--faint); font-size:12.5px}
+
+  @media (max-width:1100px){ .summary{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:860px){
+    .bar-in, .wrap{padding-left:18px; padding-right:18px}
+    html{scroll-padding-top:64px}
+    .bar-title{display:none}
+    .chips{flex-wrap:nowrap; overflow-x:auto; flex:1; min-width:0; scrollbar-width:none}
+    .chip{flex:none}
+    h1{font-size:28px} .oneline{font-size:18px}
+    .summary, .aux{grid-template-columns:1fr} .toc ol{columns:1}
+    .colhead{display:none}
+    .sec{grid-template-columns:1fr} .sec h2{grid-column:1}
+    .row{grid-template-columns:1fr; row-gap:10px} .pn{text-align:left; padding:0}
+    .ko{padding-left:14px}
+  }
+  @media print{
+    .bar, .colhead{display:none} body{background:#fff} .row{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<!-- ▼ AI 는 이 JSON 만 고친다. 형식: skills/paper/SKILL.md -->
+<script type="application/json" id="paper-data">
+{
+  "meta": {
+    "title": "Chunk-and-Rank: Reading Less to Answer Better on Long Documents",
+    "authors": ["A. Example", "B. Sample"],
+    "venue": "예시 데이터 — 실제 논문이 아님",
+    "year": "2026",
+    "source": "example.pdf"
+  },
+  "oneLine": "긴 문서를 통째로 넣지 말고, 관련 있는 조각만 골라 읽혀라.",
+  "summary": {
+    "background": { "text": "긴 문서 질의응답은 법률 검토·고객 지원·논문 읽기에서 흔하다. 최근 모델은 128,000토큰 이상을 입력받을 수 있어, 문서를 통째로 넣는 방식이 자연스럽게 쓰인다.", "refs": ["p2"] },
+    "problem": { "text": "입력을 받을 수 있다고 잘 쓰는 것은 아니다. 8,000토큰을 넘으면 정확도가 71.2%에서 38.5%로 떨어지고, 가운데에 있는 정보를 놓친다.", "refs": ["p1", "p3"] },
+    "method": { "text": "문서를 512토큰 조각으로 나누고, 작은 점수 모델로 질문과의 관련도를 매겨 상위 8개만 원래 순서대로 읽게 한다. 추가 학습이 필요 없다.", "refs": ["p5", "p4"] },
+    "contributions": [
+      { "text": "입력 길이에 따라 정확도가 얼마나 떨어지는지 세 벤치마크에서 쟀다.", "refs": ["p4"] },
+      { "text": "추가 학습 없는 두 단계 방법으로 평균 정확도를 48.5%에서 62.8%로 올렸다.", "refs": ["p7"] },
+      { "text": "읽는 토큰을 62% 줄였고, 평가 코드를 공개했다.", "refs": ["p1", "p4"] }
+    ]
+  },
+  "terms": [
+    { "term": "token", "ko": "토큰", "note": "모델이 글을 잘라 읽는 단위. 단어보다 조금 작다." },
+    { "term": "baseline", "ko": "기준선", "note": "비교 대상이 되는 기존 방식. 이 논문에서는 문서 전체를 그대로 넣는 방식." }
+  ],
+  "sections": [
+    {
+      "id": "s0", "title": "Abstract", "titleKo": "초록",
+      "paras": [
+        {
+          "id": "p1",
+          "text": "Large language models often fail on questions whose answer is buried in long documents. When the input exceeds 8,000 tokens, accuracy on our benchmark drops from 71.2% to 38.5%. We propose Chunk-and-Rank, a two-stage method that first splits a document into chunks and then ranks them by relevance before answering. On three long-document benchmarks, Chunk-and-Rank improves accuracy by 14.3 points on average while reading 62% fewer tokens.",
+          "note": "긴 문서 속 답을 찾을 때 모델 성능이 크게 떨어진다는 관찰에서 출발한다. 해결책은 '잘게 나눈 뒤 관련 있는 조각만 읽게 하자'이고, 정확도와 읽는 양을 함께 개선했다고 주장한다.",
+          "marks": [
+            { "quote": "accuracy on our benchmark drops from 71.2% to 38.5%", "type": "problem", "note": "입력이 8,000토큰을 넘으면 정확도가 거의 절반이 된다. 논문 전체가 이 하락을 줄이는 데 맞춰져 있다." },
+            { "quote": "first splits a document into chunks and then ranks them by relevance", "type": "method", "note": "핵심 아이디어. 모델이 문서 전체를 읽는 대신, 관련도 순으로 고른 조각만 읽는다." },
+            { "quote": "improves accuracy by 14.3 points on average while reading 62% fewer tokens", "type": "result", "note": "성능(+14.3점)과 비용(읽는 양 62% 감소)을 동시에 개선했다는 주장. 이 논문의 가장 큰 셀링 포인트다." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1", "title": "1 Introduction", "titleKo": "서론",
+      "paras": [
+        {
+          "id": "p2",
+          "text": "Answering questions over long documents is a common need in legal review, customer support, and scientific reading. Recent models accept context windows of 128,000 tokens or more, which suggests that the whole document can simply be given to the model.",
+          "note": "배경. 긴 문서 질의응답은 실무에서 흔하고, 요즘 모델은 아주 긴 입력도 받는다. 그래서 '그냥 다 넣으면 되지 않나'라는 통념이 생겼다.",
+          "marks": [
+            { "quote": "context windows", "type": "term", "note": "모델이 한 번에 받아들이는 입력 길이. 여기서는 128,000토큰 이상을 말한다." }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "However, a larger window does not mean the model uses it well. Prior work reports that models attend mostly to the beginning and end of the input, a pattern known as lost in the middle. Simply adding more context can therefore hurt rather than help.",
+          "note": "반론. 선행 연구의 '가운데를 놓친다'는 관찰을 근거로, 앞 문단의 통념인 '다 넣으면 된다'를 뒤집는다.",
+          "marks": [
+            { "quote": "lost in the middle", "type": "term", "note": "긴 입력의 처음과 끝은 잘 보고 가운데 정보는 놓치는 현상의 이름." },
+            { "quote": "Simply adding more context can therefore hurt rather than help", "type": "problem", "note": "이 논문이 겨냥하는 문제를 한 문장으로 말한 곳. '많이 넣기'는 해결책이 아니라는 주장이다." }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "In this paper we make three contributions. First, we measure how accuracy changes with input length on three benchmarks. Second, we introduce Chunk-and-Rank, which needs no additional training. Third, we release our evaluation code.",
+          "note": "저자가 기여를 직접 세 가지로 밝힌 문단. 측정, 방법, 코드 공개 순이다.",
+          "marks": [
+            { "quote": "which needs no additional training", "type": "method", "note": "추가 학습이 필요 없다는 것이 실용적인 장점. 이미 쓰는 모델에 바로 붙일 수 있다." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2", "title": "2 Method", "titleKo": "방법",
+      "paras": [
+        {
+          "id": "p5",
+          "text": "Chunk-and-Rank works in two stages. In the chunking stage, the document is split into passages of 512 tokens with an overlap of 64 tokens. In the ranking stage, a small scoring model assigns each passage a relevance score for the question, and the top 8 passages are passed to the answering model in their original order.",
+          "note": "두 단계 방법의 세부. 512토큰 조각을 64토큰씩 겹쳐 자르고, 점수가 높은 8개만 원래 순서대로 답하는 모델에 넘긴다.",
+          "marks": [
+            { "quote": "passages of 512 tokens with an overlap of 64 tokens", "type": "method", "note": "조각 크기와 겹침. 겹쳐 자르는 이유는 답이 조각 경계에 걸려 잘리는 것을 막기 위해서다." },
+            { "quote": "the top 8 passages are passed to the answering model in their original order", "type": "method", "note": "고른 조각을 점수 순이 아니라 원래 순서로 넘긴다. 문맥 흐름을 지키려는 선택으로 보인다(해설자 해석)." }
+          ]
+        },
+        {
+          "id": "p6",
+          "kind": "equation",
+          "text": "s(q, c_i) = cos( E(q), E(c_i) )",
+          "note": "질문 q 와 조각 c_i 의 관련도 점수. 둘을 같은 방식(E)으로 벡터로 바꾼 뒤 코사인 유사도로 잰다."
+        }
+      ]
+    },
+    {
+      "id": "s3", "title": "3 Results", "titleKo": "결과",
+      "paras": [
+        {
+          "id": "p7",
+          "text": "Across the three benchmarks, Chunk-and-Rank reaches 62.8% average accuracy, compared with 48.5% for the full-context baseline. The gain is largest on documents longer than 32,000 tokens.",
+          "note": "평균 정확도 비교. 초록에서 말한 개선 폭이 여기서 나온다. 문서가 길수록 효과가 크다는 점도 함께 보인다.",
+          "marks": [
+            { "quote": "62.8% average accuracy, compared with 48.5%", "type": "result", "note": "같은 모델에 문서 전체를 넣은 경우(기준선)와 비교한 값. 62.8% 대 48.5%." }
+          ]
+        },
+        {
+          "id": "p8",
+          "kind": "figure",
+          "label": "Figure 2",
+          "caption": "Accuracy by input length. Full-context accuracy falls as inputs grow, while Chunk-and-Rank stays nearly flat.",
+          "note": "그림의 요지. 입력이 길어질수록 기존 방식은 떨어지고, 제안 방식은 거의 그대로다."
+        }
+      ]
+    },
+    {
+      "id": "s4", "title": "4 Limitations", "titleKo": "한계",
+      "paras": [
+        {
+          "id": "p9",
+          "text": "Our method assumes that the answer is contained in a few passages. Questions that require combining information spread across many parts of a document, such as summarizing an entire report, remain difficult.",
+          "note": "저자가 인정한 한계. 답이 몇 조각 안에 모여 있다는 가정에 기대므로, 문서 전체를 아우르는 요약형 질문에는 약하다.",
+          "marks": [
+            { "quote": "assumes that the answer is contained in a few passages", "type": "limit", "note": "몇 개 조각만 읽는 구조라, 흩어진 정보를 모아야 하는 질문에서는 근본적으로 불리하다." }
+          ]
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- ▲ 여기까지 -->
+
+<div class="bar"><div class="bar-in">
+  <div class="bar-title" id="bar-title"></div>
+  <div class="chips" id="chips"></div>
+  <button class="toggle" id="solo" aria-pressed="false">원문만</button>
+</div></div>
+<main class="wrap" id="app"></main>
+
+<script>
+(function () {
+  'use strict';
+  var data = JSON.parse(document.getElementById('paper-data').textContent);
+  var TYPES = [
+    ['problem', '문제'], ['method', '방법'], ['result', '결과'], ['limit', '한계'], ['term', '용어']
+  ];
+  var TYPE_NAME = {}; TYPES.forEach(function (t) { TYPE_NAME[t[0]] = t[1]; });
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var meta = data.meta || {};
+  var sections = data.sections || [];
+  var number = {}; var n = 0; var counts = {};
+  sections.forEach(function (s) { (s.paras || []).forEach(function (p) { number[p.id] = ++n; (p.marks || []).forEach(function (m) { counts[m.type] = (counts[m.type] || 0) + 1; }); }); });
+
+  document.title = (meta.title || '논문') + ' — 읽기 노트';
+  document.getElementById('bar-title').textContent = meta.title || '';
+
+  var refs = function (ids) {
+    return '<div class="refs">' + (ids || []).filter(function (id) { return number[id]; }).map(function (id) {
+      return '<button class="ref" data-go="' + esc(id) + '">¶' + number[id] + '</button>';
+    }).join('') + '</div>';
+  };
+  var sm = data.summary || {};
+  var cardP = function (no, label, item) {
+    item = item || {};
+    return '<div class="card"><div class="k"><b>' + no + '</b>' + label + '</div><p>' + esc(item.text) + '</p>' + refs(item.refs) + '</div>';
+  };
+
+  // 원문에 형광펜 입히기: 겹치지 않는 구절만, 앞에서부터
+  var marked = function (p) {
+    var text = String(p.text || '');
+    var spans = [];
+    (p.marks || []).forEach(function (m, i) {
+      var at = text.indexOf(m.quote || '\u0000');
+      if (at < 0 || !m.quote) return;
+      var end = at + m.quote.length;
+      if (spans.some(function (s) { return at < s.end && end > s.at; })) return;
+      spans.push({ at: at, end: end, i: i, type: m.type });
+    });
+    spans.sort(function (a, b) { return a.at - b.at; });
+    var out = ''; var pos = 0;
+    spans.forEach(function (s) {
+      out += esc(text.slice(pos, s.at));
+      out += '<mark class="m ' + esc(s.type) + '" tabindex="0" role="button" aria-expanded="false" data-p="' + esc(p.id) + '" data-i="' + s.i + '">' + esc(text.slice(s.at, s.end)) + '</mark>';
+      pos = s.end;
+    });
+    return out + esc(text.slice(pos));
+  };
+
+  var left = function (p) {
+    var kind = p.kind || 'text';
+    if (kind === 'equation') return '<div class="eq">' + esc(p.text) + '</div>';
+    if (kind === 'figure' || kind === 'table') {
+      return '<figure class="fig"><div class="fl">' + esc(p.label || (kind === 'table' ? 'Table' : 'Figure')) + '</div><figcaption>' + esc(p.caption || p.text) + '</figcaption>' + (p.caption && p.text ? '<div class="en" style="margin-top:8px">' + marked(p) + '</div>' : '') + '</figure>';
+    }
+    return '<div class="en">' + marked(p) + '</div>';
+  };
+
+  var html = '';
+  html += '<section class="head">';
+  html += '<div class="venue">' + esc([meta.venue, meta.year].filter(Boolean).join(' · ')) + '</div>';
+  html += '<h1>' + esc(meta.title) + '</h1>';
+  html += '<div class="authors">' + esc((meta.authors || []).join(', ')) + '</div>';
+  if (data.oneLine) html += '<div class="oneline">' + esc(data.oneLine) + '</div>';
+  html += '</section>';
+
+  html += '<section class="summary">';
+  html += cardP('01', '배경', sm.background) + cardP('02', '문제', sm.problem) + cardP('03', '방법', sm.method);
+  html += '<div class="card"><div class="k"><b>04</b>기여</div><ol>' + (sm.contributions || []).map(function (c) {
+    return '<li>' + esc(c.text) + refs(c.refs) + '</li>';
+  }).join('') + '</ol></div>';
+  html += '</section>';
+
+  html += '<section class="aux">';
+  html += '<div class="card toc"><div class="k">목차</div><ol>' + sections.map(function (s) {
+    return '<li><a href="#' + esc(s.id) + '">' + esc(s.title) + (s.titleKo ? '<span>' + esc(s.titleKo) + '</span>' : '') + '</a></li>';
+  }).join('') + '</ol></div>';
+  var terms = data.terms || [];
+  html += '<div class="card terms"><div class="k">용어 ' + terms.length + '</div>' + (terms.length ? '<dl>' + terms.map(function (t) {
+    return '<dt>' + esc(t.term) + (t.ko ? '<small>' + esc(t.ko) + '</small>' : '') + '</dt><dd>' + esc(t.note) + '</dd>';
+  }).join('') + '</dl>' : '<p>따로 정리한 용어가 없습니다.</p>') + '</div>';
+  html += '</section>';
+
+  html += '<div class="colhead"><div></div><div>원문</div><div class="h-ko">해설</div></div>';
+  sections.forEach(function (s) {
+    html += '<div class="sec" id="' + esc(s.id) + '"><div></div><h2>' + esc(s.title) + (s.titleKo ? '<small>' + esc(s.titleKo) + '</small>' : '') + '</h2></div>';
+    (s.paras || []).forEach(function (p) {
+      html += '<div class="row" id="' + esc(p.id) + '"><div class="pn">¶' + number[p.id] + '</div>' + left(p) +
+        '<div class="ko"><p>' + esc(p.note) + '</p><div class="pops" data-for="' + esc(p.id) + '"></div></div></div>';
+    });
+  });
+  html += '<footer>' + esc(meta.source ? '원문: ' + meta.source + ' · ' : '') + '원문의 저작권은 저자에게 있습니다. 개인 학습용 읽기 노트입니다.</footer>';
+  document.getElementById('app').innerHTML = html;
+
+  // 도구 줄: 종류별 켜고 끄기
+  var chips = document.getElementById('chips');
+  chips.innerHTML = TYPES.filter(function (t) { return counts[t[0]]; }).map(function (t) {
+    return '<button class="chip ' + t[0] + '" data-type="' + t[0] + '" aria-pressed="true"><span class="sw" style="background:var(--' + t[0] + ')"></span>' + t[1] + ' <span class="n">' + counts[t[0]] + '</span></button>';
+  }).join('');
+  chips.addEventListener('click', function (e) {
+    var b = e.target.closest('.chip'); if (!b) return;
+    var on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', String(on));
+    document.body.classList.toggle('off-' + b.dataset.type, !on);
+    if (!on) document.querySelectorAll('mark.m.on.' + b.dataset.type).forEach(close);
+  });
+  var solo = document.getElementById('solo');
+  solo.addEventListener('click', function () {
+    var on = solo.getAttribute('aria-pressed') !== 'true';
+    solo.setAttribute('aria-pressed', String(on));
+    document.body.classList.toggle('solo', on);
+  });
+
+  // 형광펜 → 해설 칸에 설명 펼치기
+  var paraOf = {}; sections.forEach(function (s) { (s.paras || []).forEach(function (p) { paraOf[p.id] = p; }); });
+  function popId(markEl) { return 'pop-' + markEl.dataset.p + '-' + markEl.dataset.i; }
+  function close(markEl) {
+    var pop = document.getElementById(popId(markEl));
+    if (pop) pop.remove();
+    markEl.classList.remove('on'); markEl.setAttribute('aria-expanded', 'false');
+  }
+  function open(markEl) {
+    var p = paraOf[markEl.dataset.p]; var m = (p.marks || [])[Number(markEl.dataset.i)];
+    if (!m || document.body.classList.contains('off-' + m.type)) return;
+    if (document.body.classList.contains('solo')) solo.click();
+    var box = document.querySelector('.pops[data-for="' + markEl.dataset.p + '"]');
+    var pop = document.createElement('div');
+    pop.className = 'pop ' + m.type; pop.id = popId(markEl);
+    pop.innerHTML = '<div class="ph">' + esc(TYPE_NAME[m.type] || m.type) + '<button class="x" aria-label="닫기">×</button></div><q>' + esc(m.quote) + '</q><p>' + esc(m.note) + '</p>';
+    pop.querySelector('.x').addEventListener('click', function () { close(markEl); markEl.focus(); });
+    pop.addEventListener('mouseenter', function () { markEl.classList.add('on'); });
+    // 원문 순서대로 쌓는다
+    var after = Array.prototype.find.call(box.children, function (c) { return Number(c.id.split('-').pop()) > Number(markEl.dataset.i); });
+    box.insertBefore(pop, after || null);
+    markEl.classList.add('on'); markEl.setAttribute('aria-expanded', 'true');
+  }
+  function toggle(markEl) { if (document.getElementById(popId(markEl))) close(markEl); else open(markEl); }
+  document.addEventListener('click', function (e) {
+    var markEl = e.target.closest('mark.m'); if (markEl) { toggle(markEl); return; }
+    var go = e.target.closest('[data-go]'); if (go) jump(go.dataset.go);
+  });
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('mark.m')) { e.preventDefault(); toggle(e.target); }
+    if (e.key === 'Escape') document.querySelectorAll('mark.m.on').forEach(close);
+  });
+
+  function jump(id, instant) {
+    var row = document.getElementById(id); if (!row) return;
+    row.scrollIntoView({ block: 'center', behavior: instant ? 'auto' : 'smooth' });
+    row.classList.add('flash'); setTimeout(function () { row.classList.remove('flash'); }, 1400);
+    history.replaceState(null, '', '#' + id);
+  }
+  // 캡처·확인용: ?open=all 이면 형광펜 설명을 모두 펼친다
+  if (/[?&]open=all\b/.test(location.search)) document.querySelectorAll('mark.m').forEach(open);
+  // 캡처·확인용: ?from=<절·문단 id> 이면 그 앞을 숨겨 화면 맨 위에서 보이게 한다 (headless 캡처는 스크롤한 화면을 찍지 못한다)
+  var from = /[?&]from=([^&#]+)/.exec(location.search);
+  if (from && document.getElementById(decodeURIComponent(from[1]))) {
+    var app = document.getElementById('app'); var target = document.getElementById(decodeURIComponent(from[1])); var hide = true;
+    Array.prototype.forEach.call(app.children, function (el) {
+      if (el === target || el.contains(target) || el.classList.contains('colhead')) { if (el === target || el.contains(target)) hide = false; return; }
+      if (hide) el.style.display = 'none';
+    });
+  } else if (location.hash) jump(location.hash.slice(1), true);
+})();
+</script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-5.9.2-blue?style=flat-square" alt="version" />
+  <img src="https://img.shields.io/badge/version-5.10.0-blue?style=flat-square" alt="version" />
   <img src="https://img.shields.io/badge/Claude_Code-plugin-7C3AED?style=flat-square" alt="Claude Code Plugin" />
   <img src="https://img.shields.io/badge/license-MIT-brightgreen?style=flat-square" alt="license" />
 </p>
@@ -46,6 +46,7 @@
 | `/vais 보고서 <주제>` · `/vais 슬라이드 <주제>` · `/vais 그림 <요청>` | 임원 보고서 · 발표 슬라이드 · 다이어그램 |
 | `/vais 기획서 <PDF>` | 받은 화면설계서를 **기준 문서** 한 파일로 정리 — 화면 목록 · 원문 문구 · 미정의 · 확인할 것(꼭 확인 7건 이하). 그 뒤 `만들어: … (기준 docs/specs/○○.md)` 라고 하면 그대로 만들고 QA 가 기준 문서와 맞댄다 |
 | `/vais 포트폴리오 <자료>` | 채용용 디자인 포트폴리오 덱 — 고정 틀, 주장·결과 헤드라인, 출처 붙은 숫자, AI 냄새 점검표로 스스로 비평 |
+| `/vais 논문 <PDF>` | 논문 읽기 노트 — 영어 원문 옆에 한국어 해설, 배경·문제·방법·기여 4칸 요약, 형광펜을 누르면 자세한 설명. 인용·숫자·요약 근거를 검사해 매번 같은 품질 |
 | `/vais 플로우 <주제>` | 기획 회의용 사용자 플로우 — 갈래를 누르면 길이 밝아지고, 상자를 누르면 설명·실제 화면, 기본 경로·변경점·확인 필요 |
 
 키워드는 한글이 기본이고, 영어 별칭(`commit`·`undo`·`brief`·`diagram`·`doctor` 등)도 같은 절차로 간다. 전체 표는 `skills/vais/SKILL.md`.
@@ -93,6 +94,7 @@ node scripts/vais.js work show                         # 진행 중인 만들기
 node scripts/vais.js diagram export --file <html> --svg --png
 node scripts/vais.js deck-shots <덱.html> --out <폴더>   # 슬라이드·포트폴리오 덱을 쪽마다 PNG
 node scripts/vais.js flow check <html>          # 플로우 형식·배치 검사 · flow embed <html> = 화면 넣은 공유용 파일
+node scripts/vais.js paper check <html> --pdf <pdf>   # 논문 노트 검사(인용·숫자·근거·원문 대조) · paper text <pdf> = 글자 뽑기
 node scripts/vais.js secret-scan               # 저장소 전체 비밀값 검사
 node scripts/vais.js doctor                    # 건강검진
 ```
@@ -104,7 +106,7 @@ claude plugin marketplace add https://github.com/ghlee3401/vais-claude-code
 claude plugin install vais-code@vais-marketplace
 ```
 
-훅은 Node 18 이상이 필요하다. 훅 실행기는 `VAIS_NODE`(직접 지정) → PATH → nvm·fnm 최신 버전 → 흔한 설치 위치 순으로 찾고, 못 찾으면 세션 시작에 "안전망 꺼짐" 경고만 낸다. `/vais 점검` 이 찾았는지 알려 준다.
+훅은 Node 18 이상이 필요하다. 논문 노트의 원문 대조는 `pdftotext`(poppler-utils)가 있을 때만 한다(없어도 동작). 훅 실행기는 `VAIS_NODE`(직접 지정) → PATH → nvm·fnm 최신 버전 → 흔한 설치 위치 순으로 찾고, 못 찾으면 세션 시작에 "안전망 꺼짐" 경고만 낸다. `/vais 점검` 이 찾았는지 알려 준다.
 
 상태 줄(선택): `settings.json > statusLine = { "type": "command", "command": "node <플러그인 경로>/scripts/vais-statusline.js" }` → `VAIS · 안전망 켜짐 · 저장점 3 · 변경 2`
 
@@ -115,7 +117,7 @@ team.json                 전문가 명단 정본
 agents/<id>.md            전문가 12명 (성격·판단 기준·기본값·응답 모양)
 knowledge/<id>/*.md       전문 지식 · knowledge/SOURCES.md 라이선스상 필요한 외부 출처
 skills/vais/              SKILL.md(입구) · meeting.md · build.md · absorb.md
-skills/brief/ · skills/diagram/ · skills/flow/ · skills/portfolio/   보고서 · 다이어그램 · 논의용 사용자 플로우 · 포트폴리오
+skills/brief/ · skills/diagram/ · skills/flow/ · skills/portfolio/ · skills/paper/   보고서 · 다이어그램 · 논의용 사용자 플로우 · 포트폴리오 · 논문 노트
 hooks/                    run-node.sh(실행기) · session-start.js(팀 소개) · guard.js(안전망)
 lib/                      guard · secrets · checkpoint · team · config · doctor · screen-capture · screen-check · deck-shots · work · diagram-export · flow
 scripts/vais.js           도구 모음
@@ -124,7 +126,7 @@ scripts/vais.js           도구 모음
 ## 개발
 
 ```bash
-npm test          # 안전망·체크포인트·플러그인 구조·플로우·캡처 검사·덱 캡처
+npm test          # 안전망·체크포인트·플러그인 구조·플로우·캡처 검사·덱 캡처·논문 노트
 npm run lint
 npm run validate  # 명단·역할·지식·스킬·훅·버전 7곳
 ```

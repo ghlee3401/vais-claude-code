@@ -10,6 +10,7 @@
 //   work show | save | done      진행 중인 만들기 작업 메모 (<git dir>/vais/work.md, save 는 표준 입력)
 //   diagram export --file <html> [--svg] [--png]
 //   flow check <html>  · flow embed <html>   논의용 사용자 플로우 검사 · 화면 넣은 공유용 파일
+//   paper text <pdf> [--out <txt>] · paper check <html> [--pdf <pdf>]   논문 글자 뽑기 · 읽기 노트 검사
 //   secret-scan                  저장소 전체 비밀값 검사
 //   doctor                       환경·플러그인 건강검진
 
@@ -164,6 +165,36 @@ function cmdFlow(args) {
   if (!result.ok) process.exitCode = 1;
 }
 
+function cmdPaper(args) {
+  const paper = require('../lib/paper');
+  const [action, file] = positional(args);
+  if (!file || !['check', 'text'].includes(action)) throw new Error('paper text <pdf> [--out <txt>] | paper check <html> [--pdf <pdf>]');
+  if (action === 'text') {
+    const text = paper.pdfText(file);
+    const out = flag(args, '--out');
+    if (typeof out === 'string') {
+      fs.writeFileSync(out, text);
+      print(`✓ ${out} (${text.length.toLocaleString()}자) — 이 글자에서 문단을 그대로 옮긴다`);
+    } else print(text);
+    return;
+  }
+  const pdf = flag(args, '--pdf');
+  const result = paper.check(file, { pdf: typeof pdf === 'string' ? pdf : undefined });
+  const s = result.stats;
+  const lines = [];
+  result.errors.forEach(e => lines.push(`❌ ${e}`));
+  result.warnings.forEach(w => lines.push(`⚠ ${w}`));
+  if (result.pdf.ran) {
+    if (result.pdf.mismatches.length) lines.push(`❌ 원문 대조: PDF 와 다른 문단 ${result.pdf.mismatches.join(', ')} — PDF 글자 그대로 옮긴다`);
+    if (result.pdf.partial.length) lines.push(`⚠ 원문 대조: 부분 일치 ${result.pdf.partial.join(', ')} — 쪽 넘김·각주 자리면 그대로, 옮기다 바꾼 곳이면 고친다`);
+    if (!result.pdf.mismatches.length) lines.push(`✓ 원문 대조: 문단 ${result.pdf.compared}개 중 다른 문단 없음`);
+  } else lines.push(`⚠ ${result.pdf.reason}`);
+  if (s && s.paras) lines.push(`· 절 ${s.sections} · 문단 ${s.paras} · 형광펜 ${s.marks} (문제 ${s.byType.problem} · 방법 ${s.byType.method} · 결과 ${s.byType.result} · 한계 ${s.byType.limit} · 용어 ${s.byType.term})`);
+  lines.push(result.ok ? '✓ 논문 노트 검사 통과' : '❌ 고칠 것이 있습니다');
+  print(lines.join('\n'));
+  if (!result.ok) process.exitCode = 1;
+}
+
 function cmdSecretScan() {
   process.exitCode = require('../lib/secrets').main(process.cwd());
 }
@@ -184,6 +215,7 @@ const COMMANDS = {
   work: cmdWork,
   diagram: cmdDiagram,
   flow: cmdFlow,
+  paper: cmdPaper,
   'secret-scan': cmdSecretScan,
   doctor: cmdDoctor,
 };
