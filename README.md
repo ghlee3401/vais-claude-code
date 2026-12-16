@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-5.10.0-blue?style=flat-square" alt="version" />
+  <img src="https://img.shields.io/badge/version-5.10.1-blue?style=flat-square" alt="version" />
   <img src="https://img.shields.io/badge/Claude_Code-plugin-7C3AED?style=flat-square" alt="Claude Code Plugin" />
   <img src="https://img.shields.io/badge/license-MIT-brightgreen?style=flat-square" alt="license" />
 </p>
@@ -45,7 +45,7 @@
 | `/vais 팀` · `/vais 결정` · `/vais 점검` | 명단 · 결정 기록 · 건강검진 |
 | `/vais 보고서 <주제>` · `/vais 슬라이드 <주제>` · `/vais 그림 <요청>` | 임원 보고서 · 발표 슬라이드 · 다이어그램 |
 | `/vais 기획서 <PDF>` | 받은 화면설계서를 **기준 문서** 한 파일로 정리 — 화면 목록 · 원문 문구 · 미정의 · 확인할 것(꼭 확인 7건 이하). 그 뒤 `만들어: … (기준 docs/specs/○○.md)` 라고 하면 그대로 만들고 QA 가 기준 문서와 맞댄다 |
-| `/vais 포트폴리오 <자료>` | 채용용 디자인 포트폴리오 덱 — 고정 틀, 주장·결과 헤드라인, 출처 붙은 숫자, AI 냄새 점검표로 스스로 비평 |
+| `/vais 포트폴리오 <자료>` | 프로젝트와 작업물을 보여 주는 포트폴리오 덱 — 고정 틀, 주장·결과 헤드라인, 출처 붙은 숫자, AI 냄새 점검표로 스스로 비평 |
 | `/vais 논문 <PDF>` | 논문 읽기 노트 — 영어 원문 옆에 한국어 해설, 배경·문제·방법·기여 4칸 요약, 형광펜을 누르면 자세한 설명. 인용·숫자·요약 근거를 검사해 매번 같은 품질 |
 | `/vais 플로우 <주제>` | 기획 회의용 사용자 플로우 — 갈래를 누르면 길이 밝아지고, 상자를 누르면 설명·실제 화면, 기본 경로·변경점·확인 필요 |
 
