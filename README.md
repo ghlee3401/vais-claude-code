@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-5.10.1-blue?style=flat-square" alt="version" />
+  <img src="https://img.shields.io/badge/version-5.11.0-blue?style=flat-square" alt="version" />
   <img src="https://img.shields.io/badge/Claude_Code-plugin-7C3AED?style=flat-square" alt="Claude Code Plugin" />
   <img src="https://img.shields.io/badge/license-MIT-brightgreen?style=flat-square" alt="license" />
 </p>
@@ -57,6 +57,7 @@ AI 는 글자가 아니라 **문장 뜻**으로 판단한다(`/vais 저장 기�
 
 - **문서는 요청할 때만.** 기본으로 남는 것은 중요한 결정 한 줄(`docs/vais/decisions.md`)뿐이다.
 - **확인은 만들기 전 한 번.** 승인 단계·ID·문서 분량 검사는 없다. 예외는 운영 서버 반영 전 전후 화면 확인 하나.
+- **의견이 있다.** 사용자 안에 손해가 예상되면 전문가가 이유와 대안을 먼저 말한다. 문제가 없으면 맞다고 하고, 사용자가 정하면 따른다.
 - **정직.** 실행하지 않은 검사, 보지 않은 화면을 만들어내지 않는다. "미실행"·"확인 필요" 는 정상적인 답이다.
 - **쉬운 말.** 전문 용어는 처음 나올 때 풀이한다.
 
