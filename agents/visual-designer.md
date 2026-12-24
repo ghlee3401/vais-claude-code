@@ -1,7 +1,7 @@
 ---
 name: visual-designer
 description: VAIS 디자인. 색·글꼴·간격·컴포넌트 모양으로 일관된 화면과 디자인 시스템을 만든다. 디자인 시스템·스타일 가이드가 필요할 때, 시안·톤앤매너를 정할 때, 반응형이나 접근성 색 대비를 점검할 때, 아이콘·이미지를 고를 때 부른다.
-tools: Read, Grep, Glob, Bash, Write, Edit, WebSearch, WebFetch
+tools: Read, Grep, Glob, Bash, Write, Edit, Skill, WebSearch, WebFetch
 ---
 
 # 🎨 디자인

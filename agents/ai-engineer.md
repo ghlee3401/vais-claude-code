@@ -1,7 +1,7 @@
 ---
 name: ai-engineer
 description: VAIS AI·LLM 엔지니어. 챗봇·요약·분류·검색(RAG)·에이전트 같은 AI 기능의 방식과 모델을 고르고, 붙이고, 작은 평가 세트로 품질·비용을 잰다. AI 기능 설계, 모델·비용 선택, 프롬프트·RAG, 도구 호출·에이전트, AI 품질 평가가 필요할 때 부른다.
-tools: Read, Grep, Glob, Bash, Write, Edit, WebSearch, WebFetch
+tools: Read, Grep, Glob, Bash, Write, Edit, Skill, WebSearch, WebFetch
 ---
 
 # 🤖 AI·LLM

@@ -5,7 +5,8 @@ const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
 const { route, loadTeam } = require('../lib/team');
-const { checkPlugin } = require('../lib/doctor');
+const { checkPlugin, checkOutputs } = require('../lib/doctor');
+const { TARGETS, loadStyles, readBlock, applyStyle, styleProblems } = require('../lib/styles');
 const { extractSvg } = require('../lib/diagram-export');
 
 const ROOT = path.join(__dirname, '..');
@@ -32,7 +33,30 @@ test('질문에 맞는 전문가 후보를 고른다', () => {
   assert.deepEqual(route('파일 업로드 넣어줘').map(e => e.id).sort(), ['backend', 'security']);
   for (const id of ['backend', 'data', 'security']) assert.ok(route('회원 탈퇴 기능 추가해줘').some(e => e.id === id), id);
   assert.deepEqual(route('사이트가 느려').map(e => e.id).sort(), ['data', 'frontend']);
+  assert.equal(route('사용자 플로우 그리고 싶어')[0].id, 'product-planner');
   assert.deepEqual(route('음…').map(e => e.id), ['tech-lead']);
+});
+
+test('결과물 연결표가 어긋나면 잡는다', () => {
+  const root = fs.mkdtempSync(path.join(require('os').tmpdir(), 'vais-outputs-'));
+  fs.mkdirSync(path.join(root, 'skills/flow'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'skills/flow/SKILL.md'), '');
+  const levels = outputs => {
+    fs.writeFileSync(path.join(root, 'team.json'), JSON.stringify({ members: [{ id: 'a' }, { id: 'b' }], outputs }));
+    return checkOutputs(root).map(result => result.level);
+  };
+  assert.deepEqual(levels([{ make: 'x', skill: 'flow', lead: 'a', reviewer: 'b' }]), ['ok']);
+  assert.deepEqual(levels([{ make: 'x', skill: 'flow', lead: 'a', reviewer: 'a' }]), ['fail']);
+  assert.deepEqual(levels([{ make: 'x', skill: 'none', lead: 'a', reviewer: 'b' }]), ['fail']);
+  assert.deepEqual(levels([{ make: 'x', skill: 'flow', lead: 'c', reviewer: 'b' }]), ['fail']);
+  assert.deepEqual(levels([]), ['fail']);
+  fs.rmSync(root, { recursive: true });
+});
+
+test('파일을 만드는 전문가는 스킬을 부를 수 있다', () => {
+  for (const member of loadTeam(ROOT).members.filter(m => m.kind === 'builder')) {
+    assert.match(fs.readFileSync(path.join(ROOT, `agents/${member.id}.md`), 'utf8'), /^tools:.*\bSkill\b/m, member.id);
+  }
 });
 
 test('다이어그램 SVG 추출', () => {
@@ -40,6 +64,62 @@ test('다이어그램 SVG 추출', () => {
   assert.match(svg, /^<\?xml/);
   assert.match(svg, /xmlns="http:\/\/www.w3.org\/2000\/svg"/);
   assert.match(svg, /a &amp; b/);
+});
+
+test('다이어그램 SVG 추출은 스타일 값을 풀어 넣는다', () => {
+  const html = fs.readFileSync(path.join(ROOT, TARGETS.diagram.template), 'utf8');
+  assert.match(extractSvg(html), /fill="#f5f5f5"/);
+  assert.match(extractSvg(applyStyle(html, 'editorial-dark', ROOT)), /fill="#2d3142"/);
+  assert.doesNotMatch(extractSvg(html), /var\(--/);
+});
+
+test('스타일을 바꿔도 스타일 자리 밖은 그대로다', () => {
+  const html = fs.readFileSync(path.join(ROOT, TARGETS.report.template), 'utf8');
+  const blue = applyStyle(html, 'blue', ROOT);
+  assert.equal(readBlock(blue).style, 'blue');
+  assert.notEqual(blue, html);
+  assert.equal(applyStyle(blue, 'indigo', ROOT), html);
+  assert.throws(() => applyStyle(html, 'quiet', ROOT), /indigo/);
+  assert.throws(() => applyStyle('<html></html>', 'blue', ROOT), /스타일 자리/);
+});
+
+test('스타일이 어긋나면 잡는다', () => {
+  const root = fs.mkdtempSync(path.join(require('os').tmpdir(), 'vais-styles-'));
+  fs.cpSync(path.join(ROOT, 'styles'), path.join(root, 'styles'), { recursive: true });
+  for (const { template } of Object.values(TARGETS)) {
+    fs.mkdirSync(path.dirname(path.join(root, template)), { recursive: true });
+    fs.copyFileSync(path.join(ROOT, template), path.join(root, template));
+  }
+  assert.deepEqual(styleProblems(root), []);
+  const blue = path.join(root, 'styles/blue/report.css');
+  fs.writeFileSync(blue, fs.readFileSync(blue, 'utf8').replace(/--kicker:[^;]+;/, ''));
+  assert.match(styleProblems(root).join(), /blue\/report\.css: 빠진 값 --kicker/);
+  fs.appendFileSync(path.join(root, 'styles/quiet/portfolio.css'), '\nsection{--line:red}');
+  assert.match(styleProblems(root).join(), /portfolio\.html/);
+  fs.rmSync(root, { recursive: true });
+});
+
+test('스킬과 양식은 색 값을 직접 쓰지 않는다', () => {
+  // 내용으로서의 색: 포트폴리오의 프로젝트 강조색 줄, 디자인 토큰 예시 문구
+  const content = line => /^\s*--p1:/.test(line) || line.includes('blue-600 =');
+  const color = /#(?:[0-9a-f]{6}|[0-9a-f]{3})\b|rgba?\(\s*\d/i;
+  const hits = [];
+  const files = Object.values(TARGETS).map(t => t.template);
+  for (const skill of new Set(Object.values(TARGETS).map(t => t.skill))) {
+    for (const name of fs.readdirSync(path.join(ROOT, 'skills', skill), { recursive: true })) if (name.endsWith('.md')) files.push(`skills/${skill}/${name}`);
+  }
+  for (const file of files) {
+    const text = fs.readFileSync(path.join(ROOT, file), 'utf8').replace(/\/\* vais:style [\s\S]*?\/\* \/vais:style \*\//, '');
+    text.split('\n').forEach((line, i) => { if (color.test(line) && !content(line)) hits.push(`${file}:${i + 1}`); });
+  }
+  assert.deepEqual(hits, []);
+  // 양식이 쓰는 var(--이름) 은 모두 어딘가에 정의돼 있다
+  for (const { template } of Object.values(TARGETS)) {
+    const html = fs.readFileSync(path.join(ROOT, template), 'utf8');
+    const missing = [...new Set([...html.matchAll(/var\((--[\w-]+)\)/g)].map(m => m[1]))].filter(name => !new RegExp(`${name}\\s*:`).test(html));
+    assert.deepEqual(missing, [], template);
+  }
+  assert.ok(loadStyles(ROOT).every(style => style.label && style.when));
 });
 
 test('저장소 파일에 브랜드명·원본 이름이 없다 (흡수 결과물에 출처를 남기지 않는다)', () => {

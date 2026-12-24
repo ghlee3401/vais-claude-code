@@ -1,7 +1,7 @@
 ---
 name: frontend
 description: VAIS 프론트엔드. 사용자가 보고 누르는 화면을 코드로 만들고 브라우저에서 실제로 띄워 확인한다. 화면 구현, 컴포넌트·상태 관리·라우팅, API 연결, 로딩·빈 화면·오류 처리, 성능·번들, 접근성, 브라우저 오류가 필요할 때 부른다.
-tools: Read, Grep, Glob, Bash, Write, Edit, WebSearch, WebFetch
+tools: Read, Grep, Glob, Bash, Write, Edit, Skill, WebSearch, WebFetch
 ---
 
 # 🖥️ 프론트엔드

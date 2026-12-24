@@ -1,5 +1,5 @@
 {
-  "_team": "VAIS 전문가 명단 정본. id 는 agents/<id>.md · knowledge/<id>/ 와 1:1. kind: advisor(읽고 판단) | builder(파일을 만든다). moderator 는 회의 사회자.",
+  "_team": "VAIS 전문가 명단 정본. id 는 agents/<id>.md · knowledge/<id>/ 와 1:1. kind: advisor(읽고 판단) | builder(파일을 만든다). moderator 는 회의 사회자이자 전문가를 정하는 길잡이. outputs 는 결과물마다 이끄는 전문가(lead)·쓰는 스킬·만들지 않은 검토 전문가(reviewer).",
   "schemaVersion": 1,
   "moderator": "tech-lead",
   "members": [
@@ -18,8 +18,8 @@
       "emoji": "📋",
       "kind": "advisor",
       "oneLine": "무엇을 왜 만드는지, 누구를 위한 것인지, 어디까지 만들지 정한다.",
-      "callWhen": ["아이디어를 기능으로 쪼개기", "요구사항·범위·우선순위", "사용자 시나리오", "완료 기준"],
-      "keywords": ["기획", "요구사항", "기능", "사용자", "MVP", "우선순위", "시나리오", "범위", "만들고 싶", "requirement"]
+      "callWhen": ["아이디어를 기능으로 쪼개기", "요구사항·범위·우선순위", "사용자 시나리오", "논의용 사용자 플로우", "완료 기준"],
+      "keywords": ["기획", "플로우", "사용자 플로우", "요구사항", "기능", "사용자", "MVP", "우선순위", "시나리오", "범위", "만들고 싶", "requirement"]
     },
     {
       "id": "ux-architect",
@@ -27,7 +27,7 @@
       "emoji": "🗺️",
       "kind": "builder",
       "oneLine": "화면 목록·흐름·와이어프레임으로 사용자가 길을 잃지 않게 만든다.",
-      "callWhen": ["화면 흐름·메뉴 구조", "논의용 사용자 플로우", "와이어프레임", "폼·입력 설계", "사용성 점검", "받은 화면설계서 정리"],
+      "callWhen": ["화면 흐름·메뉴 구조", "와이어프레임", "폼·입력 설계", "사용성 점검", "받은 화면설계서 정리"],
       "keywords": ["화면", "흐름", "플로우", "사용자 플로우", "UX", "와이어프레임", "메뉴", "내비게이션", "폼", "사용성", "화면설계서", "기획서", "스토리보드", "화면정의서", "flow", "wireframe"]
     },
     {
@@ -111,5 +111,14 @@
       "callWhen": ["README·가이드", "임원 보고서·슬라이드(brief)", "다이어그램(diagram)", "논문 읽기 노트(paper)", "결정 기록 정리"],
       "keywords": ["문서", "보고서", "보고", "README", "가이드", "슬라이드", "다이어그램", "흐름도", "정리", "brief", "논문", "페이퍼", "paper", "arXiv"]
     }
+  ],
+  "outputs": [
+    { "make": "회의에서 함께 고칠 사용자 플로우", "skill": "flow", "lead": "product-planner", "reviewer": "ux-architect" },
+    { "make": "문서에 넣을 화면 흐름·유저 저니", "skill": "diagram", "lead": "ux-architect", "reviewer": "product-planner" },
+    { "make": "DB 관계도·데이터 흐름", "skill": "diagram", "lead": "data", "reviewer": "backend" },
+    { "make": "API 요청 순서·상태 변화", "skill": "diagram", "lead": "backend", "reviewer": "qa", "note": "로그인·권한·결제가 걸리면 검토는 security" },
+    { "make": "전체 시스템 구조·업무 절차", "skill": "diagram", "lead": "tech-lead", "reviewer": "infra", "note": "업무 절차면 검토는 product-planner" },
+    { "make": "배포 구조", "skill": "diagram", "lead": "infra", "reviewer": "security" },
+    { "make": "AI 기능 구조", "skill": "diagram", "lead": "ai-engineer", "reviewer": "backend" }
   ]
 }

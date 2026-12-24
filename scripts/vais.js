@@ -3,6 +3,8 @@
 
 // VAIS 도구 모음. 상태를 바꾸는 단계 기계는 없다. 모델이 필요할 때 부르는 도구들이다.
 //   team                         전문가 명단
+//   outputs                      결과물마다 이끄는 전문가·스킬·검토 전문가
+//   style list [대상] · style apply <파일> --style <id>   쓸 수 있는 스타일 · 파일의 모습 바꾸기
 //   route "<질문>"               질문에 맞는 전문가 후보 (힌트)
 //   checkpoint save "<이름>"     작업 폴더 저장점 / list / restore <id|latest> / diff <id|latest>
 //   screenshot <url|파일> --out <폴더>   데스크톱·모바일 PNG (로컬 Chrome) + 수치 검사 (--no-check 로 끔)
@@ -46,6 +48,32 @@ function cmdTeam() {
   const team = loadTeam();
   const lines = team.members.map(m => `${m.emoji} ${m.title.padEnd(10)} (${m.id}) — ${m.oneLine}`);
   print(lines.join('\n'));
+}
+
+function cmdOutputs() {
+  const team = loadTeam();
+  const name = id => { const m = team.members.find(member => member.id === id); return `${m.emoji} ${m.title} (${id})`; };
+  print(team.outputs.map(o => `${o.make} — 주 전문가 ${name(o.lead)} · 스킬 ${o.skill} · 검토 ${name(o.reviewer)}${o.note ? ` · ${o.note}` : ''}`).join('\n'));
+}
+
+function cmdStyle(args) {
+  const { TARGETS, loadStyles, applyStyle } = require('../lib/styles');
+  const [action, name] = positional(args);
+  if (action === 'list') {
+    if (name && !TARGETS[name]) throw new Error(`대상은 ${Object.keys(TARGETS).join(' | ')}`);
+    const lines = [];
+    for (const [target, { title }] of Object.entries(TARGETS)) {
+      if (name && name !== target) continue;
+      lines.push(`${title} (${target})`);
+      for (const style of loadStyles().filter(s => s.css[target])) lines.push(`  ${style.id} · ${style.label}${style.defaults.includes(target) ? ' (기본)' : ''} — ${style.when}`);
+    }
+    print(lines.join('\n'));
+    return;
+  }
+  const id = flag(args, '--style');
+  if (action !== 'apply' || !name || typeof id !== 'string') throw new Error('style list [대상] | style apply <파일> --style <id>');
+  fs.writeFileSync(name, applyStyle(fs.readFileSync(name, 'utf8'), id));
+  print(`✓ ${name} — ${id} 스타일로 바꿨습니다 (내용은 그대로)`);
 }
 
 function cmdRoute(args) {
@@ -213,6 +241,8 @@ const COMMANDS = {
   screenshot: cmdScreenshot,
   'deck-shots': cmdDeckShots,
   work: cmdWork,
+  outputs: cmdOutputs,
+  style: cmdStyle,
   diagram: cmdDiagram,
   flow: cmdFlow,
   paper: cmdPaper,

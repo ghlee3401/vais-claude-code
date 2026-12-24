@@ -12,25 +12,28 @@
   형식과 규칙: skills/paper/SKILL.md · skills/paper/rules.md · 검사: vais.js paper check <이 파일>
 -->
 <style>
-  :root{
-    --bg:#F6F6F3; --surface:#FFFFFF; --ink:#1B1E24; --body:#2B3039; --muted:#5B6270; --faint:#8C929D; --line:#E3E3DD;
-    --accent:#4F46E5; --accent-soft:#EEF0FF;
-    --problem:#FCE38A; --problem-ink:#B7791F;
-    --method:#C7DDFB; --method-ink:#2B6CB0;
-    --result:#C3F0D2; --result-ink:#2F855A;
-    --limit:#FBD0D6; --limit-ink:#C53030;
-    --term-ink:#6B46C1;
-    --serif:"Source Serif 4","Iowan Old Style",Georgia,"Noto Serif",serif;
-    --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
-    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  }
+/* vais:style highlighter/paper */
+:root{
+  --bg:#F6F6F3; --surface:#FFFFFF; --ink:#1B1E24; --body:#2B3039; --muted:#5B6270; --faint:#8C929D; --line:#E3E3DD;
+  --accent:#4F46E5; --accent-soft:#EEF0FF;
+  --problem:#FCE38A; --problem-ink:#B7791F;
+  --method:#C7DDFB; --method-ink:#2B6CB0;
+  --result:#C3F0D2; --result-ink:#2F855A;
+  --limit:#FBD0D6; --limit-ink:#C53030;
+  --term-ink:#6B46C1;
+  --serif:"Source Serif 4","Iowan Old Style",Georgia,"Noto Serif",serif;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --figure-line:#CFCFC7; --term-bg:#EFE9FB; --bar-bg:rgba(246,246,243,.92); --shadow-pop:0 6px 18px -12px rgba(27,30,36,.35); --on-accent:#fff;
+}
+/* /vais:style */
   *{box-sizing:border-box}
   html{scroll-padding-top:84px}
   body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.7; -webkit-font-smoothing:antialiased; word-break:keep-all}
   button{font:inherit; color:inherit}
 
   /* 위 도구 줄 */
-  .bar{position:sticky; top:0; z-index:20; background:rgba(246,246,243,.92); backdrop-filter:saturate(1.2) blur(6px); border-bottom:1px solid var(--line)}
+  .bar{position:sticky; top:0; z-index:20; background:var(--bar-bg); backdrop-filter:saturate(1.2) blur(6px); border-bottom:1px solid var(--line)}
   .bar-in{max-width:1320px; margin:0 auto; padding:12px 32px; display:flex; align-items:center; gap:16px}
   .bar-title{font-weight:600; font-size:14px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1; min-width:0}
   .chips{display:flex; gap:6px; flex-wrap:wrap}
@@ -40,7 +43,7 @@
   .chip[aria-pressed="false"]{opacity:.45}
   .chip.term .sw{background:none; border-bottom:2px dotted var(--term-ink); border-radius:0; height:8px}
   .toggle{border:1px solid var(--line); background:var(--surface); border-radius:8px; padding:5px 12px; font-size:13px; cursor:pointer; white-space:nowrap}
-  .toggle[aria-pressed="true"]{background:var(--ink); color:#fff; border-color:var(--ink)}
+  .toggle[aria-pressed="true"]{background:var(--ink); color:var(--on-accent); border-color:var(--ink)}
 
   .wrap{max-width:1320px; margin:0 auto; padding:0 32px 96px}
 
@@ -88,7 +91,7 @@
   .ko{font-size:15px; line-height:1.75; color:var(--body); padding-left:20px; border-left:2px solid var(--line)}
   .ko > p{margin:2px 0 0}
   .eq{font-family:var(--mono); font-size:15px; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px 20px; text-align:center; white-space:pre-wrap; word-break:break-word}
-  .fig{margin:0; background:var(--surface); border:1px dashed #CFCFC7; border-radius:10px; padding:14px 18px}
+  .fig{margin:0; background:var(--surface); border:1px dashed var(--figure-line); border-radius:10px; padding:14px 18px}
   .fig .fl{font-family:var(--sans); font-size:12px; font-weight:700; letter-spacing:.06em; color:var(--faint)}
   .fig figcaption{font-family:var(--serif); font-size:16px; line-height:1.65; margin-top:4px}
 
@@ -98,12 +101,12 @@
   mark.m.on{box-shadow:0 0 0 2px var(--c)}
   mark.problem{--c:var(--problem)} mark.method{--c:var(--method)} mark.result{--c:var(--result)} mark.limit{--c:var(--limit)}
   mark.term{background:none; border-bottom:2px dotted var(--term-ink); border-radius:0; padding:0}
-  mark.term:hover, mark.term.on{background:#EFE9FB; box-shadow:none}
+  mark.term:hover, mark.term.on{background:var(--term-bg); box-shadow:none}
   mark.m:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
   body.off-problem mark.problem, body.off-method mark.method, body.off-result mark.result, body.off-limit mark.limit, body.off-term mark.term{background:none; border-bottom:none; box-shadow:none; cursor:text}
 
   /* 펼침 카드 */
-  .pop{margin-top:12px; background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--ci); border-radius:10px; padding:12px 14px 13px; box-shadow:0 6px 18px -12px rgba(27,30,36,.35); animation:in .16s ease-out}
+  .pop{margin-top:12px; background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--ci); border-radius:10px; padding:12px 14px 13px; box-shadow:var(--shadow-pop); animation:in .16s ease-out}
   @keyframes in{from{opacity:0; transform:translateY(-3px)}}
   .pop .ph{display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700; color:var(--ci)}
   .pop .ph .x{margin-left:auto; border:none; background:none; color:var(--faint); cursor:pointer; font-size:16px; line-height:1; padding:2px 4px}
@@ -133,7 +136,7 @@
     .ko{padding-left:14px}
   }
   @media print{
-    .bar, .colhead{display:none} body{background:#fff} .row{break-inside:avoid}
+    .bar, .colhead{display:none} body{background:var(--surface)} .row{break-inside:avoid}
   }
 </style>
 </head>

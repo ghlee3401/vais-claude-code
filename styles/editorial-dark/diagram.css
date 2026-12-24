@@ -1,0 +1,12 @@
+:root{
+  --paper:#2d3142; --paper-2:#393e53; --ink:#f5f5f5; --muted:#bfc0c0; --soft:#8e98ac;
+  --rule:rgba(245,245,245,0.12); --rule-solid:rgba(191,192,192,0.25);
+  --accent:#f08a59; --accent-tint:rgba(240,138,89,0.10); --link:#6a95d8;
+  --node:rgba(245,245,245,0.06); --card:#393e53;
+  --band-1:#3d4460; --band-2:#4a5270; --band-ink:#f5f5f5;
+  --c-security:#d97a78; --c-observe:#7ba3c2; --c-govern:#9bb26f; --c-archive:#ad9367;
+  --c-web:#8f8aa1; --c-dataset:#7fa0c3; --c-table:#d9b782; --c-file:#bd9178; --c-stream:#6ba281;
+  --font-sans:'Geist','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  --font-serif:'Instrument Serif','Noto Serif','Noto Serif KR',serif;
+  --font-mono:'Geist Mono',ui-monospace,monospace;
+}

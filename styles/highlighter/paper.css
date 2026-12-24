@@ -1,0 +1,13 @@
+:root{
+  --bg:#F6F6F3; --surface:#FFFFFF; --ink:#1B1E24; --body:#2B3039; --muted:#5B6270; --faint:#8C929D; --line:#E3E3DD;
+  --accent:#4F46E5; --accent-soft:#EEF0FF;
+  --problem:#FCE38A; --problem-ink:#B7791F;
+  --method:#C7DDFB; --method-ink:#2B6CB0;
+  --result:#C3F0D2; --result-ink:#2F855A;
+  --limit:#FBD0D6; --limit-ink:#C53030;
+  --term-ink:#6B46C1;
+  --serif:"Source Serif 4","Iowan Old Style",Georgia,"Noto Serif",serif;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --figure-line:#CFCFC7; --term-bg:#EFE9FB; --bar-bg:rgba(246,246,243,.92); --shadow-pop:0 6px 18px -12px rgba(27,30,36,.35); --on-accent:#fff;
+}

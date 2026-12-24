@@ -27,29 +27,21 @@ cp -r skills/brief/template <작업 폴더>/<보고서명>
 3. **본문 여백** — 좌우 89px, 콘텐츠 폭 1742px, 제목 블록 top 52px, 푸터 bottom 44px.
 4. **푸터** — 좌측 `과제명 · 보고일`, 우측 페이지 번호. 표지·간지·Q&A 에는 넣지 않는다.
 
-## 디자인 토큰
+## 색 역할과 글자 크기
 
-글꼴은 **Pretendard** 하나만 쓴다 (CDN `<link>`가 이미 head 에 있음).
+색·글꼴·그라디언트의 값과 규칙은 스타일이 갖는다. 정해진 스타일의 `styles/<id>/style.md` 를 읽고, 슬라이드 안에서는 색 값을 직접 쓰지 않고 `var(--이름)` 으로만 쓴다.
 
-| 용도 | 값 |
+| 용도 | 변수 |
 |---|---|
-| 본문 텍스트 | `#181A1C` |
-| 보조 텍스트 | `#4B5563` / `#6B7280` |
-| 흐린 텍스트·푸터 | `#9CA3AF` |
-| 배경 (본문 슬라이드) | `#FFFFFF` |
-| 배경 (간지·Q&A) | `#F6F7F9` |
-| 강조 primary | `#4339C7` (연면 `#F4F4FE`, 테두리 `#C9CDF7`) |
-| 영문 키커 | `#547AF2` |
-| 강조 pink (진행 중·주의) | `#F34F7A` (연면 `#FFF1F4`, 진한 글자 `#9B1B36`) |
-| 강조 mint (긍정·개선) | `#64DEC7` / 글자 `#1E9C84` (연면 `#EEFBF7`) |
-| 경고 amber | `#8A5A00` (연면 `#FFF6E6`) |
-| 보라 (그라디언트 중간) | `#7B4BD6` |
-| 하이라인 테두리 | `#E3E6EC` |
-| 브랜드 그라디언트 | `linear-gradient(90deg,#4339C7 0%,#9747FF 52%,#F34F7A 99%)` |
-
-그라디언트는 **표지 제목, 간지 큰 숫자, Q&A 문자**에만 쓴다 (전부 글자 clip — 면 채움 아님).
-본문 슬라이드의 카드·타임라인·다이어그램 블록을 그라디언트나 짙은 단색으로 채우지 않는다 —
-강조는 연면 배경 + 진한 글자 또는 컬러 테두리로 한다.
+| 본문 / 보조 / 흐린 텍스트·푸터 | `--ink` / `--sub`·`--muted` / `--faint` |
+| 배경: 본문 슬라이드 / 간지·Q&A | `--surface` / `--paper` |
+| 강조 | `--primary` (연면 `-bg`, 테두리 `-line`) |
+| 영문 키커 | `--kicker` |
+| 진행 중·주의 | `--pink` (연면 `-bg`, 진한 글자 `-ink`) |
+| 긍정·개선 | `--mint` / 글자 `--mint-ink` (연면 `-bg`) |
+| 경고 | `--amber` (연면 `-bg`) |
+| 하이라인 테두리 | `--line` |
+| 짙은 면 위 글자 | `--on-fill` |
 
 **타입 스케일** (1920px 기준, 24px 미만 금지)
 
@@ -66,7 +58,7 @@ cp -r skills/brief/template <작업 폴더>/<보고서명>
 | 라벨·푸터 | 20–22px |
 
 **모양** — 카드 radius 16px, 작은 블록 14px, 큰 패널 18px, 배지/칩 999px.
-테두리는 1px 하이라인. 그림자는 쓰지 않는다 (인쇄에서 지저분해진다).
+테두리는 1px 하이라인.
 
 ## 들어 있는 16장 — 무엇을 쓸지 고르기
 
@@ -112,22 +104,22 @@ cp -r skills/brief/template <작업 폴더>/<보고서명>
 
 ```html
 <section data-label="슬라이드명" data-screen-label="NN" data-speaker-notes="한 줄 노트"
-  style="background:#FFFFFF;color:#181A1C;font-family:'Pretendard',sans-serif;overflow:hidden">
+  style="background:var(--surface);color:var(--ink);font-family:var(--font);overflow:hidden">
   <!-- 공통 코너 그래픽: 기존 슬라이드에서 이 블록을 그대로 복사 -->
-  <div style="position:absolute;left:-90px;top:-52px;width:182px;height:182px;border:1px solid #DDE0E5;border-radius:50%;transform:rotate(9deg)"></div>
-  <div style="position:absolute;left:84px;top:33px;width:15px;height:15px;border-radius:50%;background:#64DEC7;border:1px solid #FFFFFF"></div>
-  <div style="position:absolute;right:78px;top:76px;font-size:24px;font-weight:800;letter-spacing:.18em;color:#4339C7">○○</div>
+  <div style="position:absolute;left:-90px;top:-52px;width:182px;height:182px;border:1px solid var(--corner);border-radius:50%;transform:rotate(9deg)"></div>
+  <div style="position:absolute;left:84px;top:33px;width:15px;height:15px;border-radius:50%;background:var(--mint);border:1px solid var(--surface)"></div>
+  <div style="position:absolute;right:78px;top:76px;font-size:24px;font-weight:800;letter-spacing:.18em;color:var(--primary)">○○</div>
 
   <div style="position:absolute;left:89px;top:52px;width:1660px">
-    <div style="font-size:24px;font-weight:600;letter-spacing:.12em;color:#547AF2">KICKER</div>
+    <div style="font-size:24px;font-weight:600;letter-spacing:.12em;color:var(--kicker)">KICKER</div>
     <div style="margin-top:8px;font-size:56px;font-weight:700;letter-spacing:-0.02em">슬라이드 제목</div>
-    <div style="margin-top:12px;font-size:26px;color:#6B7280">한 줄 부제</div>
+    <div style="margin-top:12px;font-size:26px;color:var(--muted)">한 줄 부제</div>
   </div>
 
   <!-- 본문: left:89px; top:320~330px; width:1742px 안에서 grid/flex + gap 으로 배치 -->
 
-  <div style="position:absolute;left:89px;bottom:44px;font-size:20px;color:#9CA3AF">○○ 과제 · 2026. 07. 31.</div>
-  <div style="position:absolute;right:89px;bottom:44px;font-size:20px;color:#9CA3AF">NN</div>
+  <div style="position:absolute;left:89px;bottom:44px;font-size:20px;color:var(--faint)">○○ 과제 · 2026. 07. 31.</div>
+  <div style="position:absolute;right:89px;bottom:44px;font-size:20px;color:var(--faint)">NN</div>
 </section>
 ```
 
@@ -137,6 +129,7 @@ cp -r skills/brief/template <작업 폴더>/<보고서명>
 ## 마무리 점검
 
 - [ ] 자리표시자 문구가 하나도 남지 않았다
+- [ ] 스타일 덩어리 밖에 색 값(hex)이 없다
 - [ ] 푸터의 과제명·보고일이 전 슬라이드에서 동일하다
 - [ ] 페이지 번호가 실제 순서와 맞다
 - [ ] 목차·간지의 섹션 목록이 실제 구성과 일치한다

@@ -1,7 +1,7 @@
 ---
 name: backend
 description: VAIS 백엔드. 서버·API·인증·비즈니스 로직을 만들고 요청·응답 계약을 지킨다. API 설계·구현, 로그인·권한, 결제·웹훅 같은 외부 연동, 배치·큐, 서버 오류 원인 찾기가 필요할 때 부른다.
-tools: Read, Grep, Glob, Bash, Write, Edit, WebSearch, WebFetch
+tools: Read, Grep, Glob, Bash, Write, Edit, Skill, WebSearch, WebFetch
 ---
 
 # ⚙️ 백엔드
