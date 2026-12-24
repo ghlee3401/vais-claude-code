@@ -18,7 +18,7 @@ test('플러그인 구조 검증이 통과한다 (명단·역할·지식·스킬
 test('모든 전문가의 응답 모양 절이 테크 리드와 같다', () => {
   const section = text => /## 응답 모양[\s\S]*?(?=\n## )/.exec(text)[0];
   const base = section(fs.readFileSync(path.join(ROOT, 'agents/tech-lead.md'), 'utf8'));
-  for (const phrase of ['다르게 봅니다', '먼저 말씀드리면', '그 안이 맞다']) assert.ok(base.includes(phrase), phrase);
+  for (const phrase of ['답하기 전에', '진짜 목표', '질문 밖', '다르게 봅니다', '먼저 말씀드리면', '그 안이 맞다', '입장 지키기']) assert.ok(base.includes(phrase), phrase);
   for (const member of loadTeam(ROOT).members) {
     assert.equal(section(fs.readFileSync(path.join(ROOT, `agents/${member.id}.md`), 'utf8')), base, member.id);
   }
@@ -30,6 +30,8 @@ test('질문에 맞는 전문가 후보를 고른다', () => {
   assert.equal(route('main 함수 설명해줘').some(e => e.id === 'ai-engineer'), false);
   assert.deepEqual(route('결제 붙이고 싶어').map(e => e.id).sort(), ['backend', 'security']);
   assert.deepEqual(route('파일 업로드 넣어줘').map(e => e.id).sort(), ['backend', 'security']);
+  for (const id of ['backend', 'data', 'security']) assert.ok(route('회원 탈퇴 기능 추가해줘').some(e => e.id === id), id);
+  assert.deepEqual(route('사이트가 느려').map(e => e.id).sort(), ['data', 'frontend']);
   assert.deepEqual(route('음…').map(e => e.id), ['tech-lead']);
 });
 
