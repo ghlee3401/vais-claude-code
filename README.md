@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-5.12.0-blue?style=flat-square" alt="version" />
+  <img src="https://img.shields.io/badge/version-5.13.0-blue?style=flat-square" alt="version" />
   <img src="https://img.shields.io/badge/Claude_Code-plugin-7C3AED?style=flat-square" alt="Claude Code Plugin" />
   <img src="https://img.shields.io/badge/license-MIT-brightgreen?style=flat-square" alt="license" />
 </p>
@@ -30,6 +30,8 @@
 | 🤖 | AI·LLM | 챗봇·RAG·에이전트·모델 선택 |
 | 📝 | 기술 문서·보고 | 문서·임원 보고(brief)·다이어그램 |
 
+전문가가 무엇을 왜 만들지 정하고, 스킬이 만드는 법을, 스타일(`styles/`)이 모습을 맡는다. 이미 만든 파일도 `vais.js style apply <파일> --style <id>` 로 모습만 바꿀 수 있다.
+
 명단 정본은 `team.json`, 각자의 성격·판단 기준은 `agents/<id>.md`, 전문 지식은 `knowledge/<id>/`.
 
 ## 쓰는 법
@@ -39,7 +41,7 @@
 | `/vais 로그인은 어떻게 만들어?` | 맞는 전문가 1~3명이 각자 설명하고 테크 리드가 정리 |
 | `/vais 회의: DB 뭐 쓸까` | 전문가들이 독립 의견 → 충돌 지점만 2라운드 → **합의안 · 남은 이견 · 정하실 것** |
 | `/vais 만들어: 회원가입 화면` | **계획 한 화면**(고를 것은 그림으로 함께) → "응" 한 번 → 체크포인트 → 구현 → QA 확인(테스트·화면 캡처) |
-| `/vais 흡수 references/좋은-스킬` | 코드가 있으면 추출, 결과물만 있으면 역설계해서 VAIS 에 편입 |
+| `/vais 흡수 references/좋은-스킬` | 코드가 있으면 추출, 결과물만 있으면 역설계. 전문가·스킬·스타일 중 어디에 넣을지 나눠 보이고 편입 |
 | `/vais 저장` | 커밋 메시지 초안 + 비밀값 검사 → 동의하면 커밋 |
 | `/vais 되돌리기` | 체크포인트 목록에서 골라 작업 폴더를 그 상태로 |
 | `/vais 팀` · `/vais 결정` · `/vais 점검` | 명단 · 결정 기록 · 건강검진 |
@@ -47,7 +49,7 @@
 | `/vais 기획서 <PDF>` | 받은 화면설계서를 **기준 문서** 한 파일로 정리 — 화면 목록 · 원문 문구 · 미정의 · 확인할 것(꼭 확인 7건 이하). 그 뒤 `만들어: … (기준 docs/specs/○○.md)` 라고 하면 그대로 만들고 QA 가 기준 문서와 맞댄다 |
 | `/vais 포트폴리오 <자료>` | 프로젝트와 작업물을 보여 주는 포트폴리오 덱 — 고정 틀, 주장·결과 헤드라인, 출처 붙은 숫자, AI 냄새 점검표로 스스로 비평 |
 | `/vais 논문 <PDF>` | 논문 읽기 노트 — 영어 원문 옆에 한국어 해설, 배경·문제·방법·기여 4칸 요약, 형광펜을 누르면 자세한 설명. 인용·숫자·요약 근거를 검사해 매번 같은 품질 |
-| `/vais 플로우 <주제>` | 기획 회의용 사용자 플로우 — 갈래를 누르면 길이 밝아지고, 상자를 누르면 설명·실제 화면, 기본 경로·변경점·확인 필요 |
+| `/vais 플로우 <주제>` | 기획 회의용 사용자 플로우 — 📋 서비스 기획이 의도를 읽어 제안하고, 🗺️ 화면 설계가 검토한다. 갈래를 누르면 길이 밝아지고, 상자를 누르면 설명·실제 화면, 기본 경로·변경점·확인 필요 |
 
 키워드는 한글이 기본이고, 영어 별칭(`commit`·`undo`·`brief`·`diagram`·`doctor` 등)도 같은 절차로 간다. 전체 표는 `skills/vais/SKILL.md`.
 
@@ -89,6 +91,7 @@ AI 는 글자가 아니라 **문장 뜻**으로 판단한다(`/vais 저장 기�
 
 ```bash
 node scripts/vais.js team                      # 명단
+node scripts/vais.js outputs                   # 결과물마다 이끄는 전문가·스킬·검토 전문가
 node scripts/vais.js route "<질문>"             # 전문가 후보 (힌트)
 node scripts/vais.js checkpoint save "<이름>"   # list · restore <id|latest> · diff <id|latest>
 node scripts/vais.js screenshot <url|파일> --out <폴더>   # 데스크톱·모바일 PNG + 고정 요소·가로 넘침 수치 검사 (로컬 Chrome)
@@ -118,7 +121,7 @@ claude plugin install vais-code@vais-marketplace
 team.json                 전문가 명단 정본
 agents/<id>.md            전문가 12명 (성격·판단 기준·기본값·응답 모양)
 knowledge/<id>/*.md       전문 지식 · knowledge/SOURCES.md 라이선스상 필요한 외부 출처
-skills/vais/              SKILL.md(입구) · meeting.md · build.md · absorb.md
+skills/vais/              SKILL.md(입구) · meeting.md · build.md · make.md · absorb.md
 skills/brief/ · skills/diagram/ · skills/flow/ · skills/portfolio/ · skills/paper/   보고서 · 다이어그램 · 논의용 사용자 플로우 · 포트폴리오 · 논문 노트
 hooks/                    run-node.sh(실행기) · session-start.js(팀 소개) · guard.js(안전망)
 lib/                      guard · secrets · checkpoint · team · config · doctor · screen-capture · screen-check · deck-shots · work · diagram-export · flow

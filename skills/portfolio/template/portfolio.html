@@ -13,27 +13,33 @@
   쪽 종류별 차이(표지·마무리에 꼬리말 쪽 번호 없음, 프로젝트 표지 헤드라인 60px, 결과 쪽 출처 줄)는 이 양식에 있는 그대로가 정답이다.
 -->
 <style>
+/* vais:style quiet/portfolio */
+:root{
+  --stage:#0B0C0F; --problem:#E5484D; --on-accent:#fff; --device:#0E0F12;
+  --shadow-phone:0 30px 60px -30px rgba(0,0,0,.35); --shadow-browser:0 30px 60px -30px rgba(0,0,0,.25);
+  --font:"Pretendard",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+}
+section{--bg:#F4F5F7; --surface:#FFFFFF; --ink:#16181D; --ink-2:#555B68; --ink-3:#8A909C; --line:#E1E4EA; --dim:#E9EBEF}
+section.dark{--bg:#15171C; --surface:#1E2128; --ink:#F2F3F5; --ink-2:#A6ACB8; --ink-3:#6F7581; --line:#2C3039; --dim:#23262E}
 @font-face{font-family:"Pretendard";font-weight:400;font-display:swap;src:url("https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/woff2/Pretendard-Regular.woff2") format("woff2")}
 @font-face{font-family:"Pretendard";font-weight:600;font-display:swap;src:url("https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/woff2/Pretendard-SemiBold.woff2") format("woff2")}
 @font-face{font-family:"Pretendard";font-weight:700;font-display:swap;src:url("https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/woff2/Pretendard-Bold.woff2") format("woff2")}
-html,body{margin:0;background:#0B0C0F}
+/* /vais:style */
+html,body{margin:0;background:var(--stage)}
 deck-stage{display:block;width:100vw;height:100vh}
 
-/* ── 토큰: 바꾸는 곳은 프로젝트 강조색 네 줄뿐 ── */
+/* ── 프로젝트 강조색(내용): 바꾸는 곳은 이 줄뿐. 나머지 색·글꼴은 위 스타일 덩어리 ── */
 :root{
   --p1:#3D63F5; --p2:#0F9D8A; --p3:#E2622E; --p4:#7B5CE0;   /* 프로젝트별 강조색. 프로젝트당 하나 */
-  --problem:#E5484D;                                         /* "문제" 표시에만 */
   --m:100px;                                                 /* 바깥 여백 — 바꾸지 않는다 */
 }
 section{
-  --bg:#F4F5F7; --surface:#FFFFFF; --ink:#16181D; --ink-2:#555B68; --ink-3:#8A909C; --line:#E1E4EA; --dim:#E9EBEF;
   --accent:var(--p1);
   background:var(--bg); color:var(--ink);
-  font-family:"Pretendard",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  font-family:var(--font);
   word-break:keep-all; overflow-wrap:anywhere; overflow:hidden;
   font-variant-numeric:tabular-nums;
 }
-section.dark{--bg:#15171C; --surface:#1E2128; --ink:#F2F3F5; --ink-2:#A6ACB8; --ink-3:#6F7581; --line:#2C3039; --dim:#23262E}
 section[data-project="2"]{--accent:var(--p2)} section[data-project="3"]{--accent:var(--p3)} section[data-project="4"]{--accent:var(--p4)}
 
 /* ── 고정 틀 ── */
@@ -49,7 +55,7 @@ section[data-project="2"]{--accent:var(--p2)} section[data-project="3"]{--accent
 
 /* ── 부품 ── */
 .chip{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:17px;font-size:17px;font-weight:600;border:1px solid var(--line);color:var(--ink-2)}
-.chip.on{border-color:transparent;background:var(--accent);color:#fff}
+.chip.on{border-color:transparent;background:var(--accent);color:var(--on-accent)}
 .meta{display:grid;grid-template-columns:150px 1fr;row-gap:14px;font-size:19px;line-height:1.5}
 .meta dt{color:var(--ink-3)} .meta dd{margin:0;color:var(--ink)}
 .big{font-size:84px;font-weight:700;line-height:1;letter-spacing:-.03em;color:var(--accent)}
@@ -67,13 +73,13 @@ section[data-project="2"]{--accent:var(--p2)} section[data-project="3"]{--accent
 .notes{margin:0;padding:0;list-style:none;display:grid;row-gap:26px}
 .notes li{display:grid;grid-template-columns:40px 1fr;column-gap:14px;font-size:20px;line-height:1.6;color:var(--ink-2)}
 .notes b{display:block;color:var(--ink);font-size:22px;margin-bottom:4px}
-.pin{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-size:17px;font-weight:700}
+.pin{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:17px;font-weight:700}
 .on-shot{position:absolute;box-shadow:0 0 0 4px var(--bg)}
 
 /* 화면 틀: 정면·평평. 기울임은 프로젝트 표지에서만 */
-.phone{position:relative;box-sizing:border-box;width:300px;height:640px;padding:10px;border-radius:46px;background:#0E0F12;box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.phone{position:relative;box-sizing:border-box;width:300px;height:640px;padding:10px;border-radius:46px;background:var(--device);box-shadow:var(--shadow-phone)}
 .phone image-slot,.phone .fill{display:block;width:100%;height:100%;border-radius:36px;overflow:hidden;background:var(--dim)}
-.browser{position:relative;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(0,0,0,.25)}
+.browser{position:relative;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-browser)}
 .browser::before{content:"";display:block;height:34px;border-bottom:1px solid var(--line);background:var(--dim)}
 .browser image-slot,.browser .fill{display:block;width:100%;height:calc(100% - 35px)}
 .as-is{filter:grayscale(1);opacity:.55}

@@ -13,7 +13,11 @@ metadata:
 # Diagram — VAIS 다이어그램
 
 
-그림은 **자기완결 HTML 한 파일**(인라인 SVG + CSS, 외부 의존성은 Google Fonts 링크뿐)로 만든다. 유형 11종. 유형별 세부는 `references/` 를 그 유형을 고른 뒤에만 읽는다.
+그림은 **자기완결 HTML 한 파일**(인라인 SVG + CSS, 외부 의존성은 Google Fonts 링크뿐)로 만든다. 유형 11종. 유형별 세부는 `references/` 를 그 유형을 고른 뒤에만 읽는다. **색·글꼴·선 모양은 이 스킬에 없다.** `styles/<id>/` 의 스타일이 갖고, 여기서는 역할 이름(`ink`, `accent`)으로만 부른다.
+
+---
+
+**내용은 이 스킬이 정하지 않는다.** 무엇을 왜 그릴지는 내용을 아는 전문가가 의뢰서로 정하고(`skills/vais/make.md`), 이 스킬은 그것을 읽히는 그림으로 만든다. 의뢰서 없이 불렸으면 그 문서 2절대로 먼저 의뢰서를 세운다. 아래 규칙 때문에 의뢰서의 내용을 빼야 하면 말없이 빼지 않고 두 장으로 나누거나 주 전문가에게 돌려보낸다.
 
 ---
 
@@ -23,7 +27,7 @@ metadata:
 
 - 노드 하나는 생각 하나. 항상 같이 다니는 두 노드는 한 노드다.
 - 선 하나는 정보 하나. 배치로 관계가 보이면 선을 지운다.
-- 코랄(강조색)은 **편집자의 표시**지 깃발이 아니다. 그림당 1~2개. 다섯 개에 쓰면 신호가 사라진다.
+- 강조색은 **편집자의 표시**지 깃발이 아니다. 그림당 1~2개. 다섯 개에 쓰면 신호가 사라진다.
 - 다 넣었을 때가 아니라 더 뺄 게 없을 때 끝난다.
 
 **목표 밀도 4/10.** 기술적으로 완전하되 설명서가 필요하지 않을 만큼. 노드 9개를 넘으면 그림 두 장이다.
@@ -54,49 +58,42 @@ metadata:
 
 **고른 유형의 참조 파일을 반드시 읽고 그린다.** 패턴을 골랐으면 `semantic-patterns.md` 도.
 
-**그리기 전 확인.** 유형(·패턴), 크기, 예산 때문에 뺄 것을 한 문장으로 말한다. 사용자가 답할 수 있으면 그 뒤에 그리고, 아니면 가정을 결과 옆에 적는다. 요청이 유형·크기·내용을 이미 다 정했으면 건너뛴다.
+**그리기 전 확인.** 유형(·패턴), 크기, 예산 때문에 뺄 것을 한 문장으로 말한다. 의뢰서를 제안할 때 함께 말하고 따로 묻지 않는다. 사용자가 답할 수 있으면 그 뒤에 그리고, 아니면 가정을 결과 옆에 적는다. 요청이 유형·크기·내용을 이미 다 정했으면 건너뛴다.
 
 ## 4. 공통 안티패턴
 
 | 안티패턴 | 왜 실패하나 |
 |---|---|
-| 다크 모드 + 시안·보라 글로우 | 결정 없이 "기술적" 으로 보이려는 것 |
-| 모노 글꼴을 "개발자 느낌" 으로 전체에 | 모노는 포트·명령·URL 같은 *기술 내용* 전용. 이름은 Geist sans |
+| 모노 글꼴을 "개발자 느낌" 으로 전체에 | 모노는 포트·명령·URL 같은 *기술 내용* 전용. 이름은 sans |
 | 모든 노드가 같은 상자 | 위계가 사라짐 |
 | 범례가 그림 안에 떠 있음 | 노드와 충돌 |
 | 마스크 없는 화살표 라벨 | 선이 글자 사이로 비침 |
 | 세로 `writing-mode` 글자 | 못 읽음 |
 | 같은 폭 요약 카드 3개 | 그냥 그리드. 폭을 다르게 |
-| 그림자 | 그림자 금지, 테두리 사용 |
-| 큰 둥근 모서리 | 반지름 최대 6~10px |
-| "중요한" 노드마다 코랄 | 코랄은 1~2개 편집 강조 |
+| "중요한" 노드마다 강조색 | 강조색은 1~2개 편집 강조 |
 | Mermaid 렌더러 배치 흉내 | 자동 간격을 베끼는 것, 편집 배치가 아님 |
 | §6 연결선 규칙 6개 중 하나라도 위반 | 대각선, 선에 붙은 라벨, 다음 노드에 잘린 마스크, 겹친 선, 같은 접점, 남의 상자 뒤 통과는 자동 실패 |
 
-## 5. 디자인 시스템
+## 5. 스타일 쓰기
 
-색·글꼴·토큰의 정본은 `references/style-guide.md` 하나다. 아래는 요약.
+값의 정본은 `styles/<id>/diagram.css`, 고르는 기준과 노드 처리·선·모서리는 `styles/<id>/style.md` 다. `vais.js style list diagram` 으로 있는 것을 보고, 정해진 스타일의 `style.md` 를 읽고 그린다. **그림 안에 색 값과 글꼴 이름을 직접 쓰지 않는다.** 그래야 `vais.js style apply` 로 모습만 바꿀 수 있다.
 
-| 역할 | 용도 | 기본(light) |
-|---|---|---|
-| `paper`, `paper-2` | 페이지·컨테이너 배경 | `#f5f5f5`, `#ececec` |
-| `ink` | 기본 글자·선 | `#2d3142` |
-| `muted`, `soft` | 보조 글자, 기본 화살표, 부라벨 | `#4f5d75`, `#7a8399` |
-| `rule`, `rule-solid` | 헤어라인 | `rgba(45,49,66,0.12)`, `#bfc0c0` |
-| `accent`, `accent-tint` | 그림당 1~2개 강조 | `#eb6c36`, `rgba(235,108,54,0.08)` |
-| `link` | HTTP/API 호출, 외부 화살표 | `#2e5aa8` |
+| 역할 (`var(--이름)`) | 용도 |
+|---|---|
+| `paper` `paper-2` `node` `card` | 바탕 · 컨테이너 · 상자 · 요약 카드 |
+| `ink` `muted` `soft` | 기본 글자·선 · 보조 글자와 기본 화살표 · 부라벨 |
+| `rule` `rule-solid` | 헤어라인 |
+| `accent` `accent-tint` | 강조 |
+| `link` | HTTP/API 호출, 외부 화살표 |
+| `band-1` `band-2` `band-ink` | 상위 구조의 단계 배너 |
+| `c-*` | 뜻이 정해진 색 (보안·관측·거버넌스·보관, 데이터 종류) |
+| `font-sans` `font-serif` `font-mono` | 이름 · 제목 · 기술 내용 |
+
+`ink @ 0.05` 는 `fill="var(--ink)" fill-opacity="0.05"` 로 쓴다(선이면 `stroke-opacity`).
 
 **강조 규칙:** `accent` 는 최대 2개. 나머지는 `ink`/`muted`/`soft`. 네 개를 강조하고 싶다면 아직 초점을 못 정한 것이다.
 
-노드 유형 → 처리: **Focal**(1~2) `accent-tint`/`accent` · **Backend/API/Step** white/`ink` · **Store** `ink@0.05`/`muted` · **External** `ink@0.03`/`ink@0.30` · **Input/User** `muted@0.10`/`soft` · **Optional/Async** `ink@0.02`/`ink@0.20` dashed `4,3` · **Security/Boundary** `accent@0.05`/`accent@0.50` dashed `4,4`.
-
-타이포: 제목 Instrument Serif 1.75rem 400 · 노드 이름 Geist 12px 600 · 부라벨 Geist Mono 9px · 아이브로/태그 Geist Mono 7~8px 대문자 tracked · 화살표 라벨 Geist Mono 8px · 편집 코멘트 Instrument Serif *italic* 14px. **모노는 기술 내용에만.** 한국어 라벨 규칙(글꼴 확장, 12px 바닥, 폭 계산)은 style-guide 의 "Korean labels" 절을 따른다.
-
-```html
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&display=swap" rel="stylesheet">
-```
-
-오프라인이면 스택의 로컬 대체 글꼴로 그려진다. 문제없다.
+**글자 크기 (읽히는 바닥, 스타일이 바꾸지 않는다):** 제목 1.75rem · 노드 이름 12px 600 · 부라벨 mono 9px · 아이브로/태그 mono 7~8px 대문자 · 화살표 라벨 mono 8px · 편집 코멘트 serif *italic* 14px. **모노는 기술 내용에만.** 한국어 라벨은 `references/readability.md` 를 따른다.
 
 ## 6. SVG 기본 요소
 
@@ -105,12 +102,12 @@ metadata:
 **화살표 마커 (셋 다 항상 정의):**
 
 ```svg
-<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
-<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#eb6c36"/></marker>
-<marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="var(--muted)"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="var(--accent)"/></marker>
+<marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="var(--link)"/></marker>
 ```
 
-기본 `#4f5d75` 내부·일반 · 강조 `#eb6c36` 주 흐름 · 링크 `#2e5aa8` HTTP/API·외부 · 점선 `stroke-dasharray="5,4"` 선택·수동·응답·비동기. **상자보다 화살표를 먼저 그려** 선이 뒤로 가게 한다.
+기본 `muted` 내부·일반 · 강조 `accent` 주 흐름 · 링크 `link` HTTP/API·외부 · 점선 `stroke-dasharray="5,4"` 선택·수동·응답·비동기. **상자보다 화살표를 먼저 그려** 선이 뒤로 가게 한다.
 
 **연결선 규칙 6 (타협 없음):**
 
@@ -121,22 +118,22 @@ metadata:
 5. **출발·도착이 아닌 상자 뒤를 지나지 않는다.** 우회가 기본. 가로지르는 상자(바닥 서비스 바 등)가 유일한 직선 경로에 있을 때만 예외: 점선(`4,3`), 라벨은 보이는 끝쪽, 화살촉은 진짜 도착점에만.
 6. **라벨 마스크가 뒤에 그려지는 노드와 겹치지 않는다.** 노드는 라벨 뒤에 칠해지므로 겹치면 글자가 잘린다. 열린 캔버스 구간에 라벨을 둔다. 노드 안에 완전히 든 마스크는 배지라 괜찮다.
 
-**노드 박스 (전체 패턴):**
+**노드 박스 (전체 패턴):** `FILL`·`STROKE` 는 스타일의 "노드 처리" 표에서, 모서리 `rx` 와 선 굵기도 스타일 값이 다르면 그 값으로.
 
 ```svg
-<rect x="X" y="Y" width="W" height="H" rx="6" fill="#f5f5f5"/>                       <!-- 1 불투명 마스크 -->
+<rect x="X" y="Y" width="W" height="H" rx="6" fill="var(--paper)"/>                       <!-- 1 불투명 마스크 -->
 <rect x="X" y="Y" width="W" height="H" rx="6" fill="FILL" stroke="STROKE" stroke-width="1"/>  <!-- 2 상자 -->
 <rect x="X+8" y="Y+6" width="28" height="12" rx="2" fill="transparent" stroke="STROKE@0.40" stroke-width="0.8"/>  <!-- 3 유형 태그 (rx=2) -->
-<text x="X+22" y="Y+15" fill="STROKE@0.8" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">API</text>
-<text x="CX" y="CY+2" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', sans-serif" text-anchor="middle">노드 이름</text>  <!-- 4 -->
-<text x="CX" y="CY+18" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">tech:port</text>  <!-- 5 -->
+<text x="X+22" y="Y+15" fill="STROKE@0.8" font-size="7" font-family="var(--font-mono)" text-anchor="middle" letter-spacing="0.08em">API</text>
+<text x="CX" y="CY+2" fill="var(--ink)" font-size="12" font-weight="600" font-family="var(--font-sans)" text-anchor="middle">노드 이름</text>  <!-- 4 -->
+<text x="CX" y="CY+18" fill="var(--muted)" font-size="9" font-family="var(--font-mono)" text-anchor="middle">tech:port</text>  <!-- 5 -->
 ```
 
 **화살표 라벨 — 항상 마스크, 항상 간격:**
 
 ```svg
-<rect x="MID_X-18" y="ARROW_Y-20" width="36" height="12" rx="2" fill="#f5f5f5"/>
-<text x="MID_X" y="ARROW_Y-11" fill="#7a8399" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">WRITE</text>
+<rect x="MID_X-18" y="ARROW_Y-20" width="36" height="12" rx="2" fill="var(--paper)"/>
+<text x="MID_X" y="ARROW_Y-11" fill="var(--soft)" font-size="8" font-family="var(--font-mono)" text-anchor="middle" letter-spacing="0.06em">WRITE</text>
 ```
 
 ≤14자 대문자, 구간 중앙. 세로 구간은 선 옆에 같은 간격으로. 한국어 라벨은 12px sans 500, 마스크 16px 높이.
@@ -154,26 +151,26 @@ metadata:
 | 상자 안 패딩 | 8, 12, 16 |
 | 모서리 반지름 | 4, 6, 8 |
 
-**복잡도 예산 (그림당):** 노드 9 · 화살표/전이 12 · 코랄 2 · 시퀀스 lifeline 5, fragment 1(둘이면 각각 단일 `opt`/`loop`), `alt` 영역 2, 중첩 1 · 스윔레인 lane 5 · ER 엔티티 8 · 트리 깊이 4 · 유저 저니 단계 6 / 행 3 / pain 2 · 데이터 흐름 lane 4 / 단계 6 · 코멘트 callout 2. 넘으면 개요 + 상세로 나눈다.
+**복잡도 예산 (그림당):** 노드 9 · 화살표/전이 12 · 강조색 2 · 시퀀스 lifeline 5, fragment 1(둘이면 각각 단일 `opt`/`loop`), `alt` 영역 2, 중첩 1 · 스윔레인 lane 5 · ER 엔티티 8 · 트리 깊이 4 · 유저 저니 단계 6 / 행 3 / pain 2 · 데이터 흐름 lane 4 / 단계 6 · 코멘트 callout 2. 넘으면 개요 + 상세로 나눈다.
 
-**페이지 구성:** 1 헤더(아이브로 mono, 제목 serif, 부제 sans muted) · 2 그림(기본은 테두리·배경 없이 종이 위에 바로. 카드형 hero 만 `paper-2` 배경 + 1px `rule` 테두리 + 8px 반지름) · 3 요약 카드 2~3열(폭을 다르게, `1.1fr 1fr 0.9fr`) · 4 푸터(mono muted, 헤어라인). 요약 카드는 `#fff` 배경, `1px solid rgba(45,49,66,0.12)`, 반지름 6px, 그림자 없음, 7px 점(ink/muted/coral/link/soft).
+**페이지 구성:** 1 헤더(아이브로 mono, 제목 serif, 부제 sans muted) · 2 그림(기본은 테두리·배경 없이 종이 위에 바로. 카드형 hero 만 `paper-2` 배경 + 1px `rule` 테두리 + 8px 반지름) · 3 요약 카드 2~3열(폭을 다르게, `1.1fr 1fr 0.9fr`) · 4 푸터(mono muted, 헤어라인). 요약 카드는 `card` 배경, 1px `rule` 테두리, 7px 점(ink/muted/accent/link/soft).
 
 ## 8. 출력 전 점검표
 
 **유형:** 행동이 중요하면 의미 패턴을 먼저 골랐나 · 유형이 맞나 · 그리기 전 계획을 말했나 · 표/문단이 더 낫진 않나 · 참조 파일을 읽었나.
 **빼기:** 지울 노드·합칠 노드·지울 화살표·지울 라벨은 없나.
-**신호:** 코랄 ≤2 · 범례가 쓰인 유형만 정확히 담나 · 예산 안인가.
-**기술:** `<svg>` 에 `role="img"` 와 `aria-labelledby` · `<title>` 이 `<defs>` 앞 첫 자식이고 `<desc>` 채움 · ID 는 `<slug>-title`/`<slug>-desc` · 화살표를 상자보다 먼저 · 대각선 없음 · 라벨 간격 6~10px · 선 겹침 없음 · 같은 변 접점 분리 · 남의 상자 뒤 통과 없음 · 라벨 마스크가 노드에 안 잘림 · 라벨마다 `#f5f5f5` 마스크 · 범례는 바닥 띠 · 세로 글자 없음 · `viewBox` 에 범례 높이 · 4px 그리드.
-**타이포:** 이름은 Geist sans · 기술 부라벨은 Geist Mono · 제목은 Instrument Serif · 한국어는 Noto Sans KR 확장 · 다른 모노 글꼴 없음.
+**신호:** 강조색 ≤2 · 범례가 쓰인 유형만 정확히 담나 · 예산 안인가.
+**기술:** `<svg>` 에 `role="img"` 와 `aria-labelledby` · `<title>` 이 `<defs>` 앞 첫 자식이고 `<desc>` 채움 · ID 는 `<slug>-title`/`<slug>-desc` · 화살표를 상자보다 먼저 · 대각선 없음 · 라벨 간격 6~10px · 선 겹침 없음 · 같은 변 접점 분리 · 남의 상자 뒤 통과 없음 · 라벨 마스크가 노드에 안 잘림 · 라벨마다 `paper` 마스크 · 범례는 바닥 띠 · 세로 글자 없음 · `viewBox` 에 범례 높이 · 4px 그리드.
+**타이포:** 이름은 sans · 기술 부라벨은 mono · 제목은 serif · 한국어 라벨은 12px 이상.
+**스타일:** 그림 안에 색 값(hex·rgba)과 글꼴 이름이 없다 · 정한 스타일의 `style.md` 금지 항목을 지켰다.
+
+점검표는 형식만 본다. 파일로 남기는 그림은 이어서 다른 전문가의 내용 검토를 받는다(`skills/vais/make.md` 4절).
 
 ## 9. 템플릿과 만드는 순서
 
-| 변형 | 파일 | 언제 |
-|---|---|---|
-| **Minimal light** (기본) | `assets/template.html` | 스크린샷·문서 삽입용. 그림 + 제목 |
-| **Minimal dark** | `assets/template-dark.html` | 다크 사이트·슬라이드 |
+양식은 `assets/template.html` 하나다. 밝은·어두운 바탕은 양식이 아니라 스타일로 고른다.
 
-1. `assets/template.html`(다크면 `template-dark.html`)을 복사한다.
+1. `assets/template.html` 을 복사하고, 기본 스타일이 아니면 `vais.js style apply <파일> --style <id>` 를 돌린다.
 2. 행동이 중요하면 의미 패턴을 고르고, 유형 참조를 읽는다.
 3. 아이브로·h1·SVG 본문을 바꾼다. `[diagram-slug]` 를 파일 slug 로, `<title>`/`<desc>` 를 채운다.
 4. §8 점검표를 돈다.

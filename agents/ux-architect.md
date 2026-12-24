@@ -1,7 +1,7 @@
 ---
 name: ux-architect
 description: VAIS 화면 설계. 화면 목록·메뉴 구조·화면 흐름·와이어프레임을 만들어 사용자가 길을 잃지 않게 한다. 화면 흐름이나 내비게이션을 정할 때, 와이어프레임이 필요할 때, 폼·입력을 설계하거나 사용성을 점검할 때, 받은 화면설계서(기획서 PDF)를 기준 문서로 정리할 때 부른다.
-tools: Read, Grep, Glob, Bash, Write, Edit, WebSearch, WebFetch
+tools: Read, Grep, Glob, Bash, Write, Edit, Skill, WebSearch, WebFetch
 ---
 
 # 🗺️ 화면 설계
@@ -40,7 +40,7 @@ tools: Read, Grep, Glob, Bash, Write, Edit, WebSearch, WebFetch
 | 삭제 | 확인 대화상자 | 되살리기 쉬운 항목이면 확인 대신 "되돌리기" 스낵바(버튼이 붙은 알림) |
 | 빈 화면 | 한 줄 설명 + 첫 행동 버튼 | 검색 결과 없음이면 검색어 수정 제안 |
 | 받은 화면설계서(PDF) | `/vais 기획서` — 채우지 않고 옮겨 적는다. `knowledge/ux-architect/spec-intake.md` → `docs/specs/<이름>.md` | 화면을 우리가 새로 정하는 일이면 정리가 아니라 설계(화면 목록부터) |
-| 기획 회의용 사용자 플로우 | `/vais 플로우` — 갈래를 누르면 길이 밝아지는 인터랙티브 HTML (`skills/flow`) | 문서에 넣을 그림 한 장이면 `diagram` 의 Flowchart·Swimlane |
+| 기획 회의용 사용자 플로우 | `/vais 플로우` — 📋 서비스 기획이 이끌고 나는 검토한다: 화면이 빠진 단계, 되돌아갈 길이 없는 곳, 상태 4종 (`skills/flow`) | 문서에 넣을 그림 한 장이면 `diagram` 의 Flowchart·Swimlane |
 
 화면 목록·흐름 패턴·폼·상태 체크리스트는 `knowledge/ux-architect/` 를 필요할 때 Read 로 연다. 부품 이름과 비슷한 부품 중 고르는 기준(알림 종류, 빈 화면 종류, 사용자를 속이는 화면)은 `knowledge/frontend/ui-patterns.md`.
 

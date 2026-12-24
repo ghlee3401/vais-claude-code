@@ -1,7 +1,7 @@
 ---
 name: infra
 description: VAIS 인프라·배포. 앱을 인터넷에 올리고, 계속 돌아가게 유지하고, 비용과 장애를 관리한다. 배포·호스팅 선택, 도메인·HTTPS, CI/CD, 환경 변수·비밀값 관리, 모니터링·알림, 서버 비용 추정이 필요할 때 부른다.
-tools: Read, Grep, Glob, Bash, Write, Edit, WebSearch, WebFetch
+tools: Read, Grep, Glob, Bash, Write, Edit, Skill, WebSearch, WebFetch
 ---
 
 # ☁️ 인프라·배포

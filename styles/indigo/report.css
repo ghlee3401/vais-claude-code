@@ -1,0 +1,15 @@
+:root{
+  --bg:#ffffff; --paper:#f6f7f9; --ink:#181a1c; --body:#33414f; --muted:#6b7280; --faint:#9ca3af;
+  --line:#e3e6ec; --line2:#d6deea;
+  --primary:#4339c7; --primary-bg:#f4f4fe; --primary-line:#c9cdf7;
+  --kicker:#547af2;
+  --mint:#64dec7; --mint-ink:#1e9c84; --mint-bg:#eefbf7; --mint-line:#bfe9e2;
+  --pink:#f34f7a; --pink-ink:#9b1b36; --pink-bg:#fff1f4; --pink-line:#f4c6d8;
+  --amber:#8a5a00; --amber-bg:#fff6e6; --amber-line:#f0dca8;
+  --purple:#7b4bd6; --code:#eef1f6;
+  --grad:linear-gradient(90deg,#4339c7 0%,#9747ff 52%,#f34f7a 99%);
+  --bar-base:#e3e6ec; --edge:#8a98a8;
+  --hover:#eef0f6; --code-ink:#324; --surface:#fff; --on-fill:#fff;
+  --font:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Segoe UI",Roboto,sans-serif;
+  --mono:"SF Mono",ui-monospace,Menlo,monospace;
+}

@@ -29,7 +29,7 @@ steps:                              # 1..6 columns (left to right)
 nodes:                              # explicit per-cell entries; empty cells render nothing
   - { lane: "ADM", step: 0, title: "Project Setup",   sub: "create · assign roles",     tool: "Platform console" }
   - { lane: "ADM", step: 1, title: "Access Control",  sub: "bucket policies · LDAP",    tool: "MinIO · LDAP console",
-      color: "#b85450" }            # tinted rust-red to flag governance/identity concern
+      color: security }            # semantic role: flags governance/identity concern
   - { lane: "ENG", step: 0, title: "Source Ingest",   sub: "ext. sources → raw",        tool: "NiFi · API · SFTP",
       chips: {in: "WB", out: "DB"} }                    # web payload in, dataset out
   - { lane: "ENG", step: 1, title: "Raw Store",       sub: "raw landing zones",         tool: "MinIO raw",
@@ -66,7 +66,7 @@ dark: false
   - **Object form (preferred):** `{in: "<CODE>", out: "<CODE>"}` — explicit input/output semantic. Either side optional.
   - **Array form:** `["<INPUT_CODE>", "<OUTPUT_CODE>"]` — first item is input, second is output.
   - Codes from §8 (`WB`, `DB`, `TB`, `FL`, `LS`). Position is **fixed**: input chip on the node's bottom-**left**, output chip on the bottom-**right**.
-- `nodes[i].color` — optional **per-node color override**. Any valid `"#hex"` string is accepted; the §4 palette is recommended for cross-diagram consistency but not required.
+- `nodes[i].color` — optional **per-node color override**. A semantic role from the style (`security`) or a hex string; prefer the §4 roles for cross-diagram consistency.
 
 ---
 
@@ -199,23 +199,23 @@ Four styles, bound to topology. Connectors are drawn **before** all node rects (
 
 ## 4. Component color override
 
-Any node, lane, or step may declare an optional `color: "#hex"`.
+Any node, lane, or step may declare an optional `color` — a semantic role from the style (`security` → `var(--c-security)`) or a hex string.
 
 ### 4.1 Per-node `color`
 
-| Element | Light | Dark |
+| Element | `scheme: light` | `scheme: dark` |
 |---|---|---|
-| Container fill (`rect`) | `rgba(C, 0.06)` | `rgba(C_light, 0.10)` |
-| Container stroke | `rgba(C, 0.35)` (stroke-width 1) | `rgba(C_light, 0.45)` |
-| Role chip fill | `rgba(C, 0.18)` | `rgba(C_light, 0.22)` |
-| Role chip text | `C` | `C_light` |
-| Title text | `C` | `C_light` |
+| Container fill (`rect`) | `rgba(C, 0.06)` | `rgba(C, 0.10)` |
+| Container stroke | `rgba(C, 0.35)` (stroke-width 1) | `rgba(C, 0.45)` |
+| Role chip fill | `rgba(C, 0.18)` | `rgba(C, 0.22)` |
+| Role chip text | `C` | `C` |
+| Title text | `C` | `C` |
 | Sub-label | **unchanged** (muted) | **unchanged** (muted) |
 | Tool label | **unchanged** (soft) | **unchanged** (soft) |
 | Data-type chips | **unchanged** | **unchanged** |
 | Arrows touching this node | **unchanged** — topology-driven | **unchanged** |
 
-`C_light` = the same hex lightened ~15% for dark-mode contrast (e.g., `#b85450` → `#d97a78`).
+Semantic roles are already lightened in a dark style. A raw hex must be lightened ~15% by hand.
 
 ### 4.2 Per-step `color`
 
@@ -234,10 +234,10 @@ Replaces the lane stripe tint with `rgba(C, 0.04)` and the lane label text fill 
 
 ### 4.5 Semantic palette (recommended)
 
-- `#b85450` rust-red — Security / Identity / Governance
-- `#5a7d9a` slate-blue — Observability / Quality
-- `#7a8c47` olive-green — Governance / Lineage
-- `#8c6d3f` warm-brown — Backup / DR / Archive
+- `c-security` — Security / Identity / Governance
+- `c-observe` — Observability / Quality
+- `c-govern` — Governance / Lineage
+- `c-archive` — Backup / DR / Archive
 
 ---
 
@@ -253,26 +253,18 @@ If zero or >1 of any focal slot are declared, halt and ask the user.
 
 ---
 
-## 6. Dark mode
+## 6. Dark styles
 
-| Token | Light | Dark |
+Roles stay the same; the style file carries the values. Only the alphas differ, by the style's `scheme`:
+
+| Element | light | dark |
 |---|---|---|
-| Paper | `paper` | `ink` |
-| Ink | `ink` | `paper` |
-| Muted | `muted` | `soft` |
-| Soft | `soft` | `rule-solid` |
-| Accent | `accent` | `accent` |
-| Link | `link` | `link` |
-| Dot pattern | `ink @ 0.10` | `paper @ 0.10` |
-| Lane tint | `ink @ 0.018` | `paper @ 0.025` |
-| Dividers | `ink @ 0.12` | `paper @ 0.12` |
-| Default chip fill | `ink @ 0.12` | `paper @ 0.12` |
+| Lane tint | `ink @ 0.018` | `ink @ 0.025` |
+| Default chip fill | `ink @ 0.12` | `ink @ 0.12` |
 | Focal chip fill | `accent @ 0.20` | `accent @ 0.22` |
-| Default node fill | `paper` | `paper @ 0.04` |
-| Default node stroke | `ink @ 0.25` | `paper @ 0.20` |
+| Default node fill | `paper` | `ink @ 0.04` |
+| Default node stroke | `ink @ 0.25` | `ink @ 0.20` |
 | Focal node fill | `accent @ 0.07` | `accent @ 0.12` |
-| Focal node stroke | `accent` | `accent` |
-| Custom component colors | `C` | `C_light` (lighten ~15%) |
 
 ---
 
@@ -297,11 +289,11 @@ Small `16×8 rx=3` badges at the bottom of each node, one for input and one for 
 
 | Code | Color | Meaning |
 |------|-------|---------|
-| `WB` | `#6e6479` (mauve) | Web / Public data |
-| `DB` | `#5e7a9b` (steel-blue) | Dataset / Raw file |
-| `TB` | `#b8915a` (amber) | Table / Analysis-ready |
-| `FL` | `#9c6b50` (sienna) | File / Report / Export |
-| `LS` | `#4a7c59` (forest) | Live stream / Event |
+| `WB` | `c-web` | Web / Public data |
+| `DB` | `c-dataset` | Dataset / Raw file |
+| `TB` | `c-table` | Table / Analysis-ready |
+| `FL` | `c-file` | File / Report / Export |
+| `LS` | `c-stream` | Live stream / Event |
 
 Text inside chip: white, `eyebrow` role at 5px, weight 700. Chip colors describe *payload format*; the node color override describes *concern type* — don't conflate them.
 

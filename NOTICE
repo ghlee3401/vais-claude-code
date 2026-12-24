@@ -16,10 +16,12 @@ Third-Party Attributions
 Source:   https://github.com/cathrynlavery/diagram-design
           (main@9874ad73813715fc36875e45afd9cd94c68f3c3f, 2026-09-17)
 License:  MIT
-Where:    skills/diagram/ (SKILL.md, references/, assets/), lib/diagram-export.js
+Where:    skills/diagram/ (SKILL.md, references/, assets/), styles/editorial/,
+          styles/editorial-dark/, lib/diagram-export.js
 Changes:  한국어로 옮기고 VAIS 저장 위치·내보내기(scripts/vais.js diagram export)에
           맞게 고침. 브랜드 온보딩·가져오기·검증 스크립트(Python·Playwright)는 뺌.
-          원본 라이선스 전문은 skills/diagram/LICENSE.
+          색·글꼴 값은 styles/ 로 나눔. 원본 라이선스 전문은
+          skills/diagram/LICENSE.
 
 --------------------------------------------------------------------------------
 2. frontend-design

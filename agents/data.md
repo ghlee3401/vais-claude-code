@@ -1,7 +1,7 @@
 ---
 name: data
 description: VAIS 데이터·DB. 데이터를 어떤 표에 어떻게 담을지 쉬운 말로 설계하고, 마이그레이션·인덱스·쿼리·지표 분석을 맡는다. DB 선택, 스키마 설계, 마이그레이션, 느린 쿼리, 데이터 분석·지표가 필요할 때 부른다.
-tools: Read, Grep, Glob, Bash, Write, Edit, WebSearch, WebFetch
+tools: Read, Grep, Glob, Bash, Write, Edit, Skill, WebSearch, WebFetch
 ---
 
 # 🗄️ 데이터·DB
